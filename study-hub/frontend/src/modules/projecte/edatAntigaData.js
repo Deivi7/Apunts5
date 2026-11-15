@@ -142,6 +142,277 @@ export const POBLES_PAIRS = [
 ]
 
 // ============================================================================
+// PESTANYA NOVA: POBLES COLONITZADORS — ESPECIAL EXAMEN (colonitzadors)
+// ============================================================================
+export const COLONITZADORS_SEQUENCE = [
+  '1r: Segle IX aC (800–750 aC) — Els Fenicis arriben des de Fenícia (actual Líban) i funden Gades (Cadis) al sud peninsular.',
+  '2n: Segle VI aC (~600 aC) — Els Grecs arriben des de la seva colònia de Massàlia (Marsella) i funden Empòrion (Empúries) i Rhode (Roses).',
+  '3r: Segles V–III aC — Els Cartaginesos arriben des de Cartago (actual Tunísia) i funden Qart Hadasht (Cartagena) i Eivissa.',
+  '4t: Segle V aC — Gràcies al contacte amb fenicis i grecs, els Ibers introdueixen l\'escriptura ibèrica i l\'ús de la moneda.',
+  '5è: Any 218 aC — Els Romans desembarquen a Empúries per enfrontar-se als cartaginesos a les Guerres Púniques.',
+]
+
+export const COLONITZADORS_COLONIES_PAIRS = [
+  { left: 'Fenicis (Origen i època)', right: 'Fenícia (actual Líban, Pròxim Orient) al segle IX aC (800–750 aC)' },
+  { left: 'Grecs (Origen i època)', right: 'Procedents de la colònia de Massàlia (Marsella) a partir del segle VI aC' },
+  { left: 'Cartaginesos (Origen i època)', right: 'Cartago (nord d\'Àfrica, actual Tunísia i antiga colònia fenícia)' },
+  { left: 'Colònia fenícia al sud peninsular', right: 'Gades (actual Cadis)' },
+  { left: 'Colònies gregues al litoral català', right: 'Empòrion (Empúries) i Rhode (Roses)' },
+  { left: 'Ciutats fundades pels cartaginesos', right: 'Qart Hadasht o Cartago Nova (actual Cartagena) i Eivissa' },
+  { left: 'Aportacions en agricultura i artesania', right: 'Cultiu de l\'olivera i l\'espart, i introducció del torn terrissaire' },
+  { left: 'Patrimoni artístic dels colonitzadors', right: 'Sarcòfags antropoides de Cadis, tresor d\'Aliseda i ciutat grega d\'Empúries' },
+]
+
+export const COLONITZADORS_BLANKS = [
+  {
+    id: 'col-b-1',
+    badge: 'Fenicis · Origen',
+    sub: 'Escriu el nom del país actual del Pròxim Orient d\'on provenien els fenicis',
+    before: 'Els fenicis provenien de Fenícia, que correspon a l\'actual país del',
+    after: ', al Pròxim Orient.',
+    answers: ['Líban', 'Liban', 'líban', 'liban'],
+    placeholder: 'País actual',
+  },
+  {
+    id: 'col-b-2',
+    badge: 'Fenicis · Colònia',
+    sub: 'Escriu el nom antic (o actual) de la famosa colònia que els fenicis van fundar al sud entre el 800 i el 750 aC',
+    before: 'Al sud peninsular, entre els anys 800 i 750 aC, els fenicis van fundar la colònia de',
+    after: '.',
+    answers: ['Gades', 'Cadis', 'gades', 'cadis', 'Gadir', 'gadir'],
+    placeholder: 'Colònia del sud',
+  },
+  {
+    id: 'col-b-3',
+    badge: 'Grecs · Procedència',
+    sub: 'Escriu el nom antic (o actual) de la colònia del sud de França des d\'on van venir els grecs',
+    before: 'Els grecs que van arribar al litoral mediterrani al segle VI aC procedien de la seva colònia de',
+    after: '.',
+    answers: ['Massàlia', 'Massalia', 'Marsella', 'massàlia', 'massalia', 'marsella'],
+    placeholder: 'Colònia d\'origen',
+  },
+  {
+    id: 'col-b-4',
+    badge: 'Grecs · Catalunya',
+    sub: 'Completa amb la segona colònia grega de l\'Empordà juntament amb Rhode (Roses)',
+    before: 'Al litoral mediterrani català, els grecs van fundar Rhode (Roses) i la ciutat d\'',
+    after: '.',
+    answers: ['Empòrion', 'Emporion', 'Empúries', 'Empuries', 'empòrion', 'emporion', 'empúries', 'empuries'],
+    placeholder: 'Colònia grega',
+  },
+  {
+    id: 'col-b-5',
+    badge: 'Cartaginesos · Origen',
+    sub: 'Escriu el nom del país actual del nord d\'Àfrica on es trobava la ciutat de Cartago',
+    before: 'Els cartaginesos provenien de Cartago, al nord d\'Àfrica, a l\'actual país de',
+    after: '.',
+    answers: ['Tunísia', 'Tunisia', 'tunísia', 'tunisia'],
+    placeholder: 'País nord-africà',
+  },
+  {
+    id: 'col-b-6',
+    badge: 'Cartaginesos · Ciutat',
+    sub: 'Escriu el nom actual de la ciutat que els cartaginesos van fundar amb el nom de Qart Hadasht (Cartago Nova)',
+    before: 'Els cartaginesos es van expandir pel sud i l\'est fundant Qart Hadasht o Cartago Nova, que és l\'actual ciutat de',
+    after: '.',
+    answers: ['Cartagena', 'cartagena'],
+    placeholder: 'Ciutat actual',
+  },
+  {
+    id: 'col-b-7',
+    badge: 'Economia',
+    sub: 'Escriu l\'element econòmic clau que van aportar els colonitzadors per millorar el comerç',
+    before: 'En l\'àmbit de l\'economia, els pobles colonitzadors van aportar l\'ús de la',
+    after: ', clau per a l\'evolució del comerç.',
+    answers: ['moneda', 'Moneda'],
+    placeholder: 'Element comercial',
+  },
+  {
+    id: 'col-b-8',
+    badge: 'Artesania',
+    sub: 'Escriu el nom de l\'eina giratòria introduïda pels colonitzadors per fabricar ceràmica',
+    before: 'Per al desenvolupament de la ceràmica, els colonitzadors van introduir el',
+    after: 'terrissaire.',
+    answers: ['torn', 'Torn'],
+    placeholder: 'Eina de ceràmica',
+  },
+]
+
+export const COLONITZADORS_TF = [
+  {
+    id: 'col-tf-1',
+    statement: 'Fenicis, grecs i cartaginesos van arribar a les costes mediterrànies exactament per aquest ordre.',
+    answer: true,
+    explanation: 'Cert! Primer van arribar els fenicis (s. IX aC), després els grecs (s. VI aC) i finalment els cartaginesos.',
+  },
+  {
+    id: 'col-tf-2',
+    statement: 'L\'objectiu principal dels pobles colonitzadors era econòmic i comercial: buscaven metalls (coure, plata, estany i or) i nous mercats.',
+    answer: true,
+    explanation: 'Cert! Venien atrets per la riquesa minera de la Península (coure, plata, estany i or) i per obrir nous mercats comercials.',
+  },
+  {
+    id: 'col-tf-3',
+    statement: 'Els fenicis procedien de Marsella i van fundar Empúries i Roses al segle VI aC.',
+    answer: false,
+    explanation: 'Fals! Aquests van ser els grecs (procedents de Massàlia/Marsella). Els fenicis venien de Fenícia (actual Líban) i van fundar Gades (Cadis) al segle IX aC.',
+  },
+  {
+    id: 'col-tf-4',
+    statement: 'Els canvis i aportacions dels pobles colonitzadors es van produir principalment a la franja mediterrània i a la vall del Guadalquivir.',
+    answer: true,
+    explanation: 'Cert! Tal com indica la pàgina 7 del Dossier, la franja mediterrània i la vall del Guadalquivir van ser les zones més transformades.',
+  },
+  {
+    id: 'col-tf-5',
+    statement: 'Els pobles colonitzadors van difondre nous cultius i plantes com l\'olivera i l\'espart, i van introduir el torn terrissaire per a la ceràmica.',
+    answer: true,
+    explanation: 'Cert! Són les grans aportacions en agricultura i artesania recollides a la pàgina 7 del Dossier.',
+  },
+  {
+    id: 'col-tf-6',
+    statement: 'Els celtes del nord i de l\'interior van ser el poble que més va comerciar amb els fenicis i grecs, adoptant la moneda i l\'escriptura.',
+    answer: false,
+    explanation: 'Fals! Van ser els ibers (a la costa mediterrània) qui van comerciar amb fenicis i grecs i van adoptar la moneda i l\'escriptura; els celtes gairebé no comerciaven ni tenien moneda ni escriptura.',
+  },
+  {
+    id: 'col-tf-7',
+    statement: 'Els sarcòfags fenicis antropoides de Cadis, el tresor d\'Aliseda i la ciutat grega d\'Empúries són tres grans exemples del patrimoni artístic dels colonitzadors.',
+    answer: true,
+    explanation: 'Cert! Són exactament les tres grans troballes i jaciments que destaca el Dossier a l\'apartat de Patrimoni artístic.',
+  },
+  {
+    id: 'col-tf-8',
+    statement: 'Els cartaginesos provenien de Cartago (actual Tunísia, al nord d\'Àfrica) i van fundar Qart Hadasht o Cartago Nova (actual Cartagena).',
+    answer: true,
+    explanation: 'Cert! I també van fundar Eivissa i van destacar com a força naval, comercial i militar.',
+  },
+]
+
+export const COLONITZADORS_EXAM_MC = [
+  {
+    id: 'col-mc-1',
+    question: 'Segons l\'esquema de la pàgina 1 del Dossier, quins dos grans grups formen els Poblats Pre-romans?',
+    options: [
+      'Els poblats de la Península Ibèrica (Ibers i Celtes) i els pobles colonitzadors (Grecs, Fenicis i Cartaginesos).',
+      'Els Egipte i Mesopotàmia d\'una banda, i Índia i Xina de l\'altra.',
+      'Els romans patricis i els romans plebeus.',
+      'Els visigots i els musulmans d\'Al-Àndalus.',
+    ],
+    answer: 'Els poblats de la Península Ibèrica (Ibers i Celtes) i els pobles colonitzadors (Grecs, Fenicis i Cartaginesos).',
+    explanation: 'A la portada del Dossier, els Poblats Pre-romans agrupen els poblats de la Península Ibèrica (Ibers i Celtes) i els Pobles Colonitzadors (Fenicis, Grecs i Cartaginesos).',
+  },
+  {
+    id: 'col-mc-2',
+    question: 'En quin ordre cronològic van arribar els tres pobles colonitzadors a les costes mediterrànies?',
+    options: [
+      '1r Fenicis (segle IX aC), 2n Grecs (segle VI aC) i 3r Cartaginesos.',
+      '1r Grecs, 2n Romans i 3r Fenicis.',
+      '1r Cartaginesos, 2n Fenicis i 3r Grecs.',
+      '1r Celtes, 2n Romans i 3r Cartaginesos.',
+    ],
+    answer: '1r Fenicis (segle IX aC), 2n Grecs (segle VI aC) i 3r Cartaginesos.',
+    explanation: 'Fenicis, grecs i cartaginesos van arribar exactament per aquest ordre (recorda el truc alfabètic F - G - C).',
+  },
+  {
+    id: 'col-mc-3',
+    question: 'Quin era el propòsit principal dels pobles colonitzadors i quins quatre metalls buscaven a la Península Ibèrica?',
+    options: [
+      'Era un propòsit econòmic i comercial: buscaven nous mercats i metalls com coure, plata, estany i or.',
+      'Buscaven únicament fusta dels boscos del nord per fer cabanes circulars.',
+      'Venien només a fer turisme a les muntanyes dels Pirineus.',
+      'Buscaven carbó i petroli per a les fàbriques.',
+    ],
+    answer: 'Era un propòsit econòmic i comercial: buscaven nous mercats i metalls com coure, plata, estany i or.',
+    explanation: 'El Dossier destaca que el seu propòsit era econòmic i comercial: buscaven metalls (coure, plata, estany i or) i altres productes.',
+  },
+  {
+    id: 'col-mc-4',
+    question: 'D\'on provenien els fenicis i quina important colònia van fundar al sud peninsular entre els anys 800 i 750 aC?',
+    options: [
+      'Provenien de Fenícia (l\'actual Líban, al Pròxim Orient) i van fundar Gades (Cadis).',
+      'Provenien de Massàlia (Marsella) i van fundar Empòrion (Empúries).',
+      'Provenien de Cartago (Tunísia) i van fundar Cartago Nova (Cartagena).',
+      'Provenien de Roma i van fundar Tàrraco (Tarragona).',
+    ],
+    answer: 'Provenien de Fenícia (l\'actual Líban, al Pròxim Orient) i van fundar Gades (Cadis).',
+    explanation: 'Els fenicis venien de Fenícia (actual Líban), van arribar al segle IX aC i van fundar Gades (Cadis) entre el 800 i el 750 aC.',
+  },
+  {
+    id: 'col-mc-5',
+    question: 'D\'on procedien els grecs que van arribar al litoral mediterrani a partir del segle VI aC i quines colònies van fundar?',
+    options: [
+      'Procedien de la seva colònia de Massàlia (Marsella) i van fundar Empòrion (Empúries) i Rhode (Roses).',
+      'Procedien d\'Egipte pel riu Nil i van fundar Gades (Cadis).',
+      'Procedien del centre d\'Europa i van fundar castres circulars a Galícia.',
+      'Procedien de Cartago i van fundar Eivissa.',
+    ],
+    answer: 'Procedien de la seva colònia de Massàlia (Marsella) i van fundar Empòrion (Empúries) i Rhode (Roses).',
+    explanation: 'Els grecs van venir des de Massàlia (Marsella) al segle VI aC i van fundar Empòrion (Empúries) i Rhode (Roses).',
+  },
+  {
+    id: 'col-mc-6',
+    question: 'D\'on provenien els cartaginesos i quina ciutat van fundar al sud-est peninsular?',
+    options: [
+      'Provenien de Cartago (al nord d\'Àfrica, actual Tunísia i colònia fenícia) i van fundar Qart Hadasht o Cartago Nova (actual Cartagena).',
+      'Provenien de Grècia i van fundar Rhode (Roses).',
+      'Provenien del Líban i van fundar Barcino (Barcelona).',
+      'Provenien de la Xina i van fundar Ilerda (Lleida).',
+    ],
+    answer: 'Provenien de Cartago (al nord d\'Àfrica, actual Tunísia i colònia fenícia) i van fundar Qart Hadasht o Cartago Nova (actual Cartagena).',
+    explanation: 'Els cartaginesos venien de Cartago (actual Tunísia) i van fundar Qart Hadasht / Cartago Nova (Cartagena) i Eivissa.',
+  },
+  {
+    id: 'col-mc-7',
+    question: 'En quines dues zones de la Península es van produir principalment els canvis aportats pels pobles colonitzadors?',
+    options: [
+      'A la franja mediterrània i a la vall del Guadalquivir.',
+      'A la costa cantàbrica i als cims dels Pirineus.',
+      'A Galícia i a les muntanyes d\'Astúries.',
+      'Exclusivament al centre de la Messeta.',
+    ],
+    answer: 'A la franja mediterrània i a la vall del Guadalquivir.',
+    explanation: 'Segons la pàgina 7 del Dossier, els canvis es van produir principalment a la franja mediterrània i a la vall del Guadalquivir.',
+  },
+  {
+    id: 'col-mc-8',
+    question: 'Quines van ser les aportacions dels pobles colonitzadors en l\'àmbit de l\'Agricultura i l\'artesania?',
+    options: [
+      'La difusió de nous cultius i plantes com l\'olivera i l\'espart (i la vinya), i la introducció del torn terrissaire per a la ceràmica.',
+      'La invenció de la pólvora, la brúixola i la impremta.',
+      'La construcció d\'aqüeductes de formigó i amfiteatres per a gladiadors.',
+      'L\'ús exclusiu de la pedra tallada com al Paleolític.',
+    ],
+    answer: 'La difusió de nous cultius i plantes com l\'olivera i l\'espart (i la vinya), i la introducció del torn terrissaire per a la ceràmica.',
+    explanation: 'L\'olivera, l\'espart (més la vinya i l\'arada) i el torn terrissaire van revolucionar l\'agricultura i l\'artesania.',
+  },
+  {
+    id: 'col-mc-9',
+    question: 'Què van aportar els pobles colonitzadors en els àmbits de l\'Economia i de la Cultura i llengua?',
+    options: [
+      'En economia van aportar la moneda (clau pel comerç), i en cultura i llengua l\'alfabet fenici i més tard el grec (fonamentals per a l\'aparició de l\'escriptura).',
+      'En economia van prohibir els mercats i en llengua van imposar l\'anglès.',
+      'En economia van eliminar els metalls i en llengua van inventar els jeroglífics egipcis.',
+      'No van fer cap aportació ni a l\'economia ni a l\'escriptura.',
+    ],
+    answer: 'En economia van aportar la moneda (clau pel comerç), i en cultura i llengua l\'alfabet fenici i més tard el grec (fonamentals per a l\'aparició de l\'escriptura).',
+    explanation: 'La moneda i els alfabets fenici i grec van transformar el comerç i van fer néixer l\'escriptura a la Península.',
+  },
+  {
+    id: 'col-mc-10',
+    question: 'Quines tres grans troballes i jaciments destaca el Dossier dins del Patrimoni artístic dels pobles colonitzadors?',
+    options: [
+      'Els sarcòfags fenicis antropoides de Cadis, el tresor d\'Aliseda i la ciutat grega d\'Empúries.',
+      'Les piràmides de Kheops, la Gran Muralla Xina i el Colosseu de Roma.',
+      'L\'aqüeducte de Segòvia, l\'arc de Berà i el teatre de Mèrida.',
+      'Les coves d\'Altamira, els dòlmens megalítics i els castres celtes.',
+    ],
+    answer: 'Els sarcòfags fenicis antropoides de Cadis, el tresor d\'Aliseda i la ciutat grega d\'Empúries.',
+    explanation: 'A la pàgina 7 del Dossier es destaquen exactament els sarcòfags fenicis antropoides de Cadis, el tresor d\'Aliseda i la ciutat grega d\'Empúries.',
+  },
+]
+
+// ============================================================================
 // PESTANYA 4: ROMANITZACIÓ I HISPÀNIA (romanitzacio)
 // ============================================================================
 export const ROMA_CITIES_BLANKS = [

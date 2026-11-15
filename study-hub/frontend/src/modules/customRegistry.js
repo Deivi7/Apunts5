@@ -69,6 +69,7 @@ const customs = {
   PerimetresAreesWorksheet: () => import('./customs/PerimetresAreesWorksheet.vue'),
   RiverCivilizationsMapLab: () => import('./customs/RiverCivilizationsMapLab.vue'),
   IberianPeoplesLab: () => import('./customs/IberianPeoplesLab.vue'),
+  ColonitzadorsExamLab: () => import('./customs/ColonitzadorsExamLab.vue'),
   RomanHispaniaLab: () => import('./customs/RomanHispaniaLab.vue'),
   RomanBuildingsTallerLab: () => import('./customs/RomanBuildingsTallerLab.vue'),
   EdatAntigaWorksheet: () => import('./customs/EdatAntigaWorksheet.vue'),

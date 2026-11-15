@@ -1,5 +1,5 @@
 <template>
-  <div class="topic-panel-html vue-panel" v-html="safeHtml" />
+  <div class="topic-panel-html vue-panel" @click="handlePanelClick" v-html="safeHtml" />
 </template>
 
 <script setup>
@@ -9,6 +9,22 @@ const props = defineProps({
   html: { type: String, default: '' },
   contentBase: { type: String, default: '' },
 })
+
+function handlePanelClick(event) {
+  const btn = event.target?.closest?.('[data-print-mode]')
+  if (!btn || typeof window === 'undefined') return
+  const mode = btn.getAttribute('data-print-mode')
+  if (mode === 'colonitzadors') {
+    document.body.classList.add('ea-print-colonitzadors-only')
+    window.print()
+    setTimeout(() => {
+      document.body.classList.remove('ea-print-colonitzadors-only')
+    }, 600)
+  } else {
+    document.body.classList.remove('ea-print-colonitzadors-only')
+    window.print()
+  }
+}
 
 /**
  * Contenido didáctico del panel (cuentos, teoría, fichas).
@@ -26,6 +42,7 @@ function sanitizePanelHtml(raw) {
     html = html
       .replace(/(src|href)=("|'|\s*)(?:\.\/)?img\//gi, `$1=$2${base}/img/`)
       .replace(/(src|href)=("|'|\s*)(?:\.\/)?extracted\//gi, `$1=$2${base}/extracted/`)
+      .replace(/(src|href)=("|'|\s*)(?:\.\/)?documents\//gi, `$1=$2${base}/documents/`)
   }
 
   // Contenedores vacíos / inyección JS legacy

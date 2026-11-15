@@ -1279,3 +1279,710 @@ body.dark-mode .du-bad {
   font-weight: 700;
 }
 
+/* ============================================================================
+   ESPECIAL EXAMEN: POBLES COLONITZADORS & BARRA D'IMPRESSIÓ D'APUNTS
+   ============================================================================ */
+.ea-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.ea-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+
+.ea-print-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ea-print-btn--primary {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+}
+
+.ea-print-btn--secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.ea-section-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px dashed rgba(217, 119, 6, 0.35);
+}
+
+.ea-exam-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ea-HighlightBox {
+  background: rgba(245, 158, 11, 0.09);
+  border-left: 4px solid #d97706;
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.ea-subhead {
+  margin: 1.15rem 0 0.55rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.ea-bullet-list {
+  margin: 0.4rem 0 0.9rem;
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.ea-bullet-list li {
+  margin-bottom: 0.35rem;
+}
+
+.ea-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.ea-qa-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #2563eb;
+  border-radius: 0.65rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.ea-qa-card strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  color: var(--text-main);
+}
+
+.ea-qa-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---- ColonitzadorsExamLab.vue ---- */
+.ea-colonitzadors-lab {
+  display: grid;
+  gap: 1rem;
+}
+
+.ea-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ea-lab-tab {
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ea-lab-tab.active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+
+.ea-lab-panel {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.85rem;
+  padding: 1rem 1.15rem;
+}
+
+.ea-game-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.ea-reset-mini {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ea-classifier-stage {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.8rem;
+  padding: 1rem 1.15rem;
+}
+
+.ea-challenge-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.ea-challenge-prompt {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.ea-challenge-sub {
+  margin: 0 0 0.85rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.ea-colon-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.65rem;
+}
+
+.ea-colon-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.ea-colon-choice-btn:hover:not(:disabled) {
+  border-color: #d97706;
+}
+
+.ea-colon-choice-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.92;
+}
+
+.ea-colon-choice-btn.is-correct {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+.ea-colon-choice-btn.is-wrong {
+  background: #fff1f2;
+  border-color: #e11d48;
+  color: #9f1239;
+}
+
+.ea-colon-icon {
+  font-size: 1.2rem;
+}
+
+.ea-colon-choice-btn small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.ea-feedback-banner {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.65rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.ea-feedback-banner.ok {
+  background: #ecfdf5;
+  border: 1.5px solid #059669;
+  color: #065f46;
+}
+
+.ea-feedback-banner.ko {
+  background: #fff1f2;
+  border: 1.5px solid #e11d48;
+  color: #9f1239;
+}
+
+.ea-fb-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ea-btn-retry,
+.ea-btn-next {
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.ea-btn-retry {
+  background: #e11d48;
+  color: #fff;
+}
+
+.ea-btn-next {
+  background: #059669;
+  color: #fff;
+}
+
+/* ---- Tab 2: Preguntes Obertes ---- */
+.ea-written-intro h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.ea-written-intro p {
+  margin: 0 0 0.85rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.ea-written-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ea-written-card {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+}
+
+.ea-written-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.ea-q-num {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #d97706;
+  text-transform: uppercase;
+}
+
+.ea-q-topic {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ea-written-q {
+  margin: 0 0 0.35rem;
+  font-size: 0.94rem;
+}
+
+.ea-written-guide {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ea-written-textarea {
+  width: 100%;
+  border-radius: 0.55rem;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.ea-written-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.ea-check-keywords-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.55rem;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ea-hide-model-btn {
+  padding: 0.42rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ea-model-box {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.ea-keywords-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  margin-bottom: 0.55rem;
+}
+
+.ea-kw-chip {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  font-weight: 700;
+}
+
+.ea-kw-chip.hit {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+.ea-model-answer strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #059669;
+  margin-bottom: 0.2rem;
+}
+
+.ea-model-answer p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* ---- Tab 3: Fitxes del Dossier ---- */
+.ea-dossier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.ea-dossier-pill {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.ea-profile-card {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-top-width: 5px;
+  border-radius: 0.8rem;
+  padding: 1rem 1.15rem;
+}
+
+.ea-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.ea-order-tag {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.ea-profile-header h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ea-century-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.ea-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.ea-profile-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.ea-profile-item strong {
+  display: block;
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+
+.ea-profile-item p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* ---- Tab 4: Fitxa Imprimible ---- */
+.ea-print-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.ea-print-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ea-mode-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.55rem;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ea-mode-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.ea-printable-sheet {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.ea-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.ea-sheet-header h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.ea-sheet-header p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ea-sheet-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ea-sheet-section {
+  margin-bottom: 1rem;
+}
+
+.ea-sheet-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.94rem;
+  color: #b45309;
+}
+
+.ea-sheet-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.ea-sheet-questions {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.84rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ea-sheet-ans {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.ea-sheet-lines {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.ea-line {
+  border-bottom: 1px dashed #94a3b8;
+  height: 1.1rem;
+}
+
+/* ============================================================================
+   ESTILS D'IMPRESSIÓ (@media print) PER ALS APUNTS I FITXES D'EXAMEN
+   ============================================================================ */
+@media print {
+  .site-header,
+  .top-navbar,
+  .hero-banner,
+  .topic-hero,
+  .topic-sidebar,
+  .sidebar,
+  .resource-hub-container,
+  .no-print,
+  .ea-print-toolbar,
+  .ea-hub-links,
+  .ea-lab-tabs,
+  .ea-print-controls {
+    display: none !important;
+  }
+
+  body,
+  .topic-layout,
+  .topic-main,
+  .topic-vue-section {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* Si l'usuari prem "Imprimir Només Apartat Pobles Colonitzadors" des d'Apunts */
+  body.ea-print-colonitzadors-only .topic-panel-html > .du-theory-block:not(#ea-colonitzadors-notes) {
+    display: none !important;
+  }
+
+  .du-theory-block,
+  .du-card,
+  .ea-qa-card,
+  .ea-printable-sheet {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .du-table th,
+  .du-table td {
+    border: 1px solid #94a3b8 !important;
+    color: #000 !important;
+  }
+
+  .ea-img-card img {
+    max-height: 240px !important;
+    object-fit: contain !important;
+  }
+}
+
+
