@@ -11,7 +11,9 @@ const graders = {
   true_false: trueFalseGrader,
   fill_blank: fillBlankGrader,
   matching: matchingGrader,
+  match_pairs: matchingGrader,
   ordering: orderingGrader,
+  order_sequence: orderingGrader,
   memory: memoryGrader,
   custom: customGrader,
 }

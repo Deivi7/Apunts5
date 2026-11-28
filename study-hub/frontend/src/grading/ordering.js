@@ -2,7 +2,7 @@ import { normalizeText, result } from './utils.js'
 
 export const orderingGrader = {
   grade(exercise, answers) {
-    const expected = (exercise.content?.order || []).map(normalizeText)
+    const expected = (exercise.content?.order || exercise.content?.items || []).map(normalizeText)
     const given = (answers?.order || []).map(normalizeText)
     const maxScore = exercise.maxScore || expected.length || 1
     let score = 0

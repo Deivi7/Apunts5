@@ -9,36 +9,66 @@
       "category": "troncales",
       "driveUrl": "https://drive.google.com/open?id=13tRZMTQ0Oa0nawxQl2TMCf-zWQ64mx8l&usp=drive_copy",
       "localFolder": "castellano/",
-      "description": "Signos de puntuación, taller ortográfico, el abecedario RAE y uso del diccionario online.",
+      "description": "Comunicación, diccionario, signos de puntuación, texto argumentativo, sustantivo, diptongos/hiatos, determinantes, pronombres, adjetivo, expresión oral y proyecto experto.",
       "topics": [
         {
           "id": "comunicacion",
-          "title": "Lenguaje, Comunicación & El Diccionario",
-          "shortTitle": "Comunicación & Diccionario",
-          "desc": "Elementos de la comunicación, tipos de diccionarios, orden alfabético de palabras, taller de cómic y práctica RAE.",
-          "badge": "Vue",
+          "title": "Lenguaje, Comunicación, Textos, Narración & El Diccionario (Tema 1)",
+          "shortTitle": "Comunicación, Textos & Diccionario (Tema 1)",
+          "desc": "Elementos de la comunicación, tipos de diccionarios, orden alfabético, los textos, la narración, taller de cómic y práctica RAE.",
+          "badge": "Tema 1",
           "language": "es",
           "vueModule": "castellano/comunicacion",
           "migrated": true
         },
         {
           "id": "signo_puntuacion",
-          "title": "Signos de Puntuación & Ortografía",
-          "shortTitle": "Signos de Puntuación",
+          "title": "Signos de Puntuación & Ortografía (Tema 1)",
+          "shortTitle": "Signos de Puntuación (Tema 1)",
           "desc": "Taller interactivo de puntuación, mayúsculas, reto de orden alfabético y tarjetas de estudio.",
-          "badge": "Vue",
+          "badge": "Tema 1",
           "language": "es",
           "vueModule": "castellano/signo_puntuacion",
           "migrated": true
         },
         {
           "id": "tema2",
-          "title": "Tema 2: El Verbo, Acentuación & Tecnicismos",
-          "shortTitle": "El Verbo & Acentuación",
-          "desc": "Formas no personales del verbo, acentuación, tecnicismos, parónimas y misión espacial.",
-          "badge": "Vue",
+          "title": "Texto Argumentativo, Propiedades, Acentuación, Sustantivo & Verbo (Tema 2)",
+          "shortTitle": "Argumentación, Acentuación & Sustantivo (Tema 2)",
+          "desc": "Texto argumentativo, propiedades textuales, acentuación (agudas, llanas, esdrújulas), el sustantivo (clases, género y número), el verbo y tecnicismos.",
+          "badge": "Tema 2",
           "language": "es",
           "vueModule": "castellano/tema2",
+          "migrated": true
+        },
+        {
+          "id": "tema3",
+          "title": "Diptongos e Hiatos, Determinantes, Pronombres & Adjetivo (Tema 3)",
+          "shortTitle": "Diptongos, Determinantes, Pronombres & Adjetivo (Tema 3)",
+          "desc": "Acentuación de diptongos e hiatos, los 7 tipos de determinantes, pronombres personales tónicos y átonos, y el adjetivo y sus grados.",
+          "badge": "Tema 3",
+          "language": "es",
+          "vueModule": "castellano/tema3",
+          "migrated": true
+        },
+        {
+          "id": "expresion_oral",
+          "title": "Expresión Oral y Escrita: Opinión Personal (Expresión Escrita-Oral)",
+          "shortTitle": "Opinión Personal (Expresión Escrita-Oral)",
+          "desc": "Guía en 4 pasos para preparar y defender tu exposición oral de opinión personal: tesis, 3 argumentos, conectores, conclusión y oratoria.",
+          "badge": "Expresión Oral",
+          "language": "es",
+          "vueModule": "castellano/expresion_oral",
+          "migrated": true
+        },
+        {
+          "id": "experto",
+          "title": "Me Convierto en Experto: El Verbo y Tipos de Estrofas (Proyecto Experto)",
+          "shortTitle": "El Verbo & Tipos de Estrofas (Proyecto Experto)",
+          "desc": "Proyecto de exposición en clase: 1) El verbo y la conjugación verbal y 2) El poema, la rima y los diferentes tipos de estrofas.",
+          "badge": "Proyecto Experto",
+          "language": "es",
+          "vueModule": "castellano/experto",
           "migrated": true
         }
       ]
@@ -55,10 +85,10 @@
       "topics": [
         {
           "id": "wordslist",
-          "title": "Laboratory Words List & Vocabulary",
-          "shortTitle": "Vocabulario Lab",
-          "desc": "Science vocabulary, flashcards con pronunciación, emparejamiento de definiciones y quiz.",
-          "badge": "Vue · EN",
+          "title": "Madame Curie's Life & Laboratory Words List (Units 1 & 2)",
+          "shortTitle": "Curie's Life & Lab Tools (Units 1 & 2)",
+          "desc": "Madame Curie's life video & biography quiz, Science vocabulary, flashcards con pronunciación, memory y quiz.",
+          "badge": "Units 1 & 2 · EN",
           "language": "en",
           "vueModule": "curie/wordslist",
           "migrated": true
@@ -139,40 +169,40 @@
       "topics": [
         {
           "id": "coordenadas",
-          "title": "Tema 1: Orienta't i atrapa'ls (Coordenades & Pokémon)",
-          "shortTitle": "Orienta't i atrapa'ls",
-          "desc": "Radar Team Rocket, generador de coordenades i silueta de Pikachu.",
-          "badge": "Vue",
+          "title": "Orienta't i atrapa'ls: Coordenades, Terra i Mapes (Tema 1)",
+          "shortTitle": "Orienta't i atrapa'ls (Tema 1)",
+          "desc": "Radar Team Rocket, moviments de la Terra, tipus de mapes, generador de coordenades i silueta de Pikachu.",
+          "badge": "Tema 1",
           "language": "ca",
           "vueModule": "projecte/coordenadas",
           "migrated": true
         },
         {
           "id": "pasdeltemps",
-          "title": "Tema 2: El pas del temps (Història & Nombres Romans)",
-          "shortTitle": "El pas del temps",
-          "desc": "Etapes de la història, mesura del temps i nombres romans.",
-          "badge": "Vue",
+          "title": "El pas del temps: Etapes de la Història & Nombres Romans (Tema 2)",
+          "shortTitle": "El pas del temps (Tema 2)",
+          "desc": "Etapes de la història, fonts històriques, mesura del temps i nombres romans.",
+          "badge": "Tema 2",
           "language": "ca",
           "vueModule": "projecte/pasdeltemps",
           "migrated": true
         },
         {
           "id": "romanos",
-          "title": "Números Romanos — El Imperio de las Cifras",
-          "shortTitle": "Números Romanos",
+          "title": "Números Romanos — El Imperio de las Cifras (Tema 2)",
+          "shortTitle": "Números Romanos (Tema 2)",
           "desc": "Conversor, detective de errores, siglos, reloj romano y sprint del Coliseo.",
-          "badge": "Vue",
+          "badge": "Tema 2",
           "language": "es",
           "vueModule": "projecte/romanos",
           "migrated": true
         },
         {
           "id": "edat_antiga",
-          "title": "Una mica més d'història: L'Edat Antiga (Civilitzacions, Ibers, Celtes i Roma)",
-          "shortTitle": "L'Edat Antiga",
+          "title": "Una mica més d'història: L'Edat Antiga i Pobles Colonitzadors (Tema 3)",
+          "shortTitle": "L'Edat Antiga & Colonitzadors (Tema 3)",
           "desc": "Civilitzacions fluvials, Ibers i Celtes, pobles colonitzadors, la Romanització d'Hispània i edificis romans.",
-          "badge": "Vue · Nou",
+          "badge": "Tema 3",
           "language": "ca",
           "vueModule": "projecte/edat_antiga",
           "migrated": true
@@ -187,36 +217,46 @@
       "category": "troncales",
       "driveUrl": "https://drive.google.com/open?id=1HJx9E-8g6z7rw6ugg21xfUoyrx3zF7sv&usp=drive_copy",
       "localFolder": "catala/",
-      "description": "Comprensió lectora, sinònims, síl·labes, dígrafs i expressió escrita.",
+      "description": "Comunicació, síl·laba i dígrafs, substantiu, diftongs i hiats, accentuació, diacrítics, determinants, adjectiu, pronoms, ortografia i el verb.",
       "topics": [
         {
           "id": "sant_baldiri",
-          "title": "Tema 1: L'escola de Sant Baldiri",
-          "shortTitle": "Sant Baldiri & Dígrafs",
-          "desc": "Comprensió, sinònims, síl·labes i classes de noms.",
-          "badge": "Vue",
+          "title": "L'escola de Sant Baldiri: Comunicació, Síl·laba, Nom i Notícia (Tema 1)",
+          "shortTitle": "Sant Baldiri, Síl·laba & Nom (Tema 1)",
+          "desc": "Comprensió, comunicació, sinònims, síl·labes i dígrafs, classes de noms, diccionari i la notícia.",
+          "badge": "Tema 1",
           "language": "ca",
           "vueModule": "catala/sant_baldiri",
           "migrated": true
         },
         {
           "id": "posat_a_prova_1",
-          "title": "Posa't a prova 1 (Examen Oficial & Nivell Pro)",
-          "shortTitle": "Posa't a prova 1",
-          "desc": "Examen oficial interactiu de Català amb mode Pro.",
-          "badge": "Vue",
+          "title": "Posa't a prova 1: Examen Oficial & Nivell Pro (Tema 1)",
+          "shortTitle": "Posa't a prova 1 (Tema 1)",
+          "desc": "Examen oficial interactiu de Català amb mode Pro i entrenador infinit.",
+          "badge": "Tema 1",
           "language": "ca",
           "vueModule": "catala/posat_a_prova_1",
           "migrated": true
         },
         {
           "id": "tema2",
-          "title": "Tema 2: Una trobada anguniosa",
-          "shortTitle": "Tema 2: Una trobada anguniosa",
-          "desc": "Polisèmia, accentuació, adjectiu i taller de mail.",
-          "badge": "Vue",
+          "title": "Una trobada anguniosa: Diftongs, Accentuació, Diacrític, Determinants, Adjectiu i Pronoms (Tema 2)",
+          "shortTitle": "Accentuació, Determinants & Adjectiu (Tema 2)",
+          "desc": "Diftongs i hiats, accentuació, accent diacrític, determinants, adjectiu, pronoms personals forts, polisèmia i taller de mail.",
+          "badge": "Tema 2",
           "language": "ca",
           "vueModule": "catala/tema2",
+          "migrated": true
+        },
+        {
+          "id": "tema3",
+          "title": "Ortografia Catalana (B/V, S/SS/C/Ç/Z, G/J/TG/TJ/TX/IG) & El Verb (Tema 3)",
+          "shortTitle": "Ortografia & El Verb (Tema 3)",
+          "desc": "Objectius del Tema 3 del Genially de Moodle i fitxa d'ortografia: b/v, sibilants, palatals, m/n/ny, h i el verb (3 conjugacions, arrel, desinència i temps).",
+          "badge": "Tema 3",
+          "language": "ca",
+          "vueModule": "catala/tema3",
           "migrated": true
         }
       ]

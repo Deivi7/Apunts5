@@ -61,6 +61,97 @@ export default createModule({
         },
       },
     ],
+    textos_narracion: [
+      {
+        id: 'com-textos-prop',
+        type: 'matching',
+        title: 'Propiedades y tipos de textos (Genially Tema 1)',
+        instructions: 'Empareja cada propiedad o tipo de texto con su definición exacta.',
+        maxScore: 8,
+        config: { xp: 16 },
+        content: {
+          pairs: [
+            { left: 'Coherencia', right: 'Relación lógica entre las ideas del texto sin contradicciones' },
+            { left: 'Cohesión', right: 'Conexión de las partes mediante conectores y signos de puntuación' },
+            { left: 'Adecuación', right: 'Adaptación del texto a la situación comunicativa y al receptor' },
+            { left: 'Texto narrativo', right: 'Relata hechos reales o imaginarios que pasan a unos personajes' },
+            { left: 'Texto descriptivo', right: 'Cuenta cómo son las personas, objetos, lugares o animales' },
+            { left: 'Texto dialogado', right: 'Reproduce literalmente las palabras de los personajes' },
+            { left: 'Texto expositivo', right: 'Explica de forma objetiva unos hechos o un tema para informar' },
+            { left: 'Texto argumentativo', right: 'Defiende ideas y expresa opiniones con razones para convencer' },
+          ],
+        },
+      },
+      {
+        id: 'com-narracion-mc',
+        type: 'multiple_choice',
+        title: 'Elementos y estructura de la narración',
+        instructions: 'Elige la opción correcta según la teoría oficial del Tema 1.',
+        maxScore: 5,
+        config: { xp: 15 },
+        content: {
+          questions: [
+            {
+              id: 'nar1',
+              prompt: 'Si el narrador cuenta la historia en 3ª persona sin participar en ella, es un…',
+              options: ['Narrador externo', 'Narrador interno protagonista', 'Personaje antagonista'],
+              correct: 'Narrador externo',
+            },
+            {
+              id: 'nar2',
+              prompt: 'Si el narrador participa en la historia y habla en 1ª persona («Yo entré al castillo…»), es un…',
+              options: ['Narrador interno', 'Narrador externo', 'Texto expositivo'],
+              correct: 'Narrador interno',
+            },
+            {
+              id: 'nar3',
+              prompt: '¿Cómo se llaman las tres partes de la estructura de una narración?',
+              options: [
+                'Planteamiento, nudo y desenlace',
+                'Tesis, argumentos y conclusión',
+                'Saludo, cuerpo y despedida',
+              ],
+              correct: 'Planteamiento, nudo y desenlace',
+            },
+            {
+              id: 'nar4',
+              prompt: '¿En qué parte de la narración se presenta a los personajes, el tiempo y el lugar?',
+              options: ['En el planteamiento', 'En el nudo', 'En el desenlace'],
+              correct: 'En el planteamiento',
+            },
+            {
+              id: 'nar5',
+              prompt: '¿En qué parte de la narración aparece el problema o conflicto principal y en cuál se resuelve?',
+              options: [
+                'El conflicto aparece en el nudo y se resuelve en el desenlace',
+                'El conflicto aparece en el desenlace y se resuelve en el planteamiento',
+                'El conflicto solo aparece en los textos descriptivos',
+              ],
+              correct: 'El conflicto aparece en el nudo y se resuelve en el desenlace',
+            },
+          ],
+        },
+      },
+      {
+        id: 'com-narracion-ord',
+        type: 'ordering',
+        title: 'Ordena la estructura de una narración de principio a fin',
+        maxScore: 3,
+        config: { xp: 10 },
+        content: {
+          items: [
+            'Planteamiento: se presenta a los personajes, el lugar y la época en que empieza el relato.',
+            'Nudo: surge el problema o conflicto central al que deben enfrentarse los personajes.',
+            'Desenlace: se resuelve el conflicto y la historia llega a su final.',
+          ],
+          order: [
+            'Planteamiento: se presenta a los personajes, el lugar y la época en que empieza el relato.',
+            'Nudo: surge el problema o conflicto central al que deben enfrentarse los personajes.',
+            'Desenlace: se resuelve el conflicto y la historia llega a su final.',
+          ],
+        },
+      },
+    ],
     datealpie: [
       {
         id: 'com-date-1',

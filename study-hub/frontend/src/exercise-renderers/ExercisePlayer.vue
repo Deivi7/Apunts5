@@ -62,7 +62,9 @@ const TYPE_LABELS = {
   true_false: 'Verdadero / Falso',
   fill_blank: 'Completar',
   matching: 'Emparejar',
+  match_pairs: 'Emparejar',
   ordering: 'Ordenar',
+  order_sequence: 'Ordenar',
   memory: 'Memoria',
   custom: 'Actividad',
 }

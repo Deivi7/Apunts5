@@ -81,10 +81,10 @@ export const FLUVIALS_TF = [
 // PESTANYA 3: IBERS, CELTES I POBLES COLONITZADORS (pobles)
 // ============================================================================
 export const POBLES_SEQUENCE = [
-  '1r: Els Fenicis arriben des del Pròxim Orient (Líban) i funden Gades (Cadis) al segle IX-VIII aC.',
-  '2n: Els Grecs arriben des de Massàlia i funden Empòrion (Empúries) i Rhode (Roses) al segle VI aC.',
-  '3r: Els Cartaginesos arriben des del nord d\'Àfrica i funden Qart Hadasht (Cartagena) i Eivissa.',
-  '4t: Els Romans desembarquen a Empúries l\'any 218 aC durant les Guerres Púniques.',
+  'Els Fenicis arriben des de Fenícia (actual Líban) i funden colònies al sud com Gades (Cadis).',
+  'Els Grecs arriben des de la seva colònia de Massàlia (Marsella) i funden Empòrion (Empúries) i Rhode (Roses).',
+  'Els Cartaginesos arriben des de Cartago (actual Tunísia) i funden Qart Hadasht (Cartagena) i Eivissa.',
+  'Els Romans desembarquen a Empúries durant les Guerres Púniques per enfrontar-se als cartaginesos.',
 ]
 
 export const POBLES_MC = [
@@ -145,11 +145,11 @@ export const POBLES_PAIRS = [
 // PESTANYA NOVA: POBLES COLONITZADORS — ESPECIAL EXAMEN (colonitzadors)
 // ============================================================================
 export const COLONITZADORS_SEQUENCE = [
-  '1r: Segle IX aC (800–750 aC) — Els Fenicis arriben des de Fenícia (actual Líban) i funden Gades (Cadis) al sud peninsular.',
-  '2n: Segle VI aC (~600 aC) — Els Grecs arriben des de la seva colònia de Massàlia (Marsella) i funden Empòrion (Empúries) i Rhode (Roses).',
-  '3r: Segles V–III aC — Els Cartaginesos arriben des de Cartago (actual Tunísia) i funden Qart Hadasht (Cartagena) i Eivissa.',
-  '4t: Segle V aC — Gràcies al contacte amb fenicis i grecs, els Ibers introdueixen l\'escriptura ibèrica i l\'ús de la moneda.',
-  '5è: Any 218 aC — Els Romans desembarquen a Empúries per enfrontar-se als cartaginesos a les Guerres Púniques.',
+  'Els Fenicis naveguen des de Fenícia (actual Líban) cap a l\'oest i funden Gades (Cadis) al sud peninsular.',
+  'Els Grecs arriben procedents de la seva colònia de Massàlia (Marsella) i funden Empòrion (Empúries) i Rhode (Roses).',
+  'Els Cartaginesos arriben des de Cartago (actual Tunísia) i s\'expandeixen fundant Qart Hadasht (Cartagena) i Eivissa.',
+  'Els Romans desembarquen a Empòrion (Empúries) i derroten els cartaginesos a les Guerres Púniques.',
+  'L\'emperador August domina la franja cantàbrica i completa la conquesta romana de tota Hispània.',
 ]
 
 export const COLONITZADORS_COLONIES_PAIRS = [

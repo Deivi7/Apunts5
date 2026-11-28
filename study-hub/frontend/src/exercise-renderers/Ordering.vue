@@ -30,6 +30,7 @@ import { ref, watch } from 'vue'
 const props = defineProps({
   exercise: { type: Object, required: true },
   modelValue: { type: Object, default: () => ({}) },
+  gradeResult: { type: Object, default: null },
 })
 const emit = defineEmits(['update:modelValue'])
 
@@ -37,16 +38,33 @@ const order = ref([])
 const dragIndex = ref(-1)
 const overIndex = ref(-1)
 
+function initOrder() {
+  const base = props.exercise.content?.items || props.exercise.content?.order || []
+  const shuffled = [...base].sort(() => Math.random() - 0.5)
+  if (base.length > 1 && shuffled.every((v, i) => v === base[i])) {
+    ;[shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]]
+  }
+  order.value = shuffled
+  emit('update:modelValue', { order: [...order.value] })
+  dragIndex.value = -1
+  overIndex.value = -1
+}
+
 watch(
   () => props.exercise.id,
   () => {
-    const base = props.exercise.content?.items || props.exercise.content?.order || []
-    order.value = [...base].sort(() => Math.random() - 0.5)
-    emit('update:modelValue', { order: [...order.value] })
-    dragIndex.value = -1
-    overIndex.value = -1
+    initOrder()
   },
   { immediate: true },
+)
+
+watch(
+  () => props.modelValue,
+  (val) => {
+    if ((!val || !val.order) && order.value.length) {
+      emit('update:modelValue', { order: [...order.value] })
+    }
+  },
 )
 
 function commit(next) {

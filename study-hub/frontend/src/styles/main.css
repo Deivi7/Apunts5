@@ -1,9 +1,9 @@
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
 
-/* Design system original del hub */
-@import "../../../../assets/css/common.css";
-@import "../../../../index.css";
+/* Design system del hub */
+@import "./common.css";
+@import "./hub.css";
 @import "./exercises.css";
 
 /* Ajustes mínimos para la capa Vue (sin reinventar el look) */

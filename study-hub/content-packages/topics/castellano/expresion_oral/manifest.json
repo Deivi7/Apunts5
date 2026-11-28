@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "subjectId": "castellano",
+  "topicId": "expresion_oral",
+  "title": "Expresión Oral y Escrita: Opinión Personal (Expresión Escrita-Oral)",
+  "language": "es",
+  "contentBase": "/content/castellano/expresion_oral",
+  "sections": [
+    {
+      "id": "apuntes",
+      "title": "1. Apuntes: Los 4 Pasos",
+      "desc": "Guía oficial del Genially de Opinión Personal",
+      "role": "theory",
+      "icon": "🎙️"
+    },
+    {
+      "id": "estructura",
+      "title": "2. Taller: Tesis y Argumentos",
+      "desc": "Ordena la exposición y usa conectores",
+      "role": "interactive",
+      "icon": "🧩"
+    },
+    {
+      "id": "oratoria",
+      "title": "3. Reto del Orador",
+      "desc": "Exposición en clase y lenguaje no verbal",
+      "role": "interactive",
+      "icon": "🏆"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Genially Oficial: Expresión Oral - Opinión Personal",
+      "subtitle": "Presentación interactiva de Moodle con los 4 pasos de la exposición oral.",
+      "url": "https://view.genially.com/675722a6f36326c4e95d95db"
+    },
+    {
+      "title": "Carpeta Google Drive: Castellà (PDFs Texto Argumentativo)",
+      "subtitle": "Carpeta oficial con Actividades, Información, Redacto y Exposición del texto argumentativo.",
+      "url": "https://drive.google.com/drive/u/0/folders/13tRZMTQ0Oa0nawxQl2TMCf-zWQ64mx8l"
+    }
+  ],
+  "documents": [],
+  "panelIds": [],
+  "theoryHtml": "<div class=\"content-card\">\n  <div class=\"card-header-styled\">\n    <span style=\"font-size: 1.8rem;\">🎙️</span>\n    <div>\n      <h2>Expresión Oral y Escrita: Opinión Personal (Expresión Escrita-Oral)</h2>\n      <p style=\"margin: 0; color: var(--text-muted); font-size: 0.88rem;\">Guía oficial en 4 pasos para preparar, redactar y exponer tu opinión personal con tesis, 3 argumentos, conectores y conclusión.</p>\n    </div>\n  </div>\n\n  <div class=\"resource-hub-container\">\n    <h3 style=\"margin-top: 0; color: var(--primary);\">🌐 Enlaces & Recursos Digitales (Genially & Carpeta Drive)</h3>\n    <div class=\"hub-links-grid\">\n      <a href=\"https://view.genially.com/675722a6f36326c4e95d95db\" target=\"_blank\" class=\"hub-link-item\">\n        <span class=\"hub-link-icon\">✨</span>\n        <div>\n          <div class=\"hub-link-title\">Genially Oficial: Expresión Oral - Opinión Personal</div>\n          <div class=\"hub-link-sub\">Guía de clase con los 4 pasos de la exposición oral</div>\n        </div>\n      </a>\n      <a href=\"https://drive.google.com/drive/u/0/folders/13tRZMTQ0Oa0nawxQl2TMCf-zWQ64mx8l\" target=\"_blank\" class=\"hub-link-item\">\n        <span class=\"hub-link-icon\">📁</span>\n        <div>\n          <div class=\"hub-link-title\">Carpeta Google Drive: Castellà (Texto Argumentativo)</div>\n          <div class=\"hub-link-sub\">Información, Actividades, Redacto y Exposición del Texto Argumentativo</div>\n        </div>\n      </a>\n    </div>\n  </div>\n\n  <div class=\"theory-block\">\n    <span class=\"theory-title-badge\">Genially Expresión Oral • Los 4 Pasos</span>\n    <h3 style=\"margin-top:0.4rem; color: var(--text-main);\">Los 4 Pasos para Preparar tu Exposición de Opinión Personal</h3>\n\n    <div class=\"cheat-sheet-grid\">\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #2563eb;\">\n        <div class=\"cheat-card-title\" style=\"color:#2563eb;\">Paso 1: Elige el Tema</div>\n        <p style=\"margin:0; font-size:0.85rem; color:var(--text-main);\">\n          Elige un tema de interés sobre el que tengas una <strong>opinión clara</strong> (por ejemplo: el uso de móviles a los 10 años, los deberes escolares, el deporte, el cuidado de los animales o el reciclaje).\n        </p>\n      </div>\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #059669;\">\n        <div class=\"cheat-card-title\" style=\"color:#059669;\">Paso 2: Busca 3 Argumentos</div>\n        <p style=\"margin:0; font-size:0.85rem; color:var(--text-main);\">\n          Busca información y piensa al menos <strong>3 razones o argumentos sólidos</strong> (datos, ejemplos reales, causas y consecuencias) que demuestren por qué tienes razón.\n        </p>\n      </div>\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #7c3aed;\">\n        <div class=\"cheat-card-title\" style=\"color:#7c3aed;\">Paso 3: Organiza la Estructura</div>\n        <p style=\"margin:0; font-size:0.85rem; color:var(--text-main);\">\n          Ordena tu guion en las 3 partes del texto argumentativo:<br>\n          1. <strong>Introducción / Tesis</strong> (tu opinión).<br>\n          2. <strong>Desarrollo / Argumentos</strong> unidos con conectores.<br>\n          3. <strong>Conclusión</strong> (resumen final).\n        </p>\n      </div>\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #d97706;\">\n        <div class=\"cheat-card-title\" style=\"color:#d97706;\">Paso 4: Ensaya la Oratoria</div>\n        <p style=\"margin:0; font-size:0.85rem; color:var(--text-main);\">\n          Ensaya en voz alta cuidando la <strong>entonación</strong>, el <strong>volumen</strong>, la <strong>postura corporal</strong> y el <strong>contacto visual</strong> con tus compañeros (sin leer el papel todo el rato).\n        </p>\n      </div>\n    </div>\n\n    <div class=\"didactic-qa-card\" style=\"margin-top: 1.25rem;\">\n      <div class=\"didactic-qa-title\">🔗 Caja de Conectores para tu Opinión Personal</div>\n      <p style=\"margin: 0; line-height: 1.65; color: var(--text-main);\">\n        • <strong>Para expresar tu tesis (opinión):</strong> <em>En mi opinión, Desde mi punto de vista, Yo creo que, Considero que…</em><br>\n        • <strong>Para ordenar tus 3 argumentos:</strong> <em>En primer lugar, En segundo lugar, Además, Por otra parte, También…</em><br>\n        • <strong>Para dar ejemplos o causas:</strong> <em>Por ejemplo, Porque, Ya que, Dado que…</em><br>\n        • <strong>Para cerrar con la conclusión:</strong> <em>En conclusión, En resumen, Por todo ello, Para terminar…</em>\n      </p>\n    </div>\n  </div>\n</div>\n"
+}

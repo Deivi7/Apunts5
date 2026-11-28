@@ -14,8 +14,15 @@
       "icon": "📖"
     },
     {
+      "id": "curie_life",
+      "title": "2. Madame Curie's Life",
+      "desc": "Moodle video & biography quiz",
+      "role": "interactive",
+      "icon": "🎬"
+    },
+    {
       "id": "flashcards",
-      "title": "2. Tarjetas & Audio",
+      "title": "3. Tarjetas & Audio",
       "desc": "35 tarjetas con voz nativa",
       "role": "interactive",
       "icon": "🎴",
@@ -23,7 +30,7 @@
     },
     {
       "id": "memory",
-      "title": "3. Parejas de Memoria",
+      "title": "4. Parejas de Memoria",
       "desc": "Empareja término y significado",
       "role": "interactive",
       "icon": "🧩",
@@ -31,7 +38,7 @@
     },
     {
       "id": "quiz",
-      "title": "4. Quiz de Laboratorio",
+      "title": "5. Quiz de Laboratorio",
       "desc": "10 preguntas multirespuesta",
       "role": "interactive",
       "icon": "🔘",
@@ -39,7 +46,7 @@
     },
     {
       "id": "spelling",
-      "title": "5. Reto de Ortografía",
+      "title": "6. Reto de Ortografía",
       "desc": "Escribe los términos en inglés",
       "role": "interactive",
       "icon": "✍️",
@@ -47,7 +54,7 @@
     },
     {
       "id": "sorter",
-      "title": "6. Clasificador Veloz",
+      "title": "7. Clasificador Veloz",
       "desc": "Clasifica a contrarreloj",
       "role": "interactive",
       "icon": "🎯",
@@ -55,7 +62,7 @@
     },
     {
       "id": "cheatsheet",
-      "title": "7. Chuleta & Tablas",
+      "title": "8. Chuleta & Tablas",
       "desc": "Resumen completo e imprimible",
       "role": "interactive",
       "icon": "📋",
@@ -73,6 +80,7 @@
   ],
   "theoryHtml": "<section class=\"theory-didactica\" lang=\"en\"><h2>What is it and why?</h2><p>Laboratory English helps you name tools, actions, science areas and jobs used in Madame Curie Science class.</p><h2>Key rules</h2><ul><li>Learn the English term and its meaning.</li><li>Listen to the pronunciation and repeat aloud.</li><li>Group words by family: verbs, containers, measuring tools, safety gear, -y sciences, -ist jobs.</li></ul><h2>Good vs bad</h2><ul><li><strong>Good:</strong> beaker = glass container for liquids</li><li><strong>Bad:</strong> calling a beaker a “cup” in a lab report</li></ul><h2>Teacher tip</h2><p>If it ends in -y it is often a science area (Biology). If it ends in -ist it is often a person (Biologist).</p><h2>1-minute summary</h2><p>Flashcards → memory → quiz → spelling → sorter. Practise until the 35 lab words feel natural.</p></section>",
   "panelIds": [
+    "panel-curie_life",
     "panel-flashcards",
     "panel-memory",
     "panel-quiz",

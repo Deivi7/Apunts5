@@ -246,6 +246,24 @@ export default createModule({
     ],
     expressio: [
       {
+        id: 'cat-sb-noticia-match',
+        type: 'matching',
+        title: 'Expressió escrita: La notícia (Genially Oficial Tema 1)',
+        instructions: 'Emparella cada part o pregunta bàsica de la notícia amb la seva funció.',
+        maxScore: 6,
+        config: { xp: 15 },
+        content: {
+          pairs: [
+            { left: 'Titular', right: 'Frase breu i cridanera que resumeix el tema principal de la notícia' },
+            { left: 'Entradeta o Subtítol', right: 'Primer paràgraf breu que destaca les dades més importants abans del cos' },
+            { left: 'Cos de la notícia', right: 'Desenvolupament complet dels fets responent a les 6 preguntes bàsiques' },
+            { left: 'Imatge i peu de foto', right: 'Fotografia que il·lustra el fet amb una frase explicativa a sota' },
+            { left: 'Les 6 preguntes bàsiques (6W)', right: 'Què?, Qui?, Quan?, On?, Com? i Per què?' },
+            { left: 'Objectiu de la notícia', right: 'Informar de manera objectiva sobre un fet actual d’interès' },
+          ],
+        },
+      },
+      {
         id: 'cat-sb-expr',
         type: 'fill_blank',
         title: 'Expressió escrita: paraules clau',

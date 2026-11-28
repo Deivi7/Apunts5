@@ -46,6 +46,64 @@ export default createModule({
     },
   ],
   exercisesBySection: {
+    curie_life: [
+      {
+        id: 'curie-life-quiz',
+        type: 'multiple_choice',
+        title: "Who Was Marie Curie? (Moodle Unit 1 Quiz)",
+        instructions: 'Watch the video above and answer these questions in English.',
+        maxScore: 6,
+        config: { xp: 18 },
+        content: {
+          questions: [
+            {
+              id: 'mc1',
+              prompt: 'Where was Marie Skłodowska-Curie born in 1867?',
+              options: ['Warsaw, Poland', 'London, England', 'Madrid, Spain'],
+              correct: 'Warsaw, Poland',
+            },
+            {
+              id: 'mc2',
+              prompt: 'To which city and university did she move in 1891 to study Physics and Mathematics?',
+              options: ['Paris (the Sorbonne University)', 'Rome (University of Rome)', 'Berlin (University of Berlin)'],
+              correct: 'Paris (the Sorbonne University)',
+            },
+            {
+              id: 'mc3',
+              prompt: 'Which two radioactive chemical elements did Marie and Pierre Curie discover in 1898?',
+              options: ['Polonium and Radium', 'Oxygen and Hydrogen', 'Gold and Silver'],
+              correct: 'Polonium and Radium',
+            },
+            {
+              id: 'mc4',
+              prompt: 'Why did she name the first element she discovered "Polonium"?',
+              options: ['In honor of her native country, Poland', 'After a French king', 'Because it was used to play polo'],
+              correct: 'In honor of her native country, Poland',
+            },
+            {
+              id: 'mc5',
+              prompt: 'What historic achievement makes Marie Curie unique in the history of the Nobel Prize?',
+              options: [
+                'She was the first woman to win a Nobel Prize and the first person to win two Nobel Prizes in two different sciences (Physics & Chemistry)',
+                'She invented the telescope in 1609',
+                'She won the Nobel Prize in Literature',
+              ],
+              correct: 'She was the first woman to win a Nobel Prize and the first person to win two Nobel Prizes in two different sciences (Physics & Chemistry)',
+            },
+            {
+              id: 'mc6',
+              prompt: 'How did Marie Curie help wounded soldiers during World War I?',
+              options: [
+                'She created mobile X-ray vans ("Petites Curies") to help doctors locate fractures and bullets',
+                'She built submarines',
+                'She worked as a pilot',
+              ],
+              correct: 'She created mobile X-ray vans ("Petites Curies") to help doctors locate fractures and bullets',
+            },
+          ],
+        },
+      },
+    ],
     flashcards: [
       {
         id: 'curie-flash-all',

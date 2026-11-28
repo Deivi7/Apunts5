@@ -4,11 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 import path from 'node:path'
-import { serveLegacyHub } from './plugins/serveLegacyHub.js'
 
 const frontendRoot = fileURLToPath(new URL('.', import.meta.url))
 const studyHubRoot = path.resolve(frontendRoot, '..')
-const repoRoot = path.resolve(studyHubRoot, '..')
 /** GitHub Pages del repo Deivi7/Apunts5 → base `/Apunts5/`. Local: `/`. */
 const base = process.env.VITE_BASE || '/'
 
@@ -17,7 +15,6 @@ export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
-    serveLegacyHub(repoRoot),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'offline.html', 'icons/icon.svg'],
@@ -41,7 +38,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/content\//, /\/legacy\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/content\//],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
@@ -90,7 +87,7 @@ export default defineConfig({
   server: {
     port: 5173,
     fs: {
-      allow: [repoRoot, studyHubRoot],
+      allow: [studyHubRoot],
     },
     proxy: {
       '/api': {

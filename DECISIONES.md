@@ -121,6 +121,7 @@ Cada asignatura cuenta con su carpeta propia en la raíz:
 | **01/11/2026** | Migración Vue de todos los `Apuntes.html` + registro de `mates/romanos`. | Shell TopicLayout, renderizadores, customs y LegacyFrame para parity de mecánicas especializadas. |
 | **01/11/2026** | Fase 5: PWA + IndexedDB (Dexie) solo para catálogo/recursos/prefs. | Offline-first sin guardar resultados locales; guard de `localStorage`; banner online→local. |
 | **01/11/2026** | Fase 6: Backend Hono + auth Argon2id + sesiones; SQL MySQL/MariaDB (+ memory). | API REST catálogo autenticado; migraciones 001_init; seed desde content-packages. |
+| **28/11/2026** | Retirada definitiva del portal HTML legacy y consolidación exclusiva en `study-hub/`. | Se eliminan las carpetas y archivos HTML/CSS legacy de la raíz del repositorio, el plugin `serveLegacyHub`, `prepare-pages.mjs` y los enlaces al «Portal clásico», quedando `study-hub/` como única plataforma activa. |
 
 
 

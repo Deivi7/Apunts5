@@ -32,6 +32,157 @@ export default createModule({
   ],
   documents: [],
   exercisesBySection: {
+    argumentativo: [
+      {
+        id: 'cas-t2-arg-mc',
+        type: 'multiple_choice',
+        title: 'El Texto Argumentativo y sus 3 partes (Genially Tema 2)',
+        instructions: 'Responde según la teoría oficial de la presentación del Tema 2.',
+        maxScore: 5,
+        config: { xp: 15 },
+        content: {
+          questions: [
+            {
+              id: 'arg1',
+              prompt: '¿Cuál es el objetivo principal de un texto argumentativo?',
+              options: [
+                'Convencer, modificar o reforzar la opinión del lector u oyente mediante razones',
+                'Contar un cuento de hadas en verso sin dar razones',
+                'Hacer una lista de la compra por orden alfabético',
+              ],
+              correct: 'Convencer, modificar o reforzar la opinión del lector u oyente mediante razones',
+            },
+            {
+              id: 'arg2',
+              prompt: '¿Cómo se llama la idea principal u opinión que el autor defiende en un texto argumentativo?',
+              options: ['Tesis', 'Nudo', 'Moraleja'],
+              correct: 'Tesis',
+            },
+            {
+              id: 'arg3',
+              prompt: '¿Qué son los argumentos dentro de un texto argumentativo?',
+              options: [
+                'Las razones, ejemplos o datos que se dan para defender la tesis',
+                'Los personajes secundarios de una novela',
+                'Las faltas de ortografía de un borrador',
+              ],
+              correct: 'Las razones, ejemplos o datos que se dan para defender la tesis',
+            },
+            {
+              id: 'arg4',
+              prompt: '¿Qué se hace en la conclusión de un texto argumentativo?',
+              options: [
+                'Se resume la tesis y los argumentos principales al final del texto',
+                'Se empieza un tema totalmente distinto sin relación',
+                'Se borra la tesis inicial',
+              ],
+              correct: 'Se resume la tesis y los argumentos principales al final del texto',
+            },
+            {
+              id: 'arg5',
+              prompt: '¿En cuál de estos ámbitos es propio encontrar textos argumentativos?',
+              options: [
+                'Artículos de opinión, debates, ensayos y discursos',
+                'Listas telefónicas y recibos de cajero',
+                'Horarios de tren',
+              ],
+              correct: 'Artículos de opinión, debates, ensayos y discursos',
+            },
+          ],
+        },
+      },
+      {
+        id: 'cas-t2-prop-match',
+        type: 'matching',
+        title: 'Las 4 Propiedades Textuales (Genially Tema 2)',
+        instructions: 'Empareja cada propiedad textual con su función.',
+        maxScore: 4,
+        config: { xp: 12 },
+        content: {
+          pairs: [
+            { left: 'Adecuación', right: 'El texto se adapta al receptor, al canal y a la situación comunicativa' },
+            { left: 'Coherencia', right: 'El texto tiene sentido global y ordena las ideas sin contradicciones' },
+            { left: 'Cohesión', right: 'Las oraciones se unen mediante conectores, pronombres, sinónimos y puntuación' },
+            { left: 'Corrección', right: 'Respeto a las normas ortográficas, gramaticales y léxicas' },
+          ],
+        },
+      },
+    ],
+    sustantivo: [
+      {
+        id: 'cas-t2-sust-match',
+        type: 'matching',
+        title: 'Clases de sustantivos y género especial (Genially Tema 2)',
+        instructions: 'Empareja cada ejemplo con su clasificación exacta.',
+        maxScore: 8,
+        config: { xp: 16 },
+        content: {
+          pairs: [
+            { left: 'Pirineos, Toby, Marta', right: 'Sustantivos propios' },
+            { left: 'Libertad, alegría, paz', right: 'Sustantivos abstractos' },
+            { left: 'Enjambre, bosque, ejército', right: 'Sustantivos colectivos (en singular nombran un conjunto)' },
+            { left: 'Agua, arena, sal', right: 'Sustantivos no contables' },
+            { left: 'Caballo / yegua, toro / vaca', right: 'Heterónimos (cambian toda la palabra)' },
+            { left: 'El cantante / la cantante', right: 'Comunes en cuanto al género (lo indica el determinante)' },
+            { left: 'La jirafa, el lince, la víctima', right: 'Epicenos (un solo género gramatical para ambos sexos)' },
+            { left: 'El lunes / los lunes, el tórax / los tórax', right: 'Misma forma en singular y en plural' },
+          ],
+        },
+      },
+      {
+        id: 'cas-t2-sust-mc',
+        type: 'multiple_choice',
+        title: 'Categorías gramaticales y análisis del sustantivo',
+        maxScore: 5,
+        config: { xp: 15 },
+        content: {
+          questions: [
+            {
+              id: 's1',
+              prompt: '¿Cuáles son las 5 categorías gramaticales VARIABLES?',
+              options: [
+                'Sustantivos, adjetivos, determinantes, pronombres y verbos',
+                'Adverbios, preposiciones, conjunciones e interjecciones',
+                'Solo los verbos y las preposiciones',
+              ],
+              correct: 'Sustantivos, adjetivos, determinantes, pronombres y verbos',
+            },
+            {
+              id: 's2',
+              prompt: '¿Qué tipo de sustantivo es «rebaño»?',
+              options: [
+                'Común, concreto, colectivo y contable',
+                'Propio, abstracto, individual y no contable',
+                'Preposición invariable',
+              ],
+              correct: 'Común, concreto, colectivo y contable',
+            },
+            {
+              id: 's3',
+              prompt: 'Las parejas «hombre / mujer» y «caballo / yegua» forman el femenino mediante…',
+              options: ['Heterónimos', 'Sustantivos epicenos', 'Palabras invariables'],
+              correct: 'Heterónimos',
+            },
+            {
+              id: 's4',
+              prompt: '«El periodista / la periodista» es un sustantivo…',
+              options: [
+                'Común en cuanto al género',
+                'Heterónimo',
+                'No contable',
+              ],
+              correct: 'Común en cuanto al género',
+            },
+            {
+              id: 's5',
+              prompt: '«La jirafa» o «el águila» (que usan la misma forma con un solo género para macho y hembra) son sustantivos…',
+              options: ['Epicenos', 'Heterónimos', 'Colectivos'],
+              correct: 'Epicenos',
+            },
+          ],
+        },
+      },
+    ],
     lectura: [
       {
         id: 'cas-t2-lect-1',

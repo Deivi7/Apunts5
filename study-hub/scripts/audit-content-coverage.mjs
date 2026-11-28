@@ -75,26 +75,24 @@ const failures = []
 for (const s of subjects.subjects || []) {
   for (const t of s.topics || []) {
     if (!t.vueModule) continue
-    const htmlPath = path.join(repoRoot, t.vueModule, 'Apuntes.html')
     const manPath = path.join(studyHub, 'content-packages/topics', t.vueModule, 'manifest.json')
     const panelsDir = path.join(studyHub, 'content-packages/topics', t.vueModule, 'panels')
     const modPath = path.join(studyHub, 'frontend/src/modules', `${t.vueModule}.js`)
 
-    if (!fs.existsSync(htmlPath)) {
-      report.push({ key: t.vueModule, issue: 'NO_SOURCE_HTML' })
+    const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, 'utf8')) : null
+    if (!man) {
+      report.push({ key: t.vueModule, issue: 'NO_MANIFEST' })
       if (!TOPIC_DEBT_ALLOWLIST.has(t.vueModule)) {
-        failures.push(`${t.vueModule}: NO_SOURCE_HTML`)
+        failures.push(`${t.vueModule}: NO_MANIFEST`)
       }
       continue
     }
-    const html = fs.readFileSync(htmlPath, 'utf8')
-    const panelIds = extractPanelIds(html)
-    const interactions = countInteractions(html)
-    const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, 'utf8')) : null
     const diskPanels = fs.existsSync(panelsDir)
       ? fs.readdirSync(panelsDir).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/i, ''))
       : []
-    const missingPanels = panelIds.filter((id) => !diskPanels.includes(id))
+    const panelIds = diskPanels
+    const interactions = { onclick: 0, checkFns: 0, canvas: 0, inputs: 0, selects: 0, total: 0 }
+    const missingPanels = []
     const panelSizes = Object.fromEntries(
       diskPanels.map((id) => {
         const p = path.join(panelsDir, `${id}.html`)

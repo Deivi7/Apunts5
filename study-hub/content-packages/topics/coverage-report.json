@@ -3,6 +3,7 @@
     "key": "castellano/comunicacion",
     "sectionIds": [
       "comunicacion",
+      "textos_narracion",
       "datealpie",
       "situaciones",
       "diccionario",
@@ -13,15 +14,16 @@
       "recursos"
     ],
     "panelIds": [
-      "panel-comunicacion",
-      "panel-datealpie",
-      "panel-situaciones",
-      "panel-diccionario",
-      "panel-tipos_dicc",
       "panel-alfabetico",
       "panel-comic",
+      "panel-comunicacion",
+      "panel-datealpie",
+      "panel-diccionario",
       "panel-quiz",
-      "panel-recursos"
+      "panel-recursos",
+      "panel-situaciones",
+      "panel-textos_narracion",
+      "panel-tipos_dicc"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -33,10 +35,11 @@
       "panel-quiz": 673,
       "panel-recursos": 11985,
       "panel-situaciones": 1250,
+      "panel-textos_narracion": 4203,
       "panel-tipos_dicc": 5021
     },
     "theoryLen": 18121,
-    "resources": 16,
+    "resources": 19,
     "documents": 3,
     "exerciseKeys": [
       "rules",
@@ -44,6 +47,7 @@
       "resources",
       "documents",
       "comunicacion",
+      "textos_narracion",
       "datealpie",
       "situaciones",
       "diccionario",
@@ -73,12 +77,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 101,
-      "checkFns": 6,
-      "canvas": 1,
-      "inputs": 2,
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
       "selects": 0,
-      "total": 110
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -97,13 +101,13 @@
     ],
     "panelIds": [
       "panel-apuntes",
+      "panel-cheatsheet",
+      "panel-docs",
       "panel-flashcards",
       "panel-memory",
       "panel-quiz",
-      "panel-workshop",
       "panel-sorter",
-      "panel-cheatsheet",
-      "panel-docs"
+      "panel-workshop"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -145,12 +149,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 65,
-      "checkFns": 3,
-      "canvas": 1,
-      "inputs": 2,
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
       "selects": 0,
-      "total": 71
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -159,6 +163,8 @@
     "key": "castellano/tema2",
     "sectionIds": [
       "apuntes",
+      "argumentativo",
+      "sustantivo",
       "lectura",
       "vocabulario",
       "verbo",
@@ -168,34 +174,40 @@
       "documentos"
     ],
     "panelIds": [
-      "tab-apuntes",
-      "tab-lectura",
-      "tab-vocabulario",
-      "tab-verbo",
       "tab-acentuacion",
-      "tab-taller",
+      "tab-apuntes",
+      "tab-argumentativo",
+      "tab-documentos",
+      "tab-lectura",
       "tab-quiz",
-      "tab-documentos"
+      "tab-sustantivo",
+      "tab-taller",
+      "tab-verbo",
+      "tab-vocabulario"
     ],
     "missingPanels": [],
     "panelSizes": {
       "tab-acentuacion": 275,
       "tab-apuntes": 16038,
+      "tab-argumentativo": 4128,
       "tab-documentos": 11831,
       "tab-lectura": 6303,
       "tab-quiz": 247,
+      "tab-sustantivo": 4969,
       "tab-taller": 257,
       "tab-verbo": 284,
       "tab-vocabulario": 258
     },
     "theoryLen": 15844,
-    "resources": 0,
-    "documents": 8,
+    "resources": 4,
+    "documents": 12,
     "exerciseKeys": [
       "rules",
       "examples",
       "resources",
       "documents",
+      "argumentativo",
+      "sustantivo",
       "lectura",
       "vocabulario",
       "verbo",
@@ -216,12 +228,128 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 64,
-      "checkFns": 13,
+      "onclick": 0,
+      "checkFns": 0,
       "canvas": 0,
-      "inputs": 25,
+      "inputs": 0,
       "selects": 0,
-      "total": 102
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "castellano/tema3",
+    "sectionIds": [
+      "apuntes",
+      "diptongos_hiatos",
+      "determinantes",
+      "pronombres",
+      "adjetivo",
+      "quiz"
+    ],
+    "panelIds": [],
+    "missingPanels": [],
+    "panelSizes": {},
+    "theoryLen": 17307,
+    "resources": 9,
+    "documents": 0,
+    "exerciseKeys": [
+      "options",
+      "resources",
+      "documents",
+      "diptongos_hiatos",
+      "determinantes",
+      "pronombres",
+      "adjetivo",
+      "quiz"
+    ],
+    "customComponents": [
+      "DragClassify",
+      "DragClassify",
+      "DragClassify",
+      "DragClassify",
+      "MasterQuiz",
+      "MasterQuiz"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "castellano/expresion_oral",
+    "sectionIds": [
+      "apuntes",
+      "estructura",
+      "oratoria"
+    ],
+    "panelIds": [],
+    "missingPanels": [],
+    "panelSizes": {},
+    "theoryLen": 4464,
+    "resources": 2,
+    "documents": 0,
+    "exerciseKeys": [
+      "resources",
+      "documents",
+      "estructura",
+      "oratoria"
+    ],
+    "customComponents": [],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "castellano/experto",
+    "sectionIds": [
+      "apuntes",
+      "verbo_experto",
+      "poema_estrofas"
+    ],
+    "panelIds": [],
+    "missingPanels": [],
+    "panelSizes": {},
+    "theoryLen": 6813,
+    "resources": 1,
+    "documents": 0,
+    "exerciseKeys": [
+      "resources",
+      "documents",
+      "verbo_experto",
+      "poema_estrofas"
+    ],
+    "customComponents": [
+      "VerbLab",
+      "VerbLab"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -230,6 +358,7 @@
     "key": "curie/wordslist",
     "sectionIds": [
       "theory",
+      "curie_life",
       "flashcards",
       "memory",
       "quiz",
@@ -238,16 +367,18 @@
       "cheatsheet"
     ],
     "panelIds": [
+      "panel-cheatsheet",
+      "panel-curie_life",
       "panel-flashcards",
       "panel-memory",
       "panel-quiz",
-      "panel-spelling",
       "panel-sorter",
-      "panel-cheatsheet"
+      "panel-spelling"
     ],
     "missingPanels": [],
     "panelSizes": {
       "panel-cheatsheet": 2942,
+      "panel-curie_life": 2719,
       "panel-flashcards": 364,
       "panel-memory": 257,
       "panel-quiz": 287,
@@ -262,6 +393,7 @@
       "examples",
       "resources",
       "documents",
+      "curie_life",
       "flashcards",
       "memory",
       "quiz",
@@ -278,12 +410,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 40,
-      "checkFns": 2,
-      "canvas": 1,
-      "inputs": 2,
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
       "selects": 0,
-      "total": 45
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -302,13 +434,13 @@
     ],
     "panelIds": [
       "view-apuntes",
-      "view-sprint",
-      "view-multiplication",
+      "view-cheatsheet",
       "view-division",
-      "view-worksheet",
+      "view-multiplication",
       "view-parentheses",
       "view-problems",
-      "view-cheatsheet"
+      "view-sprint",
+      "view-worksheet"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -353,83 +485,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 88,
-      "checkFns": 4,
+      "onclick": 0,
+      "checkFns": 0,
       "canvas": 0,
-      "inputs": 15,
+      "inputs": 0,
       "selects": 0,
-      "total": 107
-    },
-    "orphanRisk": false,
-    "firstSectionRole": "theory"
-  },
-  {
-    "key": "mates/romanos",
-    "sectionIds": [
-      "tab-teoria",
-      "tab-conversor",
-      "tab-practica",
-      "tab-detective",
-      "tab-siglos",
-      "tab-coliseo",
-      "tab-print"
-    ],
-    "panelIds": [
-      "tab-teoria",
-      "tab-conversor",
-      "tab-practica",
-      "tab-detective",
-      "tab-siglos",
-      "tab-coliseo",
-      "tab-print"
-    ],
-    "missingPanels": [],
-    "panelSizes": {
-      "tab-coliseo": 317,
-      "tab-conversor": 281,
-      "tab-detective": 300,
-      "tab-practica": 272,
-      "tab-print": 293,
-      "tab-siglos": 286,
-      "tab-teoria": 28840
-    },
-    "theoryLen": 28619,
-    "resources": 0,
-    "documents": 0,
-    "exerciseKeys": [
-      "sections",
-      "resources",
-      "documents",
-      "tab-conversor",
-      "tab-practica",
-      "tab-detective",
-      "tab-siglos",
-      "tab-print",
-      "tab-coliseo"
-    ],
-    "customComponents": [
-      "RomanConverter",
-      "RomanConverter",
-      "RomanDetectiveLab",
-      "RomanDetectiveLab",
-      "CenturyCalculator",
-      "CenturyCalculator",
-      "RomanClockLab",
-      "RomanClockLab",
-      "PrintableRomanSheet",
-      "PrintableRomanSheet",
-      "TimedChoiceLab",
-      "TimedChoiceLab"
-    ],
-    "missingCustoms": [],
-    "sectionsWithoutExercises": [],
-    "interactions": {
-      "onclick": 63,
-      "checkFns": 3,
-      "canvas": 1,
-      "inputs": 6,
-      "selects": 0,
-      "total": 73
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -443,10 +504,10 @@
       "tab-generator"
     ],
     "panelIds": [
-      "tab-teoria",
       "tab-examen",
+      "tab-generator",
       "tab-pro",
-      "tab-generator"
+      "tab-teoria"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -477,12 +538,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 56,
-      "checkFns": 20,
-      "canvas": 1,
-      "inputs": 41,
-      "selects": 8,
-      "total": 126
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -501,12 +562,14 @@
       "cartesia",
       "repas"
     ],
-    "panelIds": [],
+    "panelIds": [
+      "apunts"
+    ],
     "missingPanels": [],
     "panelSizes": {
-      "apunts": 9381
+      "apunts": 15110
     },
-    "theoryLen": 9126,
+    "theoryLen": 14840,
     "resources": 1,
     "documents": 0,
     "exerciseKeys": [
@@ -557,6 +620,114 @@
     "firstSectionRole": "theory"
   },
   {
+    "key": "mates/funcions_enters",
+    "sectionIds": [
+      "apunts",
+      "robot",
+      "cubs",
+      "calculadora",
+      "negatius",
+      "repas"
+    ],
+    "panelIds": [
+      "apunts"
+    ],
+    "missingPanels": [],
+    "panelSizes": {
+      "apunts": 10617
+    },
+    "theoryLen": 10288,
+    "resources": 1,
+    "documents": 0,
+    "exerciseKeys": [
+      "sections",
+      "resources",
+      "documents",
+      "robot",
+      "cubs",
+      "calculadora",
+      "negatius",
+      "repas"
+    ],
+    "customComponents": [
+      "FunctionRobotLab",
+      "FunctionRobotLab",
+      "CubesFunctionGameLab",
+      "CubesFunctionGameLab",
+      "ConstantCalculatorLab",
+      "ConstantCalculatorLab",
+      "SubmarineIntegersLab",
+      "SubmarineIntegersLab",
+      "MasterQuiz",
+      "MasterQuiz",
+      "FuncionsEntersWorksheet",
+      "FuncionsEntersWorksheet"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "mates/perimetres_arees",
+    "sectionIds": [
+      "apunts",
+      "perimetre",
+      "area",
+      "invers",
+      "problemes",
+      "repas"
+    ],
+    "panelIds": [
+      "apunts"
+    ],
+    "missingPanels": [],
+    "panelSizes": {
+      "apunts": 8317
+    },
+    "theoryLen": 8124,
+    "resources": 1,
+    "documents": 0,
+    "exerciseKeys": [
+      "sections",
+      "resources",
+      "documents",
+      "perimetre",
+      "area",
+      "invers",
+      "problemes",
+      "repas"
+    ],
+    "customComponents": [
+      "AreaPerimeterGridLab",
+      "AreaPerimeterGridLab",
+      "MasterQuiz",
+      "MasterQuiz",
+      "PerimetresAreesWorksheet",
+      "PerimetresAreesWorksheet"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
     "key": "projecte/coordenadas",
     "sectionIds": [
       "teoria",
@@ -568,12 +739,12 @@
       "fitxes"
     ],
     "panelIds": [
-      "panel-teoria",
-      "panel-radar",
-      "panel-mapa-punts",
+      "panel-fitxes",
       "panel-llegendaris",
-      "panel-test",
-      "panel-fitxes"
+      "panel-mapa-punts",
+      "panel-radar",
+      "panel-teoria",
+      "panel-test"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -612,12 +783,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 112,
-      "checkFns": 3,
-      "canvas": 1,
-      "inputs": 17,
-      "selects": 7,
-      "total": 140
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -633,12 +804,12 @@
       "tab-documents"
     ],
     "panelIds": [
-      "tab-teoria",
-      "tab-romans",
-      "tab-segles",
+      "tab-documents",
       "tab-edats-h5p",
       "tab-peninsula",
-      "tab-documents"
+      "tab-romans",
+      "tab-segles",
+      "tab-teoria"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -651,7 +822,7 @@
     },
     "theoryLen": 53160,
     "resources": 0,
-    "documents": 5,
+    "documents": 6,
     "exerciseKeys": [
       "sections",
       "resources",
@@ -675,12 +846,147 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 135,
-      "checkFns": 12,
+      "onclick": 0,
+      "checkFns": 0,
       "canvas": 0,
-      "inputs": 54,
+      "inputs": 0,
       "selects": 0,
-      "total": 201
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "projecte/romanos",
+    "sectionIds": [
+      "tab-teoria",
+      "tab-conversor",
+      "tab-practica",
+      "tab-detective",
+      "tab-siglos",
+      "tab-coliseo",
+      "tab-print"
+    ],
+    "panelIds": [
+      "tab-coliseo",
+      "tab-conversor",
+      "tab-detective",
+      "tab-practica",
+      "tab-print",
+      "tab-siglos",
+      "tab-teoria"
+    ],
+    "missingPanels": [],
+    "panelSizes": {
+      "tab-coliseo": 317,
+      "tab-conversor": 281,
+      "tab-detective": 300,
+      "tab-practica": 272,
+      "tab-print": 293,
+      "tab-siglos": 286,
+      "tab-teoria": 28840
+    },
+    "theoryLen": 28619,
+    "resources": 0,
+    "documents": 0,
+    "exerciseKeys": [
+      "sections",
+      "resources",
+      "documents",
+      "tab-conversor",
+      "tab-practica",
+      "tab-detective",
+      "tab-siglos",
+      "tab-print",
+      "tab-coliseo"
+    ],
+    "customComponents": [
+      "RomanConverter",
+      "RomanConverter",
+      "RomanDetectiveLab",
+      "RomanDetectiveLab",
+      "CenturyCalculator",
+      "CenturyCalculator",
+      "RomanClockLab",
+      "RomanClockLab",
+      "PrintableRomanSheet",
+      "PrintableRomanSheet",
+      "TimedChoiceLab",
+      "TimedChoiceLab"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "projecte/edat_antiga",
+    "sectionIds": [
+      "apunts",
+      "fluvials",
+      "pobles",
+      "colonitzadors",
+      "romanitzacio",
+      "edificis",
+      "documents"
+    ],
+    "panelIds": [
+      "apunts",
+      "colonitzadors",
+      "documents"
+    ],
+    "missingPanels": [],
+    "panelSizes": {
+      "apunts": 40718,
+      "colonitzadors": 6230,
+      "documents": 1755
+    },
+    "theoryLen": 39928,
+    "resources": 6,
+    "documents": 5,
+    "exerciseKeys": [
+      "sections",
+      "resources",
+      "documents",
+      "fluvials",
+      "pobles",
+      "colonitzadors",
+      "romanitzacio",
+      "edificis"
+    ],
+    "customComponents": [
+      "RiverCivilizationsMapLab",
+      "RiverCivilizationsMapLab",
+      "IberianPeoplesLab",
+      "IberianPeoplesLab",
+      "ColonitzadorsExamLab",
+      "ColonitzadorsExamLab",
+      "RomanHispaniaLab",
+      "RomanHispaniaLab",
+      "RomanBuildingsTallerLab",
+      "RomanBuildingsTallerLab",
+      "MasterQuiz",
+      "MasterQuiz",
+      "EdatAntigaWorksheet",
+      "EdatAntigaWorksheet"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -699,13 +1005,13 @@
     ],
     "panelIds": [
       "tab-apunts",
-      "tab-lectura",
-      "tab-sinonims",
       "tab-digrafs",
       "tab-elnom",
       "tab-expressio",
+      "tab-fitxes",
+      "tab-lectura",
       "tab-quiz",
-      "tab-fitxes"
+      "tab-sinonims"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -737,12 +1043,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 66,
-      "checkFns": 11,
+      "onclick": 0,
+      "checkFns": 0,
       "canvas": 0,
       "inputs": 0,
       "selects": 0,
-      "total": 77
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -756,10 +1062,10 @@
       "tab-generator"
     ],
     "panelIds": [
-      "tab-teoria",
       "tab-examen",
+      "tab-generator",
       "tab-pro",
-      "tab-generator"
+      "tab-teoria"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -803,12 +1109,12 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 151,
-      "checkFns": 23,
+      "onclick": 0,
+      "checkFns": 0,
       "canvas": 0,
-      "inputs": 24,
-      "selects": 3,
-      "total": 201
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
@@ -820,20 +1126,22 @@
       "lectura",
       "polisemia",
       "accentuacio",
+      "diacritic_diftongs",
+      "determinants_pronoms",
       "adjectiu",
       "mail",
       "quiz",
       "documents"
     ],
     "panelIds": [
-      "tab-apunts",
-      "tab-lectura",
-      "tab-polisemia",
       "tab-accentuacio",
       "tab-adjectiu",
+      "tab-apunts",
+      "tab-documents",
+      "tab-lectura",
       "tab-mail",
-      "tab-quiz",
-      "tab-documents"
+      "tab-polisemia",
+      "tab-quiz"
     ],
     "missingPanels": [],
     "panelSizes": {
@@ -848,12 +1156,14 @@
     },
     "theoryLen": 16589,
     "resources": 0,
-    "documents": 12,
+    "documents": 13,
     "exerciseKeys": [
       "resources",
       "lectura",
       "polisemia",
       "accentuacio",
+      "diacritic_diftongs",
+      "determinants_pronoms",
       "adjectiu",
       "mail",
       "quiz"
@@ -877,18 +1187,105 @@
     "missingCustoms": [],
     "sectionsWithoutExercises": [],
     "interactions": {
-      "onclick": 65,
-      "checkFns": 10,
+      "onclick": 0,
+      "checkFns": 0,
       "canvas": 0,
-      "inputs": 22,
-      "selects": 32,
-      "total": 129
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "catala/tema3",
+    "sectionIds": [
+      "apunts",
+      "ortografia",
+      "verb"
+    ],
+    "panelIds": [],
+    "missingPanels": [],
+    "panelSizes": {},
+    "theoryLen": 5723,
+    "resources": 1,
+    "documents": 1,
+    "exerciseKeys": [
+      "resources",
+      "documents",
+      "ortografia",
+      "verb"
+    ],
+    "customComponents": [],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
+    "key": "amco/irregular_verbs",
+    "sectionIds": [
+      "apuntes",
+      "arena",
+      "coach",
+      "practica",
+      "repaso"
+    ],
+    "panelIds": [
+      "apuntes"
+    ],
+    "missingPanels": [],
+    "panelSizes": {
+      "apuntes": 20014
+    },
+    "theoryLen": 19689,
+    "resources": 1,
+    "documents": 0,
+    "exerciseKeys": [
+      "sections",
+      "resources",
+      "documents",
+      "apuntes",
+      "arena",
+      "coach",
+      "practica",
+      "repaso"
+    ],
+    "customComponents": [
+      "IrregularVerbsSoundboardLab",
+      "IrregularVerbsSoundboardLab",
+      "IrregularVerbsArenaLab",
+      "IrregularVerbsArenaLab",
+      "IrregularVerbsOralCoachLab",
+      "IrregularVerbsOralCoachLab",
+      "MasterQuiz",
+      "MasterQuiz",
+      "IrregularVerbsWorksheet",
+      "IrregularVerbsWorksheet"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
     },
     "orphanRisk": false,
     "firstSectionRole": "theory"
   },
   {
     "key": "tutoria/calendario",
-    "issue": "NO_SOURCE_HTML"
+    "issue": "NO_MANIFEST"
   }
 ]

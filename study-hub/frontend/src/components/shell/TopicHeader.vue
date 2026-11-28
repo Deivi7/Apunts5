@@ -8,7 +8,6 @@
       </span>
     </div>
     <div class="nav-right">
-      <a class="btn-legacy-hub" :href="legacyUrl" title="Portal HTML clásico">Portal clásico</a>
       <div class="score-pill-nav" title="XP de sesión (solo memoria)">
         <span>⭐</span>
         <span>{{ localSession.xp }} XP</span>
@@ -26,7 +25,6 @@ import ModeBadge from './ModeBadge.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import SoundToggle from './SoundToggle.vue'
 import { useLocalSessionStore } from '@/stores/localSession'
-import { legacyHubUrl } from '@/lib/legacyHub.js'
 
 defineProps({
   subject: { type: Object, required: true },
@@ -36,5 +34,4 @@ defineProps({
 })
 
 const localSession = useLocalSessionStore()
-const legacyUrl = legacyHubUrl()
 </script>

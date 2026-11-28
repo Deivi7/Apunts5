@@ -87,6 +87,92 @@ export default createModule({
           ],
         },
       },
+      {
+        id: 'pdt-repas2-limits',
+        type: 'multiple_choice',
+        title: 'Fitxa Repàs 2 (Ex. 1): Concepte i límits de les edats històriques',
+        instructions: 'Respon les preguntes oficials de la fitxa «Activitats de repàs: El pas del temps».',
+        maxScore: 5,
+        config: { xp: 15 },
+        content: {
+          questions: [
+            {
+              id: 'r2_1',
+              prompt: '1. L’Edat Antiga: Amb quin fet històric acaba l’Edat Antiga i en quin segle va tenir lloc?',
+              options: [
+                'Amb la caiguda de l’Imperi Romà d’Occident (any 476 dC), al segle V',
+                'Amb la invenció de l’escriptura (3.500 aC), al segle XXXV aC',
+                'Amb la Revolució Francesa (1789), al segle XVIII',
+              ],
+              correct: 'Amb la caiguda de l’Imperi Romà d’Occident (any 476 dC), al segle V',
+            },
+            {
+              id: 'r2_2',
+              prompt: '2. L’Edat Mitjana: Quants segles dura l’Edat Mitjana en total (del segle V al segle XV)?',
+              options: ['10 segles (uns 1.000 anys, del 476 al 1492)', '2 segles', '20 segles'],
+              correct: '10 segles (uns 1.000 anys, del 476 al 1492)',
+            },
+            {
+              id: 'r2_3',
+              prompt: '3. El descobriment d’Amèrica: Quin any es va descobrir Amèrica i a quin segle pertany?',
+              options: ['L’any 1492, que pertany al segle XV', 'L’any 1492, que pertany al segle XIV', 'L’any 1789, al segle XVIII'],
+              correct: 'L’any 1492, que pertany al segle XV',
+            },
+            {
+              id: 'r2_4',
+              prompt: '4. L’Edat Moderna: Quin fet marca l’inici de l’Edat Moderna i quin fet marca el seu final?',
+              options: [
+                'Inici: El descobriment d’Amèrica (1492) · Final: La Revolució Francesa (1789)',
+                'Inici: Caiguda de Roma (476) · Final: Descobriment d’Amèrica (1492)',
+                'Inici: Invenció de l’escriptura · Final: L’actualitat',
+              ],
+              correct: 'Inici: El descobriment d’Amèrica (1492) · Final: La Revolució Francesa (1789)',
+            },
+            {
+              id: 'r2_5',
+              prompt: '5. L’Edat Contemporània: Quins fets marquen l’inici i el final de l’Edat Contemporània?',
+              options: [
+                'Inici: La Revolució Francesa (1789) · Final: L’actualitat (els nostres dies)',
+                'Inici: El descobriment d’Amèrica (1492) · Final: 1789',
+                'Inici: L’aparició dels primers humans · Final: 476 dC',
+              ],
+              correct: 'Inici: La Revolució Francesa (1789) · Final: L’actualitat (els nostres dies)',
+            },
+          ],
+        },
+      },
+      {
+        id: 'pdt-repas2-ordre',
+        type: 'ordering',
+        title: 'Fitxa Repàs 2 (Ex. 2): Ordena cronològicament les 9 dates i segles (del més antic al més recent)',
+        instructions: 'Ordena de l’1 (més antic) al 9 (més recent) les dades exactes de la fitxa oficial.',
+        maxScore: 9,
+        config: { xp: 20 },
+        content: {
+          items: [
+            'segle X',
+            'any 313',
+            'any 1212',
+            'segle XII',
+            'any 789',
+            'any 1515',
+            'segle II a.C.',
+            'any 476 a.C.',
+            'segle IX',
+          ],
+          order: [
+            'any 476 a.C.',
+            'segle II a.C.',
+            'any 313',
+            'any 789',
+            'segle IX',
+            'segle X',
+            'segle XII',
+            'any 1212',
+            'any 1515',
+          ],
+        },
+      },
     ],
     'tab-edats-h5p': [
       {

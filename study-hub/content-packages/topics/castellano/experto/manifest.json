@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "subjectId": "castellano",
+  "topicId": "experto",
+  "title": "Me Convierto en Experto: El Verbo y Tipos de Estrofas (Proyecto Experto)",
+  "language": "es",
+  "contentBase": "/content/castellano/experto",
+  "sections": [
+    {
+      "id": "apuntes",
+      "title": "1. Apuntes del Experto",
+      "desc": "El verbo, la conjugación y los tipos de estrofas",
+      "role": "theory",
+      "icon": "🎓"
+    },
+    {
+      "id": "verbo_experto",
+      "title": "2. Reto 1: El Verbo y Conjugación",
+      "desc": "Raíz, desinencias, persona, tiempo y modo",
+      "role": "interactive",
+      "icon": "⚙️"
+    },
+    {
+      "id": "poema_estrofas",
+      "title": "3. Reto 2: Poema y Estrofas",
+      "desc": "Pareado, terceto, cuarteto, redondilla y cuarteta",
+      "role": "interactive",
+      "icon": "📜"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Genially Oficial: «En este tema me convierto en experto en…»",
+      "subtitle": "Presentación interactiva de Moodle con las instrucciones de los dos proyectos.",
+      "url": "https://view.genially.com/6ad66bd8b5b19f7df90c7004"
+    }
+  ],
+  "documents": [],
+  "panelIds": [],
+  "theoryHtml": "<div class=\"content-card\">\n  <div class=\"card-header-styled\">\n    <span style=\"font-size: 1.8rem;\">🎓</span>\n    <div>\n      <h2>En este tema me convierto en experto en… El Verbo y Tipos de Estrofas (Proyecto Experto)</h2>\n      <p style=\"margin: 0; color: var(--text-muted); font-size: 0.88rem;\">Guía completa para preparar tu presentación, explicársela a la clase y diseñar la actividad final sobre 1) El verbo y la conjugación verbal y 2) El poema y los tipos de estrofas.</p>\n    </div>\n  </div>\n\n  <div class=\"resource-hub-container\">\n    <h3 style=\"margin-top: 0; color: var(--primary);\">🌐 Presentación Oficial de Moodle</h3>\n    <div class=\"hub-links-grid\">\n      <a href=\"https://view.genially.com/6ad66bd8b5b19f7df90c7004\" target=\"_blank\" class=\"hub-link-item\">\n        <span class=\"hub-link-icon\">✨</span>\n        <div>\n          <div class=\"hub-link-title\">Genially Oficial: «En este tema me convierto en experto en…»</div>\n          <div class=\"hub-link-sub\">1. El verbo y la conjugación verbal · 2. Tipos de estrofas en un poema</div>\n        </div>\n      </a>\n    </div>\n  </div>\n\n  <div class=\"theory-block\">\n    <span class=\"theory-title-badge\">Reto 1 • Gramática</span>\n    <h3 style=\"margin-top:0.4rem; color: var(--text-main);\">1. El Verbo y la Conjugación Verbal</h3>\n    <div class=\"didactic-qa-card\">\n      <div class=\"didactic-qa-title\">📋 ¿Qué debe incluir vuestra presentación sobre el verbo?</div>\n      <p style=\"margin: 0; line-height: 1.65; color: var(--text-main);\">\n        • <strong>¿Qué es el verbo?</strong> Palabra variable que expresa acciones (<em>saltar</em>), estados (<em>estar</em>) o procesos (<em>crecer</em>). Es el núcleo del predicado.<br>\n        • <strong>Partes del verbo:</strong> <strong>Raíz (lexema)</strong> (aporta el significado: se obtiene quitando <em>-ar, -er, -ir</em> al infinitivo, ej. <em>cant-</em>) + <strong>Desinencias (morfemas)</strong> (indican persona, número, tiempo y modo, ej. <em>-ábamos</em>).<br>\n        • <strong>Las 3 Conjugaciones:</strong> <strong>1ª conjugación</strong> (infinitivos en <em>-ar</em>: <em>cantar</em>), <strong>2ª conjugación</strong> (en <em>-er</em>: <em>comer</em>) y <strong>3ª conjugación</strong> (en <em>-ir</em>: <em>vivir</em>).<br>\n        • <strong>Formas no personales:</strong> <strong>Infinitivo</strong> (<em>-ar, -er, -ir</em>), <strong>Gerundio</strong> (<em>-ando, -iendo</em>) y <strong>Participio</strong> (<em>-ado, -ido</em>).<br>\n        • <strong>Formas personales (accidentes gramaticales):</strong><br>\n        &nbsp;&nbsp;– <strong>Persona y Número:</strong> 1ª (<em>yo / nosotros</em>), 2ª (<em>tú / vosotros</em>), 3ª (<em>él / ellos</em>) en singular o plural.<br>\n        &nbsp;&nbsp;– <strong>Tiempo:</strong> Pasado o Pretérito (<em>canté</em>), Presente (<em>canto</em>) y Futuro (<em>cantaré</em>).<br>\n        &nbsp;&nbsp;– <strong>Modo:</strong> <strong>Indicativo</strong> (hechos reales: <em>hoy llueve</em>), <strong>Subjuntivo</strong> (deseo o duda: <em>ojalá llueva</em>) e <strong>Imperativo</strong> (orden o ruego: <em>¡escucha!</em>).<br>\n        &nbsp;&nbsp;– <strong>Tiempos simples</strong> (una sola palabra: <em>canté</em>) vs. <strong>Tiempos compuestos</strong> (verbo auxiliar <em>haber</em> + participio: <em>he cantado</em>).\n      </p>\n    </div>\n  </div>\n\n  <hr style=\"border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;\">\n\n  <div class=\"theory-block\">\n    <span class=\"theory-title-badge\">Reto 2 • Literatura</span>\n    <h3 style=\"margin-top:0.4rem; color: var(--text-main);\">2. ¿Qué es un Poema y cuáles son los Tipos de Estrofas?</h3>\n    <div class=\"didactic-qa-card\">\n      <div class=\"didactic-qa-title\">🎵 Conceptos básicos del poema</div>\n      <p style=\"margin: 0; line-height: 1.65; color: var(--text-main);\">\n        • <strong>Poema:</strong> Obra literaria escrita normalmente en verso con ritmo y musicalidad para expresar sentimientos o emociones.<br>\n        • <strong>Verso:</strong> Cada una de las líneas que forman un poema.<br>\n        • <strong>Estrofa:</strong> Conjunto de versos agrupados que siguen un esquema de medida y rima.<br>\n        • <strong>Arte menor vs. Arte mayor:</strong> Los versos de <strong>8 sílabas o menos</strong> son de <strong>arte menor</strong> (su rima se escribe con letras minúsculas: <em>a, b</em>); los de <strong>9 sílabas o más</strong> son de <strong>arte mayor</strong> (letras mayúsculas: <em>A, B</em>).<br>\n        • <strong>Rima consonante:</strong> Se repiten todos los sonidos (vocales y consonantes) desde la última vocal acentuada (<em>c<strong>asa</strong> / p<strong>asa</strong></em>).<br>\n        • <strong>Rima asonante:</strong> Solo se repiten las vocales desde la última vocal acentuada (<em>v<strong>e</strong>rd<strong>e</strong> / pu<strong>e</strong>nt<strong>e</strong></em>).\n      </p>\n    </div>\n\n    <div class=\"cheat-sheet-grid\" style=\"margin-top: 1rem;\">\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #059669;\">\n        <div class=\"cheat-card-title\" style=\"color:#059669;\">1. Pareado (2 versos)</div>\n        <p style=\"margin:0; font-size:0.84rem; color:var(--text-main);\">\n          Estrofa de <strong>2 versos</strong> que riman entre sí (esquema <strong>aa</strong> o <strong>AA</strong>):<br>\n          <em>«En abril, aguas mil»</em>.\n        </p>\n      </div>\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #2563eb;\">\n        <div class=\"cheat-card-title\" style=\"color:#2563eb;\">2. Terceto (3 versos)</div>\n        <p style=\"margin:0; font-size:0.84rem; color:var(--text-main);\">\n          Estrofa de <strong>3 versos de arte mayor</strong> (normalmente 11 sílabas) con rima consonante <strong>ABA</strong> (o <em>tercetillo</em> <strong>aba</strong> si es de arte menor).\n        </p>\n      </div>\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #7c3aed;\">\n        <div class=\"cheat-card-title\" style=\"color:#7c3aed;\">3. Cuarteto y Redondilla (ABBA / abba)</div>\n        <p style=\"margin:0; font-size:0.84rem; color:var(--text-main);\">\n          <strong>4 versos</strong> donde riman el 1º con el 4º y el 2º con el 3º:<br>\n          • <strong>Cuarteto (ABBA):</strong> arte mayor.<br>\n          • <strong>Redondilla (abba):</strong> arte menor (8 sílabas).\n        </p>\n      </div>\n      <div class=\"cheat-card\" style=\"border-top: 4px solid #d97706;\">\n        <div class=\"cheat-card-title\" style=\"color:#d97706;\">4. Serventesio y Cuarteta (ABAB / abab)</div>\n        <p style=\"margin:0; font-size:0.84rem; color:var(--text-main);\">\n          <strong>4 versos</strong> donde riman el 1º con el 3º y el 2º con el 4º:<br>\n          • <strong>Serventesio (ABAB):</strong> arte mayor.<br>\n          • <strong>Cuarteta (abab):</strong> arte menor (8 sílabas).\n        </p>\n      </div>\n    </div>\n  </div>\n</div>\n"
+}

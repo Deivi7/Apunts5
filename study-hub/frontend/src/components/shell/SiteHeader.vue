@@ -10,13 +10,6 @@
       </RouterLink>
 
       <div class="header-actions">
-        <a
-          class="btn-legacy-hub"
-          :href="legacyUrl"
-          title="Portal HTML clásico"
-        >
-          Portal clásico
-        </a>
         <div class="score-pill-nav" title="XP de sesión (solo memoria)">
           <span>⭐</span>
           <span>{{ localSession.xp }} XP</span>
@@ -50,9 +43,7 @@ import { RouterLink } from 'vue-router'
 import ModeBadge from './ModeBadge.vue'
 import { useLocalSessionStore } from '@/stores/localSession'
 import { useUiPrefsStore } from '@/stores/uiPrefs'
-import { legacyHubUrl } from '@/lib/legacyHub.js'
 
 const localSession = useLocalSessionStore()
 const uiPrefs = useUiPrefsStore()
-const legacyUrl = legacyHubUrl()
 </script>
