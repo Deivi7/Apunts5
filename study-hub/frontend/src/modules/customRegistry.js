@@ -77,6 +77,7 @@ const customs = {
   IrregularVerbsOralCoachLab: () => import('./customs/IrregularVerbsOralCoachLab.vue'),
   IrregularVerbsSoundboardLab: () => import('./customs/IrregularVerbsSoundboardLab.vue'),
   IrregularVerbsWorksheet: () => import('./customs/IrregularVerbsWorksheet.vue'),
+  MatesExamSimulacreLab: () => import('./customs/MatesExamSimulacreLab.vue'),
 }
 
 export function resolveCustomComponent(name) {

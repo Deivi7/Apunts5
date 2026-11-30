@@ -1,0 +1,173 @@
+<div class="content-card">
+  <div class="card-header-styled">
+    <span style="font-size: 1.8rem;">🧭</span>
+    <div>
+      <h2>Nombres Enters Sota el Mar i Pla de Coordenades (4 Quadrants)</h2>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.88rem;">Observa l'esquema d'immersió d'en Joan i el
+        pla cartesià amb els punts A–P per respondre els exercicis.</p>
+    </div>
+  </div>
+
+  <!-- Esquema visual del submarinista -->
+  <div class="theory-block" style="margin-bottom: 1.25rem;">
+    <h3 style="margin-top: 0; color: var(--primary);">🤿 1. Immersió d'en Joan sota el nivell del mar (0 m)</h3>
+    <p style="margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--text-main);">
+      En Joan busseja a <strong>20 m sota el nivell del mar (-20 m)</strong>. Tot seguit, baixa <strong>15 m més (-15
+        m)</strong> i arriba a <strong>-35 m</strong>:
+      <code>(-20) + (-15) = -35</code> o bé <code>-20 - 15 = -35</code>.
+    </p>
+    <div style="overflow-x: auto;">
+      <table class="contrast-table" style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+        <thead>
+          <tr style="background: var(--bg-main); text-align: left;">
+            <th style="padding: 0.6rem; border: 1px solid var(--border-color);">Cas</th>
+            <th style="padding: 0.6rem; border: 1px solid var(--border-color);">Ubicació inicial d'en Joan</th>
+            <th style="padding: 0.6rem; border: 1px solid var(--border-color);">Desplaçament</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color); font-weight: 800;">Cas 1</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">-20 metres</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">Baixa 5 metres</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color); font-weight: 800;">Cas 2</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">-10 metres</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">Puja 5 metres</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color); font-weight: 800;">Cas 3</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">-15 metres</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">Baixa 10 metres</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color); font-weight: 800;">Cas 4</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">-25 metres</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">Puja 20 metres</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pla de coordenades SVG amb els 4 quadrants i tots els punts A..P -->
+  <div class="theory-block">
+    <h3 style="margin-top: 0; color: var(--primary);">🗺️ 2. Pla de Coordenades dels Quatre Quadrants (Punts A – P)</h3>
+    <p style="margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--text-muted);">
+      Observa aquest pla cartesià de <code>-7</code> a <code>+7</code>. Recorda que cada punt s'escriu
+      <strong><code>(x, y)</code></strong>: primer l'eix horitzontal <strong>X</strong> i després el vertical
+      <strong>Y</strong>.
+    </p>
+    <div
+      style="display: flex; justify-content: center; background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; overflow-x: auto;">
+      <svg viewBox="0 0 460 460" width="420" height="420"
+        style="max-width: 100%; height: auto; font-family: 'Outfit', sans-serif;">
+        <!-- Quadrícula cada 26px (centre a 230,230; de -7 a +7: 230 + k*26) -->
+        <defs>
+          <pattern id="grid26" width="26" height="26" patternUnits="userSpaceOnUse" x="22" y="22">
+            <path d="M 26 0 L 0 0 0 26" fill="none" stroke="#e2e8f0" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect x="48" y="48" width="364" height="364" fill="url(#grid26)" stroke="#cbd5e1" stroke-width="1.5" />
+
+        <!-- Eixos principals X i Y -->
+        <line x1="48" y1="230" x2="412" y2="230" stroke="#334155" stroke-width="2" />
+        <line x1="230" y1="48" x2="230" y2="412" stroke="#334155" stroke-width="2" />
+
+        <!-- Numeració eix X (-7..7) -->
+        <g font-size="10" fill="#475569" text-anchor="middle" font-weight="700">
+          <text x="48" y="244">-7</text>
+          <text x="74" y="244">-6</text>
+          <text x="100" y="244">-5</text>
+          <text x="126" y="244">-4</text>
+          <text x="152" y="244">-3</text>
+          <text x="178" y="244">-2</text>
+          <text x="204" y="244">-1</text>
+          <text x="222" y="244">0</text>
+          <text x="256" y="244">1</text>
+          <text x="282" y="244">2</text>
+          <text x="308" y="244">3</text>
+          <text x="334" y="244">4</text>
+          <text x="360" y="244">5</text>
+          <text x="386" y="244">6</text>
+          <text x="412" y="244">7</text>
+        </g>
+
+        <!-- Numeració eix Y (-7..7) -->
+        <g font-size="10" fill="#475569" text-anchor="end" font-weight="700">
+          <text x="225" y="52">7</text>
+          <text x="225" y="78">6</text>
+          <text x="225" y="104">5</text>
+          <text x="225" y="130">4</text>
+          <text x="225" y="156">3</text>
+          <text x="225" y="182">2</text>
+          <text x="225" y="208">1</text>
+          <text x="225" y="260">-1</text>
+          <text x="225" y="286">-2</text>
+          <text x="225" y="312">-3</text>
+          <text x="225" y="338">-4</text>
+          <text x="225" y="364">-5</text>
+          <text x="225" y="390">-6</text>
+          <text x="225" y="415">-7</text>
+        </g>
+
+        <!-- Punts A..P: x_px = 230 + x*26, y_px = 230 - y*26 -->
+        <g fill="#0284c7" stroke="#fff" stroke-width="1.5">
+          <!-- A(6, 3) -> (386, 152) -->
+          <circle cx="386" cy="152" r="4.5" />
+          <!-- B(-2, 5) -> (178, 100) -->
+          <circle cx="178" cy="100" r="4.5" />
+          <!-- C(-2, -3) -> (178, 308) -->
+          <circle cx="178" cy="308" r="4.5" />
+          <!-- D(4, -2) -> (334, 282) -->
+          <circle cx="334" cy="282" r="4.5" />
+          <!-- E(3, 2) -> (308, 178) -->
+          <circle cx="308" cy="178" r="4.5" />
+          <!-- F(-3, -5) -> (152, 360) -->
+          <circle cx="152" cy="360" r="4.5" />
+          <!-- G(2, -5) -> (282, 360) -->
+          <circle cx="282" cy="360" r="4.5" />
+          <!-- H(-3, 1) -> (152, 204) -->
+          <circle cx="152" cy="204" r="4.5" />
+          <!-- I(-5, 3) -> (100, 152) -->
+          <circle cx="100" cy="152" r="4.5" />
+          <!-- J(-3, -3) -> (152, 308) -->
+          <circle cx="152" cy="308" r="4.5" />
+          <!-- K(3, 3) -> (308, 152) -->
+          <circle cx="308" cy="152" r="4.5" />
+          <!-- L(3, -3) -> (308, 308) -->
+          <circle cx="308" cy="308" r="4.5" />
+          <!-- M(-3, 3) -> (152, 152) -->
+          <circle cx="152" cy="152" r="4.5" />
+          <!-- N(1, 4) -> (256, 126) -->
+          <circle cx="256" cy="126" r="4.5" />
+          <!-- O(6, -6) -> (386, 386) -->
+          <circle cx="386" cy="386" r="4.5" />
+          <!-- P(-5, 5) -> (100, 100) -->
+          <circle cx="100" cy="100" r="4.5" />
+        </g>
+
+        <!-- Etiquetes dels punts -->
+        <g font-size="12" font-weight="800" fill="#0f172a">
+          <text x="392" y="148">A</text>
+          <text x="183" y="96">B</text>
+          <text x="183" y="304">C</text>
+          <text x="339" y="278">D</text>
+          <text x="313" y="175">E</text>
+          <text x="157" y="355">F</text>
+          <text x="287" y="355">G</text>
+          <text x="157" y="199">H</text>
+          <text x="105" y="147">I</text>
+          <text x="157" y="303">J</text>
+          <text x="313" y="147">K</text>
+          <text x="313" y="303">L</text>
+          <text x="157" y="147">M</text>
+          <text x="261" y="121">N</text>
+          <text x="392" y="382">O</text>
+          <text x="105" y="95">P</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>

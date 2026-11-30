@@ -738,10 +738,22 @@
       "geometria_angles_cercle",
       "simulacre_examen"
     ],
-    "panelIds": [],
+    "panelIds": [
+      "panel-divisions_problemes",
+      "panel-enters_quadrants",
+      "panel-funcions_inverses",
+      "panel-geometria_angles_cercle",
+      "panel-proporcio_grafics_mitjana"
+    ],
     "missingPanels": [],
-    "panelSizes": {},
-    "theoryLen": 17058,
+    "panelSizes": {
+      "panel-divisions_problemes": 1705,
+      "panel-enters_quadrants": 8281,
+      "panel-funcions_inverses": 7662,
+      "panel-geometria_angles_cercle": 6925,
+      "panel-proporcio_grafics_mitjana": 10167
+    },
+    "theoryLen": 12119,
     "resources": 0,
     "documents": 0,
     "exerciseKeys": [
@@ -756,8 +768,8 @@
       "simulacre_examen"
     ],
     "customComponents": [
-      "MasterQuiz",
-      "MasterQuiz"
+      "MatesExamSimulacreLab",
+      "MatesExamSimulacreLab"
     ],
     "missingCustoms": [],
     "sectionsWithoutExercises": [],

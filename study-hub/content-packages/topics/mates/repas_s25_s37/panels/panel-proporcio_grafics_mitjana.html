@@ -1,0 +1,166 @@
+<div class="content-card">
+  <div class="card-header-styled">
+    <span style="font-size: 1.8rem;">📊</span>
+    <div>
+      <h2>Dades Proporcionals, Gràfic de Barres, Diagrama de Sectors i Mitjana</h2>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.88rem;">Consulta aquí mateix les tarifes de les dues botigues, els dos gràfics i la taula de salts per resoldre les activitats.</p>
+    </div>
+  </div>
+
+  <!-- 1. Botiga de Bricolatge i Sabateria -->
+  <div class="vs-grid" style="margin-bottom: 1.5rem;">
+    <div class="vs-card correct">
+      <div class="vs-header">🛠️ 1. Botiga de Bricolatge de l'Eira (Preus per unitat)</div>
+      <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.6;">
+        <li>🪚 <strong>Serra:</strong> <strong>17 €</strong></li>
+        <li>钳 <strong>Alicates:</strong> <strong>12 €</strong></li>
+        <li>📏 <strong>Cinta mètrica:</strong> <strong>7 €</strong></li>
+        <li>🔪 <strong>Cúter:</strong> <strong>9 €</strong></li>
+        <li>🗜️ <strong>Serjant:</strong> <strong>29 €</strong></li>
+        <li>🪜 <strong>Escala:</strong> <strong>49 €</strong></li>
+      </ul>
+    </div>
+    <div class="vs-card wrong" style="border-color: #2563eb; background: rgba(37, 99, 235, 0.06);">
+      <div class="vs-header" style="color: #1d4ed8;">👟 2. Sabateria de la Marta (Preus per parell)</div>
+      <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.6;">
+        <li>🩴 <strong>Xancletes:</strong> <strong>10 €</strong> cada parell</li>
+        <li>👟 <strong>Vambes:</strong> <strong>12 €</strong> cada parell</li>
+        <li>👞 <strong>Sabates:</strong> <strong>15 €</strong> cada parell</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. Gràfic de Barres SVG i Diagrama de Sectors SVG -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+    <!-- Gràfic de barres -->
+    <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+      <h4 style="margin: 0 0 0.5rem; color: var(--text-main);">📈 Gràfic 1: Recollida de paper i cartró per a reciclatge (2015–2021)</h4>
+      <svg viewBox="0 0 420 260" width="100%" height="auto" style="background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; font-family: 'Outfit', sans-serif;">
+        <!-- Línies horitzontals de 0 a 200.000 (y=220 és 0; cada 20.000 són 18px; y=40 és 200.000) -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="65" y1="40" x2="395" y2="40" />
+          <line x1="65" y1="58" x2="395" y2="58" />
+          <line x1="65" y1="76" x2="395" y2="76" />
+          <line x1="65" y1="94" x2="395" y2="94" />
+          <line x1="65" y1="112" x2="395" y2="112" />
+          <line x1="65" y1="130" x2="395" y2="130" />
+          <line x1="65" y1="148" x2="395" y2="148" />
+          <line x1="65" y1="166" x2="395" y2="166" />
+          <line x1="65" y1="184" x2="395" y2="184" />
+          <line x1="65" y1="202" x2="395" y2="202" />
+        </g>
+        <line x1="65" y1="40" x2="65" y2="220" stroke="#334155" stroke-width="1.5" />
+        <line x1="65" y1="220" x2="395" y2="220" stroke="#334155" stroke-width="1.5" />
+
+        <!-- Etiquetes eix Y (Tones) -->
+        <g font-size="9" fill="#475569" text-anchor="end" font-weight="700">
+          <text x="60" y="43">200 000</text>
+          <text x="60" y="61">180 000</text>
+          <text x="60" y="79">160 000</text>
+          <text x="60" y="97">140 000</text>
+          <text x="60" y="115">120 000</text>
+          <text x="60" y="133">100 000</text>
+          <text x="60" y="151">80 000</text>
+          <text x="60" y="169">60 000</text>
+          <text x="60" y="187">40 000</text>
+          <text x="60" y="205">20 000</text>
+          <text x="60" y="223">0</text>
+        </g>
+
+        <!-- Barres: 2015=100k(y=130,h=90), 2016=100k(y=130,h=90), 2017=160k(y=76,h=144), 2018=180k(y=58,h=162), 2019=190k(y=49,h=171), 2020=190k(y=49,h=171), 2021=190k(y=49,h=171) -->
+        <g fill="#334155">
+          <rect x="78" y="130" width="28" height="90" rx="2" />
+          <rect x="124" y="130" width="28" height="90" rx="2" />
+          <rect x="170" y="76" width="28" height="144" rx="2" />
+          <rect x="216" y="58" width="28" height="162" rx="2" />
+          <rect x="262" y="49" width="28" height="171" rx="2" />
+          <rect x="308" y="49" width="28" height="171" rx="2" />
+          <rect x="354" y="49" width="28" height="171" rx="2" />
+        </g>
+
+        <!-- Valors damunt cada barra -->
+        <g font-size="8.5" fill="#0f172a" text-anchor="middle" font-weight="800">
+          <text x="92" y="125">100 000</text>
+          <text x="138" y="125">100 000</text>
+          <text x="184" y="71">160 000</text>
+          <text x="230" y="53">180 000</text>
+          <text x="276" y="44">190 000</text>
+          <text x="322" y="44">190 000</text>
+          <text x="368" y="44">190 000</text>
+        </g>
+
+        <!-- Anys eix X -->
+        <g font-size="10" fill="#334155" text-anchor="middle" font-weight="800">
+          <text x="92" y="236">2015</text>
+          <text x="138" y="236">2016</text>
+          <text x="184" y="236">2017</text>
+          <text x="230" y="236">2018</text>
+          <text x="276" y="236">2019</text>
+          <text x="322" y="236">2020</text>
+          <text x="368" y="236">2021</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Diagrama de sectors -->
+    <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+      <h4 style="margin: 0 0 0.5rem; color: var(--text-main);">🥧 Gràfic 2: Diagrama de sectors — Quin llibre t'ha agradat més?</h4>
+      <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 0.85rem;">
+        <svg viewBox="0 0 200 200" width="165" height="165" style="flex-shrink: 0;">
+          <!-- Sector groc: 1/4 exacte (de 180° a 270°, dalt-esquerra): Contes de bona nit per a nenes rebels -->
+          <path d="M 100 100 L 15 100 A 85 85 0 0 1 100 15 Z" fill="#eab308" stroke="#fff" stroke-width="2" />
+          <!-- Sector blau: ~20° (de 270° a 290°, dalt): Matilda -->
+          <path d="M 100 100 L 100 15 A 85 85 0 0 1 129 20 Z" fill="#38bdf8" stroke="#fff" stroke-width="2" />
+          <!-- Sector verd: ~105° (de 290° a 35°, dreta): Diari del Greg -->
+          <path d="M 100 100 L 129 20 A 85 85 0 0 1 170 149 Z" fill="#65a30d" stroke="#fff" stroke-width="2" />
+          <!-- Sector marró: ~145° (de 35° a 180°, baix): L'Agus i els monstres (el més gran, però menys de 180° = meitat!) -->
+          <path d="M 100 100 L 170 149 A 85 85 0 0 1 15 100 Z" fill="#854d0e" stroke="#fff" stroke-width="2" />
+        </svg>
+        <div style="font-size: 0.84rem; line-height: 1.7; color: #0f172a;">
+          <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#65a30d;margin-right:6px;"></span><strong>Diari del Greg</strong> (verd)</div>
+          <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#854d0e;margin-right:6px;"></span><strong>L'Agus i els monstres</strong> (marró)</div>
+          <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#38bdf8;margin-right:6px;"></span><strong>Matilda</strong> (blau)</div>
+          <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#eab308;margin-right:6px;"></span><strong>Contes de bona nit per a nenes rebels</strong> (groc = 1/4, angle recte 90°)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Taula de salts de la Virgínia i l'Anna -->
+  <div class="theory-block">
+    <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🏆 3. Competició de Salt de Llargada: Virgínia vs. Anna</h4>
+    <div style="overflow-x: auto;">
+      <table class="contrast-table" style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: center;">
+        <thead>
+          <tr style="background: var(--bg-main);">
+            <th style="padding: 0.55rem; border: 1px solid var(--border-color);">Salt</th>
+            <th style="padding: 0.55rem; border: 1px solid var(--border-color);">1r salt</th>
+            <th style="padding: 0.55rem; border: 1px solid var(--border-color);">2n salt</th>
+            <th style="padding: 0.55rem; border: 1px solid var(--border-color);">3r salt</th>
+            <th style="padding: 0.55rem; border: 1px solid var(--border-color);">4t salt</th>
+            <th style="padding: 0.55rem; border: 1px solid var(--border-color);">5è salt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color); font-weight: 800;">Virgínia (cm)</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">140</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">141</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">139</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">143</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">138</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color); font-weight: 800;">Anna (cm)</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">143</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">158</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">144</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">102</td>
+            <td style="padding: 0.55rem; border: 1px solid var(--border-color);">149</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

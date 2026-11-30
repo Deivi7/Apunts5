@@ -3,7 +3,7 @@ import theoryHtml from '../../../../content-packages/topics/mates/repas_s25_s37/
 
 const EXAM_SIM_QUIZ = [
   {
-    question: 'S25 (Submarinisme): En Joan és a -15 metres sota el nivell del mar i BAIXA 10 metres més. A quina ubicació es troba ara?',
+    question: 'Submarinisme: En Joan és a -15 metres sota el nivell del mar i BAIXA 10 metres més. A quina ubicació es troba ara?',
     options: [
       '-25 metres (perquè -15 - 10 = -25)',
       '-5 metres',
@@ -14,7 +14,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'Baixar sota el mar vol dir restar i allunyar-se més de la superfície (0): -15 - 10 = -25 m.',
   },
   {
-    question: 'S25 (Enters): Quin és el resultat de (-7) - 8 i quina d’aquestes igualtats és CERTA?',
+    question: 'Nombres enters: Quin és el resultat de (-7) - 8 i quina d’aquestes igualtats és CERTA?',
     options: [
       '(-7) - 8 = -15 · I és cert que 9 - 12 = (-12) + 9',
       '(-7) - 8 = +1 · I és cert que 0 - 15 = 15 - 0',
@@ -25,7 +25,7 @@ const EXAM_SIM_QUIZ = [
     hint: '(-7) - 8 = -15. A més, 9 - 12 = -3 i (-12) + 9 = -3, per tant són iguals (=).',
   },
   {
-    question: 'S26 (EMAT News): El preu de les entrades de cine ha pujat 3 € des del 2012 (+ 3). Si actualment una entrada costa 8,5 €, quant valia el 2012?',
+    question: 'Funcions i preus: El preu de les entrades de cine ha pujat 3 € des del 2012 (+ 3). Si actualment una entrada costa 8,5 €, quant valia el 2012?',
     options: [
       '5,5 € (fem la funció inversa: 8,5 - 3 = 5,5 €)',
       '11,5 €',
@@ -36,7 +36,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'Si del 2012 a avui ha pujat 3 €, per tornar al 2012 hem de restar 3 €: 8,5 - 3 = 5,5 €.',
   },
   {
-    question: 'S27 (Sabateria de la Marta): Les xancletes costen 10 €, les vambes 12 € i les sabates 15 €. Si una clienta compra 2 parells de vambes i paga amb un bitllet de 50 €, quin canvi li ha de tornar?',
+    question: 'Sabateria de la Marta: Les xancletes costen 10 €, les vambes 12 € i les sabates 15 €. Si una clienta compra 2 parells de vambes i paga amb un bitllet de 50 €, quin canvi li ha de tornar?',
     options: [
       '26 € de canvi (2 × 12 = 24 €; 50 - 24 = 26 €)',
       '10 € de canvi',
@@ -47,7 +47,7 @@ const EXAM_SIM_QUIZ = [
     hint: '2 parells de vambes costen 2 × 12 = 24 €. De 24 € fins a 50 € van 26 €.',
   },
   {
-    question: 'S27 (Sabateria de la Marta): Si un client compra 2 parells de xancletes (10 € cadascun) i 3 parells de sabates (15 € cadascun), quant s’hi ha gastat en total?',
+    question: 'Sabateria de la Marta: Si un client compra 2 parells de xancletes (10 € cadascun) i 3 parells de sabates (15 € cadascun), quant s’hi ha gastat en total?',
     options: [
       '65 € (2 × 10 = 20 € i 3 × 15 = 45 € → 20 + 45 = 65 €)',
       '30 €',
@@ -58,7 +58,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'Multiplica cada article pel seu preu i suma-ho: 20 € + 45 € = 65 €.',
   },
   {
-    question: 'S28 (Gràfic de barres de reciclatge): L’any que es va recollir menys paper va ser 100.000 tones (2015 i 2016) i l’any que més va ser 190.000 tones (2019–2021). Quina és la DIFERÈNCIA entre l’any que més i l’any que menys?',
+    question: 'Gràfic de barres de reciclatge: L’any que es va recollir menys paper va ser 100.000 tones (2015 i 2016) i l’any que més va ser 190.000 tones (2019–2021). Quina és la DIFERÈNCIA entre l’any que més i l’any que menys?',
     options: [
       '90.000 tones (190.000 - 100.000 = 90.000)',
       '290.000 tones',
@@ -69,7 +69,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'En matemàtiques, «la diferència» entre dues quantitats es calcula sempre amb una resta.',
   },
   {
-    question: 'S28 (Diagrama de sectors dels llibres): Quina fracció representa el sector groc («Contes de bona nit per a nenes rebels») i és cert que «L’Agus i els monstres» l’ha escollit més de la meitat de la classe?',
+    question: 'Diagrama de sectors dels llibres: Quina fracció representa el sector groc («Contes de bona nit per a nenes rebels») i és cert que «L’Agus i els monstres» l’ha escollit més de la meitat de la classe?',
     options: [
       'El sector groc representa 1/4, i NO és cert que L’Agus superi la meitat (és menys de mig cercle)',
       'El sector groc és 1/2, i L’Agus és més de la meitat',
@@ -80,7 +80,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'El sector groc forma un angle recte (90° = 1/4 del cercle). El marró és el més gran, però no arriba a mig cercle (1/2).',
   },
   {
-    question: 'S29 (La Mitjana): La Virgínia ha fet 5 salts que sumen 701 cm i l’Anna ha fet 5 salts que sumen 696 cm. Quina és la mitjana de cadascuna?',
+    question: 'La Mitjana: La Virgínia ha fet 5 salts (140, 141, 139, 143 i 138 cm → suma 701 cm) i l’Anna ha fet 5 salts (143, 158, 144, 102 i 149 cm → suma 696 cm). Quina és la mitjana de cadascuna?',
     options: [
       'Virgínia: 140,2 cm (701 ÷ 5) · Anna: 139,2 cm (696 ÷ 5) → Guanya la Virgínia',
       'Virgínia: 140 cm · Anna: 158 cm → Guanya l’Anna',
@@ -91,7 +91,7 @@ const EXAM_SIM_QUIZ = [
     hint: '701 ÷ 5 = 140,2 cm i 696 ÷ 5 = 139,2 cm.',
   },
   {
-    question: 'S30 (Els 4 quadrants): En quin quadrant es troba un punt amb coordenades (-3, -5) com el punt F?',
+    question: 'Els 4 quadrants: En quin quadrant es troba un punt amb coordenades (-3, -5) com el punt F?',
     options: [
       'Al 3r quadrant (esquerra i avall: x negativa, y negativa)',
       'Al 1r quadrant (x positiva, y positiva)',
@@ -102,7 +102,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'x = -3 (3 cap a l’esquerra) i y = -5 (5 cap avall) → baix a l’esquerra (3r quadrant).',
   },
   {
-    question: 'S32 (Funcions inverses): Observa la funció encadenada x → [× 3] → n → [+ 4] → y. Quina és la seva funció inversa i quant val x si y = 22?',
+    question: 'Funcions inverses: Observa la funció encadenada x → [× 3] → n → [+ 4] → y. Quina és la seva funció inversa i quant val x si y = 22?',
     options: [
       'Inversa: [- 4] → [÷ 3] · Si y = 22, aleshores x = (22 - 4) ÷ 3 = 6',
       'Inversa: [÷ 3] → [- 4] · Si y = 22, x = 10',
@@ -113,7 +113,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'En la funció inversa s’inverteixen les operacions I l’ordre dels passos: primer restem 4 (22 - 4 = 18) i després dividim entre 3 (18 ÷ 3 = 6).',
   },
   {
-    question: 'S33 (La perruqueria): Cada tallada deixa 12 € de benefici, però hi ha 300 € de despeses fixes setmanals (x → [× 12] → n → [- 300] → y). Quin és el resultat si només fa 10 tallades i quantes tallades necessita per no perdre diners?',
+    question: 'La perruqueria: Cada tallada deixa 12 € de benefici, però hi ha 300 € de despeses fixes setmanals (x → [× 12] → n → [- 300] → y). Quin és el resultat si només fa 10 tallades i quantes tallades necessita per no perdre diners?',
     options: [
       'Amb 10 tallades obté -180 € (pèrdua de 180 €) i necessita almenys 25 tallades (25 × 12 = 300 €) per cobrir despeses',
       'Amb 10 tallades guanya +120 € nets',
@@ -124,7 +124,7 @@ const EXAM_SIM_QUIZ = [
     hint: '10 × 12 - 300 = 120 - 300 = -180 €. Per arribar a 0 € cal que 12 × x = 300 → x = 300 ÷ 12 = 25 tallades.',
   },
   {
-    question: 'S34 i S35 (Divisions i Excursió): Quant dóna 394.434 ÷ 9 i quant guanyaria cada conductor de cotxe (30 cotxes) si es reparteix un pressupost de 600 €?',
+    question: 'Divisions i Excursió: Quant dóna 394.434 ÷ 9 i quant guanyaria cada conductor de cotxe (30 cotxes) si es reparteix un pressupost de 600 €?',
     options: [
       '394.434 ÷ 9 = 43.826 · I cada conductor de cotxe guanyaria 600 ÷ 30 = 20 €',
       '394.434 ÷ 9 = 4.386 · I cada conductor guanyaria 10 €',
@@ -135,7 +135,7 @@ const EXAM_SIM_QUIZ = [
     hint: '394.434 ÷ 9 té 5 xifres (43.826). Amb 600 € entre 30 cotxes: 600 ÷ 30 = 20 €.',
   },
   {
-    question: 'S36 (Rectes i Angles): Dues rectes secants es tallen i un dels quatre angles mesura Â = 120°. Quant mesuren els altres tres angles (B̂ adjacent, Ĉ oposat pel vèrtex i D̂ adjacent)?',
+    question: 'Rectes i Angles: Dues rectes secants es tallen i un dels quatre angles mesura Â = 120°. Quant mesuren els altres tres angles (B̂ adjacent, Ĉ oposat pel vèrtex i D̂ adjacent)?',
     options: [
       'B̂ = 60°, Ĉ = 120° i D̂ = 60° (els oposats pel vèrtex són iguals i els adjacents sumen 180°)',
       'Tots quatre mesuren 120°',
@@ -146,7 +146,7 @@ const EXAM_SIM_QUIZ = [
     hint: 'L’oposat pel vèrtex a 120° també fa 120°. Els dos del costat fan 180° - 120° = 60°.',
   },
   {
-    question: 'S37 (Circumferència i cercle): Un diàmetre és una corda? I com es diu la part del cercle amb forma de tall de pizza limitada per dos radis i un arc?',
+    question: 'Circumferència i cercle: Un diàmetre és una corda? I com es diu la part del cercle amb forma de tall de pizza limitada per dos radis i un arc?',
     options: [
       'Sí, el diàmetre és la corda més llarga (perquè uneix dos punts passant pel centre), i el tall de pizza és el SECTOR CIRCULAR',
       'No, un diàmetre no és cap corda, i el tall de pizza és un segment circular',
@@ -165,10 +165,10 @@ export default createModule({
   exercisesBySection: {
     enters_quadrants: [
       {
-        id: 'mat-ex-s25-joan',
+        id: 'mat-ex-joan',
         type: 'fill_blank',
-        title: 'S25 (Pàg. 61, ex. 2 i 3): Submarinisme d’en Joan i càlcul amb enters',
-        instructions: 'Calcula la nova ubicació d’en Joan sota el mar i resol les sumes i restes d’enters (escriu el signe - quan sigui negatiu).',
+        title: '1. Submarinisme d’en Joan i càlcul amb nombres enters',
+        instructions: 'Consulta la taula d’immersió de dalt, calcula la nova ubicació d’en Joan sota el mar i resol les sumes i restes d’enters.',
         maxScore: 13,
         config: { xp: 25 },
         content: {
@@ -176,10 +176,10 @@ export default createModule({
           compact: true,
           hideHint: true,
           blanks: [
-            { id: 'j1', prompt: 'Ubicació -20 m → Baixa 5 m (-20 - 5) =', answer: '-25', accept: ['-25', '-25 m', '-25 metres'] },
-            { id: 'j2', prompt: 'Ubicació -10 m → Puja 5 m (-10 + 5) =', answer: '-5', accept: ['-5', '-5 m', '-5 metres'] },
-            { id: 'j3', prompt: '⚠️ Ubicació -15 m → BAIXA 10 m (-15 - 10) =', answer: '-25', accept: ['-25', '-25 m', '-25 metres'] },
-            { id: 'j4', prompt: 'Ubicació -25 m → Puja 20 m (-25 + 20) =', answer: '-5', accept: ['-5', '-5 m', '-5 metres'] },
+            { id: 'j1', prompt: 'Cas 1: Ubicació inicial -20 m i baixa 5 m → Nova ubicació (m):', answer: '-25', accept: ['-25', '-25 m', '-25 metres'] },
+            { id: 'j2', prompt: 'Cas 2: Ubicació inicial -10 m i puja 5 m → Nova ubicació (m):', answer: '-5', accept: ['-5', '-5 m', '-5 metres'] },
+            { id: 'j3', prompt: 'Cas 3: Ubicació inicial -15 m i baixa 10 m → Nova ubicació (m):', answer: '-25', accept: ['-25', '-25 m', '-25 metres'] },
+            { id: 'j4', prompt: 'Cas 4: Ubicació inicial -25 m i puja 20 m → Nova ubicació (m):', answer: '-5', accept: ['-5', '-5 m', '-5 metres'] },
             { id: 'e1', prompt: '(-7) + 4 =', answer: '-3', accept: ['-3'] },
             { id: 'e2', prompt: '4 - 6 =', answer: '-2', accept: ['-2'] },
             { id: 'e3', prompt: '(-7) - 8 =', answer: '-15', accept: ['-15'] },
@@ -193,67 +193,67 @@ export default createModule({
         },
       },
       {
-        id: 'mat-ex-s25-igualtats',
+        id: 'mat-ex-igualtats',
         type: 'multiple_choice',
-        title: 'S25 (Pàg. 61, ex. 4): Compara les expressions (= o ≠)',
+        title: '2. Compara les expressions d’enters (= o ≠)',
         maxScore: 4,
         config: { xp: 12 },
         content: {
           questions: [
             {
               id: 'ig1',
-              prompt: 'Compara: 9 - 12  [ ? ]  (-12) + 9',
-              options: ['= (totes dues donen -3)', '≠ (donen resultats diferents)'],
-              correct: '= (totes dues donen -3)',
+              prompt: 'Compara les dues operacions:  9 - 12   i   (-12) + 9',
+              options: ['= (Són iguals)', '≠ (Són diferents)'],
+              correct: '= (Són iguals)',
             },
             {
               id: 'ig2',
-              prompt: 'Compara: 0 - 15  [ ? ]  15 - 0',
-              options: ['≠ (0 - 15 és -15, però 15 - 0 és +15)', '= (són iguals)'],
-              correct: '≠ (0 - 15 és -15, però 15 - 0 és +15)',
+              prompt: 'Compara les dues operacions:  0 - 15   i   15 - 0',
+              options: ['= (Són iguals)', '≠ (Són diferents)'],
+              correct: '≠ (Són diferents)',
             },
             {
               id: 'ig3',
-              prompt: 'Compara: (-2) + 5  [ ? ]  (-5) - 2',
-              options: ['≠ ((-2)+5 és +3, però (-5)-2 és -7)', '= (són iguals)'],
-              correct: '≠ ((-2)+5 és +3, però (-5)-2 és -7)',
+              prompt: 'Compara les dues operacions:  (-2) + 5   i   (-5) - 2',
+              options: ['= (Són iguals)', '≠ (Són diferents)'],
+              correct: '≠ (Són diferents)',
             },
             {
               id: 'ig4',
-              prompt: 'Compara: (-7) - 1  [ ? ]  (-1) - 7',
-              options: ['= (totes dues donen -8)', '≠ (donen resultats diferents)'],
-              correct: '= (totes dues donen -8)',
+              prompt: 'Compara les dues operacions:  (-7) - 1   i   (-1) - 7',
+              options: ['= (Són iguals)', '≠ (Són diferents)'],
+              correct: '= (Són iguals)',
             },
           ],
         },
       },
       {
-        id: 'mat-ex-s30-coords',
+        id: 'mat-ex-coords',
         type: 'matching',
-        title: 'S30 (Pàg. 74, ex. 1 i 2): Punts en els 4 quadrants del pla de coordenades',
-        instructions: 'Recorda: sempre primer l’eix horitzontal X i després el vertical Y → (x, y).',
+        title: '3. Localitza els punts A–P en el pla dels 4 quadrants de dalt',
+        instructions: 'Observa el pla cartesià superior i emparella cada coordenada (x, y) amb el seu punt.',
         maxScore: 8,
         config: { xp: 18 },
         content: {
           pairs: [
-            { left: '(3, -3) — 4t quadrant (dreta 3, avall 3)', right: 'Punt L' },
-            { left: '(-3, 3) — 2n quadrant (esquerra 3, amunt 3)', right: 'Punt M' },
-            { left: '(3, 3) — 1r quadrant (dreta 3, amunt 3)', right: 'Punt K' },
-            { left: '(1, 4) — 1r quadrant (dreta 1, amunt 4)', right: 'Punt N' },
-            { left: '(6, -6) — 4t quadrant (dreta 6, avall 6)', right: 'Punt O' },
-            { left: '(-5, 5) — 2n quadrant (esquerra 5, amunt 5)', right: 'Punt P' },
-            { left: 'Punt E (dreta 3, amunt 2) i Punt G (dreta 2, avall 5)', right: 'E = (3, 2) · G = (2, -5)' },
-            { left: 'Punt F (esquerra 3, avall 5) i Punt H (esquerra 3, amunt 1)', right: 'F = (-3, -5) · H = (-3, 1)' },
+            { left: 'Coordenada (3, -3)', right: 'Punt L' },
+            { left: 'Coordenada (-3, 3)', right: 'Punt M' },
+            { left: 'Coordenada (3, 3)', right: 'Punt K' },
+            { left: 'Coordenada (1, 4)', right: 'Punt N' },
+            { left: 'Coordenada (6, -6)', right: 'Punt O' },
+            { left: 'Coordenada (-5, 5)', right: 'Punt P' },
+            { left: 'Punts E i G del pla', right: 'E = (3, 2) · G = (2, -5)' },
+            { left: 'Punts F i H del pla', right: 'F = (-3, -5) · H = (-3, 1)' },
           ],
         },
       },
     ],
     funcions_inverses: [
       {
-        id: 'mat-ex-s26-s31-fill',
+        id: 'mat-ex-normes-taules',
         type: 'fill_blank',
-        title: 'S26 i S31 (Pàg. 62, 63 i 75): Normes de funcions i Parc d’Atraccions',
-        instructions: 'Completa els valors de les màquines de funcions i el problema del parc d’atraccions (x → [× 2,50] → [+ 5] → y).',
+        title: '1. Trobo Normes de Funcions: Completa les Taules A, B i C i la Calculadora',
+        instructions: 'Observa les Taules A, B i C del panell superior. Descobreix per quin número multiplica cada taula i calcula els valors que falten.',
         maxScore: 10,
         config: { xp: 20 },
         content: {
@@ -261,24 +261,68 @@ export default createModule({
           compact: true,
           hideHint: true,
           blanks: [
-            { id: 'f1', prompt: 'S26: Taula [× 6] → Si x = 11,1, quant val y? (usa coma)', answer: '66,6', accept: ['66,6', '66.6'] },
-            { id: 'f2', prompt: 'S26: Taula [× 3] → Si y = 30, quant valia x?', answer: '10', accept: ['10'] },
-            { id: 'f3', prompt: 'S26: Calculadora 8527 → [ × ? ] → 8527 (escriu el número):', answer: '1', accept: ['1', 'x1', '×1'] },
-            { id: 'f4', prompt: 'S26: Calculadora 100 → [ × ? ] → 1100 (escriu el número):', answer: '11', accept: ['11', 'x11', '×11'] },
-            { id: 'f5', prompt: 'S31 (Parc: entrada 5 € + 2,50 € per atracció): Si puges a 0 atraccions, pagues (€):', answer: '5', accept: ['5', '5 €', '5€'] },
-            { id: 'f6', prompt: 'S31 (Parc): La Cèlia puja a 3 atraccions (3 × 2,50 + 5). Quant paga (€)?', answer: '12,5', accept: ['12,5', '12,50', '12.5', '12.50', '12,5 €', '12,50 €'] },
-            { id: 'f7', prompt: 'S31 (Parc): En Roger puja a 4 atraccions en total (2 + 1 + 1). Quant paga (€)?', answer: '15', accept: ['15', '15 €', '15€'] },
-            { id: 'f8', prompt: 'S31 (Parc): Si puges a 5 atraccions en un dia (5 × 2,50 + 5), pagues (€):', answer: '17,5', accept: ['17,5', '17,50', '17.5', '17.50'] },
-            { id: 'f9', prompt: 'S31 (Parc): Si puges a 10 atraccions en un sol dia (10 × 2,50 + 5), pagues (€):', answer: '30', accept: ['30', '30 €'] },
-            { id: 'f10', prompt: 'S31 (Parc): Si puges a 15 atraccions en un sol dia (15 × 2,50 + 5), pagues (€):', answer: '42,5', accept: ['42,5', '42,50', '42.5', '42.50'] },
+            { id: 'nt1', prompt: 'Taula A (5→35, 6→42): Si entra x = 8, quant surt y?', answer: '56', accept: ['56'] },
+            { id: 'nt2', prompt: 'Taula A (5→35, 6→42): Si entra x = 10, quant surt y?', answer: '70', accept: ['70'] },
+            { id: 'nt3', prompt: 'Taula B (4→12, 97→291): Si surt y = 30, quin número x havia entrat?', answer: '10', accept: ['10'] },
+            { id: 'nt4', prompt: 'Taula B (4→12, 97→291): Si surt y = 60, quin número x havia entrat?', answer: '20', accept: ['20'] },
+            { id: 'nt5', prompt: 'Taula C (30→180): Si surt y = 36, quin número x havia entrat?', answer: '6', accept: ['6'] },
+            { id: 'nt6', prompt: 'Taula C (30→180): Si entra x = 11,1, quant surt y? (escriu amb coma)', answer: '66,6', accept: ['66,6', '66.6'] },
+            { id: 'nt7', prompt: 'Taula C (30→180): Si surt y = 96, quin número x havia entrat?', answer: '16', accept: ['16'] },
+            { id: 'nt8', prompt: 'Ampolles d’aigua (1 ampolla = 4 gots): Quantes ampolles s’omplen amb 28 gots?', answer: '7', accept: ['7', '7 ampolles'] },
+            { id: 'nt9', prompt: 'Calculadora: Per quin número s’ha multiplicat 8.527 perquè surti 8.527?', answer: '1', accept: ['1', 'x1', '×1'] },
+            { id: 'nt10', prompt: 'Calculadora: Per quin número s’ha multiplicat 100 perquè surti 1.100?', answer: '11', accept: ['11', 'x11', '×11'] },
           ],
         },
       },
       {
-        id: 'mat-ex-s32-inverses-match',
+        id: 'mat-ex-parc-atraccions',
+        type: 'fill_blank',
+        title: '2. El Parc d’Atraccions: Entrada 5 € i 2,50 € per cada atracció',
+        instructions: 'Llegeix l’enunciat del Parc d’Atraccions al panell superior (punt 2) i calcula quant costa cada visita.',
+        maxScore: 8,
+        config: { xp: 20 },
+        content: {
+          columns: 2,
+          compact: true,
+          hideHint: true,
+          blanks: [
+            { id: 'pa1', prompt: '1. La Cèlia entra al parc i puja al vaixell viking, als cotxes de xoc i a la roda de fira. Quant ha pagat en total (€)?', answer: '12,5', accept: ['12,5', '12,50', '12.5', '12.50', '12,5 €', '12,50 €'] },
+            { id: 'pa2', prompt: '2. En Roger entra al parc i puja dues vegades als cotxes de xoc, una vegada a la muntanya russa i entra un cop al castell del terror. Quant ha pagat en total (€)?', answer: '15', accept: ['15', '15 €', '15€'] },
+            { id: 'pa3', prompt: 'Taula del Parc: Si entres al parc i puges 0 vegades a les atraccions, quin és el preu total (€)?', answer: '5', accept: ['5', '5 €', '5€'] },
+            { id: 'pa4', prompt: 'Taula del Parc: Si puges 1 vegada en una atracció, quin és el preu total de la visita (€)?', answer: '7,5', accept: ['7,5', '7,50', '7.5', '7.50'] },
+            { id: 'pa5', prompt: 'Taula del Parc: Si puges 2 vegades en una atracció, quin és el preu total de la visita (€)?', answer: '10', accept: ['10', '10 €', '10€'] },
+            { id: 'pa6', prompt: 'Taula del Parc: Si puges 5 vegades en un dia, quin és el preu total de la visita (€)?', answer: '17,5', accept: ['17,5', '17,50', '17.5', '17.50'] },
+            { id: 'pa7', prompt: 'Taula del Parc: Si puges 10 vegades en un sol dia, quin és el preu total de la visita (€)?', answer: '30', accept: ['30', '30 €', '30€'] },
+            { id: 'pa8', prompt: 'Taula del Parc: Si puges 15 vegades en un sol dia, quin és el preu total de la visita (€)?', answer: '42,5', accept: ['42,5', '42,50', '42.5', '42.50'] },
+          ],
+        },
+      },
+      {
+        id: 'mat-ex-parc-dies-mc',
+        type: 'multiple_choice',
+        title: '3. Pregunta de raonament del Parc d’Atraccions',
+        maxScore: 1,
+        config: { xp: 10 },
+        content: {
+          questions: [
+            {
+              id: 'pd1',
+              prompt: 'Gastes els mateixos diners si vas UN dia al parc i puges 10 vegades a les atraccions que si hi vas DOS dies i puges a les atraccions 5 vegades cada dia?',
+              options: [
+                'No: si hi vas 1 dia pagues 30 € (una sola entrada), però si hi vas 2 dies pagues 35 € perquè has de pagar l’entrada de 5 € cada dia',
+                'Sí, en tots dos casos gastes exactament 25 €',
+                'Gastes més si hi vas un sol dia',
+              ],
+              correct: 'No: si hi vas 1 dia pagues 30 € (una sola entrada), però si hi vas 2 dies pagues 35 € perquè has de pagar l’entrada de 5 € cada dia',
+            },
+          ],
+        },
+      },
+      {
+        id: 'mat-ex-inverses-match',
         type: 'matching',
-        title: 'S32 (Pàg. 77, ex. 2 i 3): Escriu les funcions inverses (atenció a l’ordre!)',
-        instructions: 'Recorda: per fer la inversa d’una funció encadenada, girem tant les operacions com l’ordre (de dreta a esquerra).',
+        title: '4. Funcions inverses (recorda invertir les operacions i l’ordre!)',
+        instructions: 'Emparella cada funció encadenada amb la seva funció inversa corresponent.',
         maxScore: 6,
         config: { xp: 18 },
         content: {
@@ -293,10 +337,10 @@ export default createModule({
         },
       },
       {
-        id: 'mat-ex-s33-perruqueria',
+        id: 'mat-ex-perruqueria',
         type: 'fill_blank',
-        title: 'S33 (Pàg. 78 i 79): La Perruqueria (x → [× 12] → [- 300] → y) i trobar x',
-        instructions: 'Calcula el benefici setmanal net de la perruqueria (descomptant els 300 € de despeses fixes!) i troba x en els parells ordenats (x, y).',
+        title: '5. La Perruqueria i càlcul invers de x',
+        instructions: 'Llegeix l’enunciat de la Perruqueria al panell superior (punt 3) i completa la taula del benefici setmanal net i els valors desconeguts de x.',
         maxScore: 10,
         config: { xp: 22 },
         content: {
@@ -304,26 +348,26 @@ export default createModule({
           compact: true,
           hideHint: true,
           blanks: [
-            { id: 'p0', prompt: 'Perruqueria: 0 tallades (0 × 12 - 300) = (€)', answer: '-300', accept: ['-300', '-300 €'] },
-            { id: 'p5', prompt: 'Perruqueria: 5 tallades (5 × 12 - 300 = 60 - 300) = (€)', answer: '-240', accept: ['-240', '-240 €'] },
-            { id: 'p10', prompt: 'Perruqueria: 10 tallades (10 × 12 - 300 = 120 - 300) = (€)', answer: '-180', accept: ['-180', '-180 €'] },
-            { id: 'p20', prompt: 'Perruqueria: 20 tallades (20 × 12 - 300 = 240 - 300) = (€)', answer: '-60', accept: ['-60', '-60 €'] },
-            { id: 'p30', prompt: 'Perruqueria: 30 tallades (30 × 12 - 300 = 360 - 300) = (€)', answer: '60', accept: ['60', '+60', '60 €'] },
-            { id: 'p50', prompt: 'Perruqueria: 50 tallades (50 × 12 - 300 = 600 - 300) = (€)', answer: '300', accept: ['300', '+300', '300 €'] },
-            { id: 'x1', prompt: 'Pàg. 79 (2a): x → [- 7] → y · Si el punt és (x, 19), quant val x? (19 + 7)', answer: '26', accept: ['26'] },
-            { id: 'x2', prompt: 'Pàg. 79 (2d): x → [- 7] → y · Si el punt és (x, 61), quant val x? (61 + 7)', answer: '68', accept: ['68'] },
-            { id: 'x3', prompt: 'Pàg. 79 (2a): x → [× 6] → y · Si el punt és (x, 54), quant val x? (54 ÷ 6)', answer: '9', accept: ['9'] },
-            { id: 'x4', prompt: 'Pàg. 79 (2b): x → [× 6] → y · Si el punt és (x, 24), quant val x? (24 ÷ 6)', answer: '4', accept: ['4'] },
+            { id: 'p0', prompt: 'Perruqueria: Si fa 0 tallades a la setmana, quin és el benefici net (€)?', answer: '-300', accept: ['-300', '-300 €'] },
+            { id: 'p5', prompt: 'Perruqueria: Si fa 5 tallades a la setmana, quin és el benefici net (€)?', answer: '-240', accept: ['-240', '-240 €'] },
+            { id: 'p10', prompt: 'Perruqueria: Si fa 10 tallades a la setmana, quin és el benefici net (€)?', answer: '-180', accept: ['-180', '-180 €'] },
+            { id: 'p20', prompt: 'Perruqueria: Si fa 20 tallades a la setmana, quin és el benefici net (€)?', answer: '-60', accept: ['-60', '-60 €'] },
+            { id: 'p30', prompt: 'Perruqueria: Si fa 30 tallades a la setmana, quin és el benefici net (€)?', answer: '60', accept: ['60', '+60', '60 €'] },
+            { id: 'p50', prompt: 'Perruqueria: Si fa 50 tallades a la setmana, quin és el benefici net (€)?', answer: '300', accept: ['300', '+300', '300 €'] },
+            { id: 'x1', prompt: 'Funció x → [- 7] → y · Si el parell ordenat és (x, 19), quant val x?', answer: '26', accept: ['26'] },
+            { id: 'x2', prompt: 'Funció x → [- 7] → y · Si el parell ordenat és (x, 61), quant val x?', answer: '68', accept: ['68'] },
+            { id: 'x3', prompt: 'Funció x → [× 6] → y · Si el parell ordenat és (x, 54), quant val x?', answer: '9', accept: ['9'] },
+            { id: 'x4', prompt: 'Funció x → [× 6] → y · Si el parell ordenat és (x, 24), quant val x?', answer: '4', accept: ['4'] },
           ],
         },
       },
     ],
     proporcio_grafics_mitjana: [
       {
-        id: 'mat-ex-s27-proporcio',
+        id: 'mat-ex-proporcio',
         type: 'fill_blank',
-        title: 'S27 (Pàg. 66 i 67): Dades proporcionals — Bricolatge i Sabateria ⚠️',
-        instructions: 'Resol sense despistar-te els càlculs de la botiga de bricolatge i de la sabateria de la Marta.',
+        title: '1. Taules de proporcionalitat: Botiga de Bricolatge i Sabateria de la Marta',
+        instructions: 'Consulta els preus de les dues botigues a dalt i resol els càlculs.',
         maxScore: 8,
         config: { xp: 18 },
         content: {
@@ -331,58 +375,59 @@ export default createModule({
           compact: true,
           hideHint: true,
           blanks: [
-            { id: 'pr1', prompt: '⚠️ Bricolatge: 10 cúters a 9 € cadascun (10 × 9) = (€)', answer: '90', accept: ['90', '90 €', '90€'] },
-            { id: 'pr2', prompt: '⚠️ Bricolatge: 3 serjants a 29 € cadascun (3 × 29) = (€)', answer: '87', accept: ['87', '87 €', '87€'] },
-            { id: 'pr3', prompt: 'Bricolatge: Estimació del preu de 6 serjants a 29 € (6 × 29) = (€)', answer: '174', accept: ['174', '174 €', '174€'] },
-            { id: 'pr4', prompt: 'Bricolatge: 3 escales a 49 € cadascuna (3 × 49) = (€)', answer: '147', accept: ['147', '147 €', '147€'] },
-            { id: 'pr5', prompt: 'Sabateria: Quants parells de vambes (12 €) cal vendre per ingressar 60 €?', answer: '5', accept: ['5', '5 parells', '5 vambes'] },
-            { id: 'pr6', prompt: '⚠️ Sabateria (2c): Compro 2 parells de vambes (2 × 12 = 24 €) amb un bitllet de 50 €. Quin és el canvi (€)?', answer: '26', accept: ['26', '26 €', '26€'] },
-            { id: 'pr7', prompt: '⚠️ Sabateria (2d): 2 parells de xancletes (2×10 €) + 3 parells de sabates (3×15 €). Quant s’hi ha gastat en total (€)?', answer: '65', accept: ['65', '65 €', '65€'] },
-            { id: 'pr8', prompt: 'Sabateria: 10 parells de sabates a 15 € cadascun =', answer: '150', accept: ['150', '150 €', '150€'] },
+            { id: 'pr1', prompt: 'Bricolatge: Quant costen 10 cúters a 9 € cadascun (€)?', answer: '90', accept: ['90', '90 €', '90€'] },
+            { id: 'pr2', prompt: 'Bricolatge: Quant costen 3 serjants a 29 € cadascun (€)?', answer: '87', accept: ['87', '87 €', '87€'] },
+            { id: 'pr3', prompt: 'Bricolatge: Quin és el preu de 6 serjants a 29 € cadascun (€)?', answer: '174', accept: ['174', '174 €', '174€'] },
+            { id: 'pr4', prompt: 'Bricolatge: Quant costen 3 escales a 49 € cadascuna (€)?', answer: '147', accept: ['147', '147 €', '147€'] },
+            { id: 'pr5', prompt: 'Sabateria: Quants parells de vambes (12 € el parell) ha de vendre la Marta per ingressar 60 €?', answer: '5', accept: ['5', '5 parells', '5 vambes'] },
+            { id: 'pr6', prompt: 'Sabateria: Si una clienta compra 2 parells de vambes (12 € el parell) i paga amb un bitllet de 50 €, quin és el canvi que li ha de tornar (€)?', answer: '26', accept: ['26', '26 €', '26€'] },
+            { id: 'pr7', prompt: 'Sabateria: Si un client compra 2 parells de xancletes (10 € el parell) i 3 parells de sabates (15 € el parell), quant s’hi ha gastat en total (€)?', answer: '65', accept: ['65', '65 €', '65€'] },
+            { id: 'pr8', prompt: 'Sabateria: Quant costen 10 parells de sabates a 15 € el parell (€)?', answer: '150', accept: ['150', '150 €', '150€'] },
           ],
         },
       },
       {
-        id: 'mat-ex-s28-s29-mc',
+        id: 'mat-ex-grafics-mc',
         type: 'multiple_choice',
-        title: 'S28 i S29 (Pàg. 68, 69 i 70): Gràfic de barres, Diagrama de sectors i Mitjana ⚠️',
+        title: '2. Interpretació del Gràfic de Barres, el Diagrama de Sectors i la Taula de Salts',
+        instructions: 'Observa el Gràfic 1, el Gràfic 2 i la Taula de Salts del panell superior per respondre.',
         maxScore: 6,
         config: { xp: 18 },
         content: {
           questions: [
             {
               id: 'gm1',
-              prompt: '⚠️ Pàg. 68 (1c): Al gràfic de reciclatge, el màxim és 190.000 tones i el mínim és 100.000 tones. Quina és la DIFERÈNCIA entre l’any que se’n va recollir més i el que menys?',
+              prompt: 'Gràfic 1 (Reciclatge): Quina és la DIFERÈNCIA entre l’any que se’n va recollir més i l’any que se’n va recollir menys?',
               options: [
-                '90.000 tones (perquè 190.000 - 100.000 = 90.000)',
+                '90.000 tones',
                 'Que es va recol·lectar més paper i cartró',
                 '290.000 tones',
               ],
-              correct: '90.000 tones (perquè 190.000 - 100.000 = 90.000)',
+              correct: '90.000 tones',
             },
             {
               id: 'gm2',
-              prompt: 'Pàg. 68 (1d i 1e): Si en els 7 anys es van recollir 100.000 + 100.000 + 160.000 + 180.000 + 190.000 + 190.000 + 190.000 tones, quantes tones són en total i quina és la mitjana anual?',
+              prompt: 'Gràfic 1 (Reciclatge): Quantes tones s’han recollit en total durant els set anys i quina és la quantitat mitjana anual?',
               options: [
-                'Total: 1.110.000 tones · Mitjana anual: 1.110.000 ÷ 7 ≈ 158.571 tones',
+                'Total: 1.110.000 tones · Mitjana anual: aproximadament 158.571 tones',
                 'Total: 200.000 tones · Mitjana: 100.000 tones',
                 'Total: 500.000 tones · Mitjana: 50.000 tones',
               ],
-              correct: 'Total: 1.110.000 tones · Mitjana anual: 1.110.000 ÷ 7 ≈ 158.571 tones',
+              correct: 'Total: 1.110.000 tones · Mitjana anual: aproximadament 158.571 tones',
             },
             {
               id: 'gm3',
-              prompt: '⚠️ Pàg. 68 (1f i 1g): Si la mitjana és 158.571 tones, quins anys estan PER SOTA de la mitjana i quins PER SOBRE?',
+              prompt: 'Gràfic 1 (Reciclatge): Si la mitjana és d’unes 158.571 tones, quins anys estan PER SOTA de la mitjana i quins PER SOBRE?',
               options: [
-                'Per sota: 2015 i 2016 (100.000 t) · Per sobre: 2017 (160.000), 2018 (180.000), 2019, 2020 i 2021 (190.000)',
+                'Per sota: 2015 i 2016 · Per sobre: 2017, 2018, 2019, 2020 i 2021',
                 'Per sota: cap · Per sobre: tots',
                 'Per sota: tots · Per sobre: cap',
               ],
-              correct: 'Per sota: 2015 i 2016 (100.000 t) · Per sobre: 2017 (160.000), 2018 (180.000), 2019, 2020 i 2021 (190.000)',
+              correct: 'Per sota: 2015 i 2016 · Per sobre: 2017, 2018, 2019, 2020 i 2021',
             },
             {
               id: 'gm4',
-              prompt: '⚠️ Pàg. 69 (2b): Al diagrama de sectors, «L’Agus i els monstres» és el llibre més votat. L’ha escollit MÉS de la meitat de la classe?',
+              prompt: 'Gràfic 2 (Diagrama de sectors): «L’Agus i els monstres» és el llibre més votat. L’ha escollit MÉS de la meitat de la classe?',
               options: [
                 'No, perquè el seu sector marró és més petit que mig cercle (menys del 50%)',
                 'Sí, perquè és el més votat',
@@ -392,7 +437,7 @@ export default createModule({
             },
             {
               id: 'gm5',
-              prompt: '⚠️ Pàg. 69 (2c): Quin és el llibre que ha agradat menys i l’ha triat més d’una quarta part (1/4) dels alumnes?',
+              prompt: 'Gràfic 2 (Diagrama de sectors): Quin és el llibre que ha agradat menys i l’ha triat més d’una quarta part (1/4) dels alumnes?',
               options: [
                 'El que ha agradat menys és «Matilda» (sector blau) i NO l’ha triat més d’una quarta part (és molt menys d’1/4)',
                 '«Diari del Greg»',
@@ -402,7 +447,7 @@ export default createModule({
             },
             {
               id: 'gm6',
-              prompt: 'Pàg. 70 (Salts de la Virgínia i l’Anna): Per què la mitjana de l’Anna (139,2 cm) surt més baixa que la de la Virgínia (140,2 cm) si l’Anna té 4 salts més llargs (143, 158, 144 i 149 cm)?',
+              prompt: 'Taula de Salts (Virgínia i Anna): Per què la mitjana de l’Anna (139,2 cm) surt més baixa que la de la Virgínia (140,2 cm) si l’Anna té 4 salts més llargs (143, 158, 144 i 149 cm)?',
               options: [
                 'Perquè en el 4t salt l’Anna va fer un salt molt curt (102 cm) que fa baixar tota la seva mitjana; per això a un sol salt l’Anna tindria moltes possibilitats de guanyar',
                 'Perquè la Virgínia sempre salta més de 150 cm',
@@ -416,9 +461,9 @@ export default createModule({
     ],
     divisions_problemes: [
       {
-        id: 'mat-ex-s34-s35-est',
+        id: 'mat-ex-div-est',
         type: 'multiple_choice',
-        title: 'S34 i S35 (Pàg. 82 i 83): Marca el resultat correcte de cada divisió (sense equivocar les xifres!)',
+        title: '1. Estimació de divisions: marca el resultat correcte sense operar',
         maxScore: 8,
         config: { xp: 20 },
         content: {
@@ -443,7 +488,7 @@ export default createModule({
             },
             {
               id: 'd4',
-              prompt: '⚠️ 394.434 ÷ 9 = (Atenció al nombre de xifres: 390.000 ÷ 9 és més de 40.000!)',
+              prompt: '394.434 ÷ 9 = (Fixa’t en el nombre de xifres: 390.000 ÷ 9 és més de 40.000!)',
               options: ['43.826', '4.386', '486'],
               correct: '43.826',
             },
@@ -475,10 +520,10 @@ export default createModule({
         },
       },
       {
-        id: 'mat-ex-s35-excursio',
+        id: 'mat-ex-excursio',
         type: 'fill_blank',
-        title: 'S34 i S35 (Pàg. 82 i 83): Divisions i Problema de l’Excursió (120 alumnes i 600 €) ⚠️',
-        instructions: 'Resol les divisions del quadern i les 4 preguntes del problema de l’excursió escolar (fixa’t que el pressupost és de 600 €!).',
+        title: '2. Divisions amb decimals i Problema de l’Excursió (120 alumnes i 600 €)',
+        instructions: 'Resol les 3 divisions i les 4 preguntes del problema de l’excursió escolar descrit al panell superior.',
         maxScore: 7,
         config: { xp: 20 },
         content: {
@@ -486,23 +531,23 @@ export default createModule({
           compact: true,
           hideHint: true,
           blanks: [
-            { id: 'dv1', prompt: 'Pàg. 82 (1): 3.960 ÷ 88 =', answer: '45', accept: ['45'] },
-            { id: 'dv2', prompt: 'Pàg. 82 (1): 23.128 ÷ 56 =', answer: '413', accept: ['413'] },
-            { id: 'dv3', prompt: 'Pàg. 82 (1): 4.973 ÷ 62 (fins a les dècimes) =', answer: '80,2', accept: ['80,2', '80.2', '80,209'] },
-            { id: 'ex_a', prompt: 'Excursió (2a): 120 alumnes en cotxes de 4 places (120 ÷ 4) = quants cotxes?', answer: '30', accept: ['30', '30 cotxes'] },
-            { id: 'ex_b', prompt: 'Excursió (2b): 120 alumnes en furgonetes de 6 places (120 ÷ 6) = quantes furgonetes?', answer: '20', accept: ['20', '20 furgonetes'] },
-            { id: 'ex_c', prompt: '⚠️ Excursió (2c): Pressupost de 600 € repartit entre els 30 conductors de cotxe (600 ÷ 30) = (€)', answer: '20', accept: ['20', '20 €', '20€'] },
-            { id: 'ex_d', prompt: '⚠️ Excursió (2d): Pressupost de 600 € repartit entre els 20 conductors de furgoneta (600 ÷ 20) = (€)', answer: '30', accept: ['30', '30 €', '30€'] },
+            { id: 'dv1', prompt: 'Divisió exacta: 3.960 ÷ 88 =', answer: '45', accept: ['45'] },
+            { id: 'dv2', prompt: 'Divisió exacta: 23.128 ÷ 56 =', answer: '413', accept: ['413'] },
+            { id: 'dv3', prompt: 'Divisió fins a les dècimes: 4.973 ÷ 62 =', answer: '80,2', accept: ['80,2', '80.2', '80,209'] },
+            { id: 'ex_a', prompt: 'Excursió (a): Quants cotxes de 4 places farien falta perquè viatgessin tots els 120 alumnes?', answer: '30', accept: ['30', '30 cotxes'] },
+            { id: 'ex_b', prompt: 'Excursió (b): Quantes furgonetes de 6 places farien falta perquè viatgessin tots els 120 alumnes?', answer: '20', accept: ['20', '20 furgonetes'] },
+            { id: 'ex_c', prompt: 'Excursió (c): Amb el pressupost de 600 €, quant guanyaria cada conductor si l’excursió es fes en cotxe (€)?', answer: '20', accept: ['20', '20 €', '20€'] },
+            { id: 'ex_d', prompt: 'Excursió (d): Amb el pressupost de 600 €, quant guanyaria cada conductor si l’excursió es fes en furgoneta (€)?', answer: '30', accept: ['30', '30 €', '30€'] },
           ],
         },
       },
     ],
     geometria_angles_cercle: [
       {
-        id: 'mat-ex-s36-angles',
+        id: 'mat-ex-angles',
         type: 'fill_blank',
-        title: 'S36 (Pàg. 85, ex. 1 i 4): Rectes i càlcul d’angles desconeguts',
-        instructions: 'Recorda: dos angles sobre una mateixa recta sumen 180°, i els angles oposats pel vèrtex mesuren exactament el mateix.',
+        title: '1. Rectes i càlcul dels angles desconeguts (Esquemes A i B de dalt)',
+        instructions: 'Observa l’Esquema A i l’Esquema B del panell superior i calcula cada angle desconegut.',
         maxScore: 6,
         config: { xp: 18 },
         content: {
@@ -510,20 +555,20 @@ export default createModule({
           compact: true,
           hideHint: true,
           blanks: [
-            { id: 'ang1', prompt: 'Ex. 4 (esquerra): Sobre una recta, si Â = 130°, quant val l’angle adjacent B̂? (180° - 130°)', answer: '50', accept: ['50', '50°', '50 graus'] },
-            { id: 'ang2', prompt: 'Ex. 4 (dreta): Dues rectes secants amb Â = 120°. Quant val l’angle oposat pel vèrtex Ĉ?', answer: '120', accept: ['120', '120°', '120 graus'] },
-            { id: 'ang3', prompt: 'Ex. 4 (dreta): Si Â = 120°, quant val l’angle adjacent B̂? (180° - 120°)', answer: '60', accept: ['60', '60°', '60 graus'] },
-            { id: 'ang4', prompt: 'Ex. 4 (dreta): Si Â = 120°, quant val l’altre angle adjacent D̂?', answer: '60', accept: ['60', '60°', '60 graus'] },
+            { id: 'ang1', prompt: 'Esquema A: Sobre una recta, si Â = 130°, quant val l’angle adjacent B̂ (en graus)?', answer: '50', accept: ['50', '50°', '50 graus'] },
+            { id: 'ang2', prompt: 'Esquema B: En tallar-se dues rectes secants amb Â = 120°, quant val l’angle oposat pel vèrtex Ĉ?', answer: '120', accept: ['120', '120°', '120 graus'] },
+            { id: 'ang3', prompt: 'Esquema B: Si Â = 120°, quant val l’angle adjacent B̂?', answer: '60', accept: ['60', '60°', '60 graus'] },
+            { id: 'ang4', prompt: 'Esquema B: Si Â = 120°, quant val l’altre angle adjacent D̂?', answer: '60', accept: ['60', '60°', '60 graus'] },
             { id: 'rec1', prompt: 'Com s’anomenen dues rectes que es tallen formant 4 angles rectes de 90°?', answer: 'perpendiculars', accept: ['perpendiculars', 'Perpendiculars'] },
             { id: 'rec2', prompt: 'Com s’anomenen dues rectes que no es tallen mai?', answer: 'paral·leles', accept: ['paral·leles', 'paralleles', 'Paral·leles'] },
           ],
         },
       },
       {
-        id: 'mat-ex-s37-cercle-match',
+        id: 'mat-ex-cercle-match',
         type: 'matching',
-        title: 'S37 (Pàg. 86): Els 6 elements de la circumferència i el cercle',
-        instructions: 'Emparella cada element amb la seva definició exacta.',
+        title: '2. Els 6 elements de la circumferència i el cercle',
+        instructions: 'Observa els 6 dibuixos superiors i emparella cada element amb la seva definició exacta.',
         maxScore: 7,
         config: { xp: 18 },
         content: {
@@ -534,26 +579,23 @@ export default createModule({
             { left: 'Arc', right: 'Part de la línia de la circumferència compresa entre dos punts' },
             { left: 'Sector circular', right: 'Part del cercle limitada per dos radis i un arc (forma de tall de formatge o pizza)' },
             { left: 'Semicercle', right: 'Cadascuna de les dues meitats del cercle separades per un diàmetre' },
-            { left: 'Un diàmetre és una corda? (Pregunta final pàg. 86)', right: 'Sí! És la corda més llarga perquè uneix dos punts de la circumferència passant pel centre' },
+            { left: 'Un diàmetre és una corda?', right: 'Sí! És la corda més llarga perquè uneix dos punts de la circumferència passant pel centre' },
           ],
         },
       },
     ],
     simulacre_examen: [
       {
-        id: 'mat-ex-master-quiz',
+        id: 'mat-ex-simulacre-complet',
         type: 'custom',
-        title: 'Simulacre Global d’Examen EMAT (Sessions S25 a S37)',
-        instructions: 'Entrena amb les preguntes clau de tot el temari i dels exercicis fets a classe. Objectiu: 10/10!',
-        maxScore: 10,
-        config: { xp: 30, component: 'MasterQuiz', hideCheck: true, questionCount: 10 },
+        title: 'Simulacre Complet d’Examen per Apartats (90 exercicis amb seguiment)',
+        instructions: 'Resol tots els apartats seguits. El panell superior et mostra en temps real quants exercicis estan bé, quins tenen error i quins estan pendents en cada bloc.',
+        maxScore: 90,
+        config: { xp: 60, component: 'MatesExamSimulacreLab', hideCheck: true },
         content: {
-          component: 'MasterQuiz',
-          questions: EXAM_SIM_QUIZ,
-          questionCount: 10,
+          component: 'MatesExamSimulacreLab',
         },
       },
     ],
   },
 })
-
