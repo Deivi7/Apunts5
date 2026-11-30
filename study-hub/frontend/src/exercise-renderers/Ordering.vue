@@ -40,6 +40,12 @@ const overIndex = ref(-1)
 
 function initOrder() {
   const base = props.exercise.content?.items || props.exercise.content?.order || []
+  if (Array.isArray(props.modelValue?.order) && props.modelValue.order.length === base.length) {
+    order.value = [...props.modelValue.order]
+    dragIndex.value = -1
+    overIndex.value = -1
+    return
+  }
   const shuffled = [...base].sort(() => Math.random() - 0.5)
   if (base.length > 1 && shuffled.every((v, i) => v === base[i])) {
     ;[shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]]

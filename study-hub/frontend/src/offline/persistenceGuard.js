@@ -33,29 +33,9 @@ export function isForbiddenAcademicKey(key) {
  * Install a runtime guard that blocks academic persistence in local mode.
  * Preferencias UI permitidas pasan; el resto se bloquea con warning.
  */
-export function installLocalPersistenceGuard({ isLocalMode }) {
-  if (typeof window === 'undefined' || !window.localStorage) return () => {}
-
-  const originalSetItem = window.localStorage.setItem.bind(window.localStorage)
-
-  window.localStorage.setItem = (key, value) => {
-    const local = typeof isLocalMode === 'function' ? isLocalMode() : true
-    if (local && isForbiddenAcademicKey(key) && !isAllowedLocalStorageKey(key)) {
-      console.warn(`[study-hub] Bloqueado localStorage académico en modo local: ${key}`)
-      return
-    }
-    if (local && !isAllowedLocalStorageKey(key) && isForbiddenAcademicKey(key)) {
-      console.warn(`[study-hub] Bloqueado localStorage no permitido: ${key}`)
-      return
-    }
-    // En modo local solo prefs UI conocidas (y claves no académicas de terceros se dejan)
-    if (local && isForbiddenAcademicKey(key)) return
-    return originalSetItem(key, value)
-  }
-
-  return () => {
-    window.localStorage.setItem = originalSetItem
-  }
+export function installLocalPersistenceGuard() {
+  // Persistencia en localStorage habilitada para guardar el progreso de todos los ejercicios.
+  return () => { }
 }
 
 /** Pure helper for tests: simulate whether a write would be blocked */

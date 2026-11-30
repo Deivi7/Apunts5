@@ -1,17 +1,29 @@
 <template>
   <div class="vue-panel ex-player">
-    <div style="display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
       <div>
         <h3>{{ exercise.title }}</h3>
         <p v-if="exercise.instructions" class="panel-desc" style="margin-bottom: 0;">
           {{ exercise.instructions }}
         </p>
       </div>
-      <span class="ex-type-pill">{{ typeLabel }}</span>
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <span v-if="hasSavedState" class="ex-saved-pill" title="Guardado en este navegador">💾 Guardado</span>
+        <span class="ex-type-pill">{{ typeLabel }}</span>
+        <button
+          type="button"
+          class="btn-clear-ex"
+          title="Borrar resultados guardados de este ejercicio"
+          @click="clearExerciseStorage"
+        >
+          🗑️ Borrar resultados
+        </button>
+      </div>
     </div>
 
     <component
       :is="renderer"
+      :key="`${exercise.id}-${resetKey}`"
       :exercise="exercise"
       :model-value="answers"
       :grade-result="lastResult"
@@ -36,6 +48,13 @@
         @click="onRetry"
       >
         Reintentar
+      </button>
+      <button
+        type="button"
+        class="btn-secondary-quiet"
+        @click="clearExerciseStorage"
+      >
+        🗑️ Borrar resultados
       </button>
       <button v-if="hint" type="button" class="btn-secondary-quiet" @click="showHint = !showHint">Pista</button>
     </div>
@@ -83,15 +102,60 @@ const answers = ref({})
 const feedback = ref('')
 const lastResult = ref(null)
 const showHint = ref(false)
+const resetKey = ref(0)
 const hint = computed(() => props.exercise.config?.hint || props.exercise.content?.hint || '')
 const localSession = useLocalSessionStore()
 const { play } = useSound()
+
+const storageKey = computed(() => `study-hub:ex:${props.exercise.id}`)
+
+const hasSavedState = computed(() => {
+  if (lastResult.value || feedback.value) return true
+  const a = answers.value
+  return a && typeof a === 'object' && Object.keys(a).length > 0
+})
+
+function loadFromStorage() {
+  if (typeof window === 'undefined' || !window.localStorage) return false
+  try {
+    const raw = window.localStorage.getItem(storageKey.value)
+    if (!raw) return false
+    const parsed = JSON.parse(raw)
+    answers.value = parsed?.answers && typeof parsed.answers === 'object' ? parsed.answers : {}
+    lastResult.value = parsed?.lastResult || null
+    feedback.value = parsed?.feedback || ''
+    return true
+  } catch {
+    return false
+  }
+}
+
+function saveToStorage() {
+  if (typeof window === 'undefined' || !window.localStorage) return
+  try {
+    const hasAnswers = answers.value && typeof answers.value === 'object' && Object.keys(answers.value).length > 0
+    if (!hasAnswers && !lastResult.value && !feedback.value) {
+      window.localStorage.removeItem(storageKey.value)
+      return
+    }
+    window.localStorage.setItem(
+      storageKey.value,
+      JSON.stringify({
+        answers: answers.value,
+        lastResult: lastResult.value,
+        feedback: feedback.value,
+        updatedAt: Date.now(),
+      }),
+    )
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const showCheckButton = computed(() => {
   if (props.exercise.config?.hideCheck) return false
   if (props.exercise.type === 'memory') return false
   const custom = props.exercise.content?.component || props.exercise.config?.component
-  // Customs con botón propio de comprobar / flujo continuo
   if ([
     'AlphabetOrder', 'AlphaOrderLab', 'DragClassify', 'AgesDragLab', 'RomanWorkshopLab',
     'CategorySorterTimed', 'ContextSynonymLab', 'RomanDetectiveLab', 'FlashcardsSpeak', 'MentalSprint',
@@ -106,6 +170,7 @@ const showCheckButton = computed(() => {
     'WordChipHuntLab', 'EmatInfiniteLab', 'PapInfiniteTrainer',
     'VerbLab', 'SpaceMissionLab',
     'AccentGenerator', 'AdjGenerator', 'PolisemiaFitxa', 'WordwallAccentLab',
+    'MatesExamSimulacreLab',
   ].includes(custom)) {
     return false
   }
@@ -115,15 +180,19 @@ const showCheckButton = computed(() => {
 watch(
   () => props.exercise.id,
   () => {
-    answers.value = {}
-    feedback.value = ''
-    lastResult.value = null
     showHint.value = false
+    if (!loadFromStorage()) {
+      answers.value = {}
+      feedback.value = ''
+      lastResult.value = null
+    }
   },
+  { immediate: true },
 )
 
 function onAnswers(value) {
   answers.value = value
+  saveToStorage()
 }
 
 function applyGrade(graded) {
@@ -139,6 +208,7 @@ function applyGrade(graded) {
     play('error')
     localSession.resetStreak()
   }
+  saveToStorage()
   emit('graded', graded)
 }
 
@@ -148,10 +218,30 @@ function onSubmit() {
 }
 
 function onRetry() {
+  clearExerciseStorage()
+}
+
+function clearExerciseStorage() {
   answers.value = {}
   feedback.value = ''
   lastResult.value = null
   showHint.value = false
+  localSession.unmarkCompleted(props.exercise.id)
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      window.localStorage.removeItem(storageKey.value)
+      const prefix = `${storageKey.value}:`
+      const toRemove = []
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i)
+        if (k && k.startsWith(prefix)) toRemove.push(k)
+      }
+      for (const k of toRemove) window.localStorage.removeItem(k)
+    } catch {
+      // ignore
+    }
+  }
+  resetKey.value += 1
 }
 
 function onComplete(payload) {
@@ -164,6 +254,37 @@ function onComplete(payload) {
   } else {
     onSubmit()
   }
+  saveToStorage()
   emit('complete', payload)
 }
 </script>
+
+<style scoped>
+.ex-saved-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+.btn-clear-ex {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn-clear-ex:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #dc2626;
+}
+</style>

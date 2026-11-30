@@ -99,7 +99,7 @@
             ✔️ Comprovar tot el simulacre
           </button>
           <button type="button" class="btn-secondary-quiet" @click="resetAllExam">
-            🔄 Reiniciar
+            🗑️ Esborrar tots els resultats
           </button>
         </div>
       </div>
@@ -126,6 +126,9 @@
           </div>
           <button type="button" class="btn-check-answer btn-sm" @click="checkSection(sec.id)">
             ✔️ Comprovar apartat
+          </button>
+          <button type="button" class="btn-secondary-quiet btn-sm" @click="clearSection(sec.id)">
+            🗑️ Esborrar apartat
           </button>
         </div>
       </div>
@@ -210,9 +213,14 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 
-const emit = defineEmits(['complete'])
+const props = defineProps({
+  exercise: { type: Object, default: () => ({}) },
+  modelValue: { type: Object, default: () => ({}) },
+  gradeResult: { type: Object, default: null },
+})
+const emit = defineEmits(['update:modelValue', 'complete'])
 
 const SECTIONS = [
   {
@@ -245,14 +253,51 @@ const SECTIONS = [
     icon: '🧭',
     shortTitle: '2. Els 4 Quadrants',
     title: 'Apartat 2: Situació de Punts en els Quatre Quadrants del Pla de Coordenades',
-    description: 'Observa el pla cartesià superior de la pestanya 2 (o fixa’t en els eixos X horitzontal i Y vertical) i respon.',
+    description: 'Observa el pla de coordenades següent (eix horitzontal X i eix vertical Y) i respon les preguntes.',
     contextHtml: `
-      <div style="font-size:0.88rem;line-height:1.55;">
-        <strong>Punts representats al pla de coordenades (-7 a +7):</strong>
-        <code>A(6, 3)</code> · <code>B(-2, 5)</code> · <code>C(-2, -3)</code> · <code>D(4, -2)</code> ·
-        <code>E(3, 2)</code> · <code>F(-3, -5)</code> · <code>G(2, -5)</code> · <code>H(-3, 1)</code> ·
-        <code>I(-5, 3)</code> · <code>J(-3, -3)</code> · <code>K(3, 3)</code> · <code>L(3, -3)</code> ·
-        <code>M(-3, 3)</code> · <code>N(1, 4)</code> · <code>O(6, -6)</code> · <code>P(-5, 5)</code>
+      <div style="display:flex;justify-content:center;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:0.85rem;overflow-x:auto;">
+        <svg viewBox="0 0 460 460" width="400" height="400" style="max-width:100%;height:auto;font-family:'Outfit',sans-serif;">
+          <defs>
+            <pattern id="simGrid26" width="26" height="26" patternUnits="userSpaceOnUse" x="22" y="22">
+              <path d="M 26 0 L 0 0 0 26" fill="none" stroke="#e2e8f0" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect x="48" y="48" width="364" height="364" fill="url(#simGrid26)" stroke="#cbd5e1" stroke-width="1.5" />
+          <line x1="48" y1="230" x2="412" y2="230" stroke="#334155" stroke-width="2" />
+          <line x1="230" y1="48" x2="230" y2="412" stroke="#334155" stroke-width="2" />
+          <g font-size="10" fill="#475569" text-anchor="middle" font-weight="700">
+            <text x="48" y="244">-7</text><text x="74" y="244">-6</text><text x="100" y="244">-5</text>
+            <text x="126" y="244">-4</text><text x="152" y="244">-3</text><text x="178" y="244">-2</text>
+            <text x="204" y="244">-1</text><text x="222" y="244">0</text><text x="256" y="244">1</text>
+            <text x="282" y="244">2</text><text x="308" y="244">3</text><text x="334" y="244">4</text>
+            <text x="360" y="244">5</text><text x="386" y="244">6</text><text x="412" y="244">7</text>
+          </g>
+          <g font-size="10" fill="#475569" text-anchor="end" font-weight="700">
+            <text x="225" y="52">7</text><text x="225" y="78">6</text><text x="225" y="104">5</text>
+            <text x="225" y="130">4</text><text x="225" y="156">3</text><text x="225" y="182">2</text>
+            <text x="225" y="208">1</text><text x="225" y="260">-1</text><text x="225" y="286">-2</text>
+            <text x="225" y="312">-3</text><text x="225" y="338">-4</text><text x="225" y="364">-5</text>
+            <text x="225" y="390">-6</text><text x="225" y="415">-7</text>
+          </g>
+          <g fill="#0284c7" stroke="#fff" stroke-width="1.5">
+            <circle cx="386" cy="152" r="4.5" /><circle cx="178" cy="100" r="4.5" />
+            <circle cx="178" cy="308" r="4.5" /><circle cx="334" cy="282" r="4.5" />
+            <circle cx="308" cy="178" r="4.5" /><circle cx="152" cy="360" r="4.5" />
+            <circle cx="282" cy="360" r="4.5" /><circle cx="152" cy="204" r="4.5" />
+            <circle cx="100" cy="152" r="4.5" /><circle cx="152" cy="308" r="4.5" />
+            <circle cx="308" cy="152" r="4.5" /><circle cx="308" cy="308" r="4.5" />
+            <circle cx="152" cy="152" r="4.5" /><circle cx="256" cy="126" r="4.5" />
+            <circle cx="386" cy="386" r="4.5" /><circle cx="100" cy="100" r="4.5" />
+          </g>
+          <g font-size="12" font-weight="800" fill="#0f172a">
+            <text x="392" y="148">A</text><text x="183" y="96">B</text><text x="183" y="304">C</text>
+            <text x="339" y="278">D</text><text x="313" y="175">E</text><text x="157" y="355">F</text>
+            <text x="287" y="355">G</text><text x="157" y="199">H</text><text x="105" y="147">I</text>
+            <text x="157" y="303">J</text><text x="313" y="147">K</text><text x="313" y="303">L</text>
+            <text x="157" y="147">M</text><text x="261" y="121">N</text><text x="392" y="382">O</text>
+            <text x="105" y="95">P</text>
+          </g>
+        </svg>
       </div>
     `,
     items: [
@@ -350,13 +395,77 @@ const SECTIONS = [
     icon: '📊',
     shortTitle: '6. Proporció, Gràfics i Mitjana',
     title: 'Apartat 6: Dades Proporcionals, Gràfic de Barres, Diagrama de Sectors i La Mitjana',
-    description: 'Resol els problemes amb els preus de les botigues, les dades de reciclatge (2015–2021) i la competició de salts.',
+    description: 'Observa els preus de les botigues, el gràfic de barres de reciclatge (2015–2021) i la taula de salts per respondre.',
     contextHtml: `
-      <div style="font-size:0.88rem;line-height:1.6;">
-        • <strong>Bricolatge:</strong> Cúter = <strong>9 €</strong> · Serjant = <strong>29 €</strong> · Escala = <strong>49 €</strong>.<br>
-        • <strong>Sabateria:</strong> Xancletes = <strong>10 €</strong> · Vambes = <strong>12 €</strong> · Sabates = <strong>15 €</strong>.<br>
-        • <strong>Reciclatge (tones per any):</strong> 2015: <strong>100.000</strong> · 2016: <strong>100.000</strong> · 2017: <strong>160.000</strong> · 2018: <strong>180.000</strong> · 2019: <strong>190.000</strong> · 2020: <strong>190.000</strong> · 2021: <strong>190.000</strong>.<br>
-        • <strong>Salts (cm):</strong> Virgínia: <strong>140, 141, 139, 143, 138</strong> · Anna: <strong>143, 158, 144, 102, 149</strong>.
+      <div style="font-size:0.88rem;line-height:1.6;margin-bottom:0.85rem;">
+        • <strong>Botiga de Bricolatge:</strong> Cúter = <strong>9 €</strong> · Serjant = <strong>29 €</strong> · Escala = <strong>49 €</strong>.<br>
+        • <strong>Sabateria de la Marta:</strong> Xancletes = <strong>10 €</strong> · Vambes = <strong>12 €</strong> · Sabates = <strong>15 €</strong>.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;align-items:center;">
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:0.65rem;">
+          <div style="font-weight:800;font-size:0.84rem;margin-bottom:0.35rem;color:#0f172a;">📈 Recollida de paper i cartró per a reciclatge (2015–2021)</div>
+          <svg viewBox="0 0 420 245" width="100%" height="auto" style="font-family:'Outfit',sans-serif;">
+            <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+              <line x1="65" y1="30" x2="395" y2="30" /><line x1="65" y1="48" x2="395" y2="48" />
+              <line x1="65" y1="66" x2="395" y2="66" /><line x1="65" y1="84" x2="395" y2="84" />
+              <line x1="65" y1="102" x2="395" y2="102" /><line x1="65" y1="120" x2="395" y2="120" />
+              <line x1="65" y1="138" x2="395" y2="138" /><line x1="65" y1="156" x2="395" y2="156" />
+              <line x1="65" y1="174" x2="395" y2="174" /><line x1="65" y1="192" x2="395" y2="192" />
+            </g>
+            <line x1="65" y1="30" x2="65" y2="210" stroke="#334155" stroke-width="1.5" />
+            <line x1="65" y1="210" x2="395" y2="210" stroke="#334155" stroke-width="1.5" />
+            <g font-size="9" fill="#475569" text-anchor="end" font-weight="700">
+              <text x="60" y="33">200 000</text><text x="60" y="51">180 000</text><text x="60" y="69">160 000</text>
+              <text x="60" y="87">140 000</text><text x="60" y="105">120 000</text><text x="60" y="123">100 000</text>
+              <text x="60" y="141">80 000</text><text x="60" y="159">60 000</text><text x="60" y="177">40 000</text>
+              <text x="60" y="195">20 000</text><text x="60" y="213">0</text>
+            </g>
+            <g fill="#334155">
+              <rect x="78" y="120" width="28" height="90" rx="2" /><rect x="124" y="120" width="28" height="90" rx="2" />
+              <rect x="170" y="66" width="28" height="144" rx="2" /><rect x="216" y="48" width="28" height="162" rx="2" />
+              <rect x="262" y="39" width="28" height="171" rx="2" /><rect x="308" y="39" width="28" height="171" rx="2" />
+              <rect x="354" y="39" width="28" height="171" rx="2" />
+            </g>
+            <g font-size="10" fill="#334155" text-anchor="middle" font-weight="800">
+              <text x="92" y="226">2015</text><text x="138" y="226">2016</text><text x="184" y="226">2017</text>
+              <text x="230" y="226">2018</text><text x="276" y="226">2019</text><text x="322" y="226">2020</text>
+              <text x="368" y="226">2021</text>
+            </g>
+          </svg>
+        </div>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:0.65rem;">
+          <div style="font-weight:800;font-size:0.84rem;margin-bottom:0.4rem;color:#0f172a;">🏆 Taula de Salts: Virgínia vs. Anna (cm)</div>
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:center;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="padding:0.35rem;border:1px solid #cbd5e1;">Salt</th>
+                <th style="padding:0.35rem;border:1px solid #cbd5e1;">1r</th>
+                <th style="padding:0.35rem;border:1px solid #cbd5e1;">2n</th>
+                <th style="padding:0.35rem;border:1px solid #cbd5e1;">3r</th>
+                <th style="padding:0.35rem;border:1px solid #cbd5e1;">4t</th>
+                <th style="padding:0.35rem;border:1px solid #cbd5e1;">5è</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;font-weight:800;">Virgínia</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">140</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">141</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">139</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">143</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">138</td>
+              </tr>
+              <tr>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;font-weight:800;">Anna</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">143</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">158</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">144</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">102</td>
+                <td style="padding:0.35rem;border:1px solid #cbd5e1;">149</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     `,
     items: [
@@ -367,11 +476,11 @@ const SECTIONS = [
       { id: 's6_5', kind: 'input', prompt: 'Sabateria: Quants parells de vambes (12 € el parell) ha de vendre la Marta per ingressar 60 €?', unit: 'parells', accept: ['5', '5 parells'] },
       { id: 's6_6', kind: 'input', prompt: 'Sabateria: Si una clienta compra 2 parells de vambes (12 € el parell) i paga amb un bitllet de 50 €, quin canvi li ha de tornar la Marta?', unit: '€', accept: ['26'] },
       { id: 's6_7', kind: 'input', prompt: 'Sabateria: Si un client compra 2 parells de xancletes (10 € el parell) i 3 parells de sabates (15 € el parell), quant s’hi ha gastat en total?', unit: '€', accept: ['65'] },
-      { id: 's6_8', kind: 'input', prompt: 'Gràfic de reciclatge: Quina és la diferència (en tones) entre l’any que se’n va recollir més (190.000) i l’any que menys (100.000)?', unit: 'tones', accept: ['90000', '90.000', '90 000'] },
+      { id: 's6_8', kind: 'input', prompt: 'Gràfic de reciclatge: Quina és la diferència (en tones) entre l’any que se’n va recollir més i l’any que se’n va recollir menys?', unit: 'tones', accept: ['90000', '90.000', '90 000'] },
       { id: 's6_9', kind: 'input', prompt: 'Gràfic de reciclatge: Quantes tones en total es van recollir sumant els set anys (2015 a 2021)?', unit: 'tones', accept: ['1110000', '1.110.000', '1 110 000'] },
-      { id: 's6_10', kind: 'choice', prompt: 'Gràfic de reciclatge: Si la mitjana dels 7 anys és 158.571 tones, quins anys estan PER SOTA de la mitjana?', options: ['2015 i 2016', 'Cap any', 'Tots els anys', '2019, 2020 i 2021'], correct: '2015 i 2016' },
-      { id: 's6_11', kind: 'input', prompt: 'Competició de salts: Quina és la mitjana dels 5 salts de la Virgínia (140, 141, 139, 143 i 138 cm)? (escriu amb coma)', unit: 'cm', accept: ['140,2', '140.2'] },
-      { id: 's6_12', kind: 'input', prompt: 'Competició de salts: Quina és la mitjana dels 5 salts de l’Anna (143, 158, 144, 102 i 149 cm)? (escriu amb coma)', unit: 'cm', accept: ['139,2', '139.2'] },
+      { id: 's6_10', kind: 'choice', prompt: 'Gràfic de reciclatge: Si la mitjana dels 7 anys és d’unes 158.571 tones, quins anys estan PER SOTA de la mitjana?', options: ['2015 i 2016', 'Cap any', 'Tots els anys', '2019, 2020 i 2021'], correct: '2015 i 2016' },
+      { id: 's6_11', kind: 'input', prompt: 'Competició de salts: Quina és la mitjana dels 5 salts de la Virgínia? (escriu amb coma)', unit: 'cm', accept: ['140,2', '140.2'] },
+      { id: 's6_12', kind: 'input', prompt: 'Competició de salts: Quina és la mitjana dels 5 salts de l’Anna? (escriu amb coma)', unit: 'cm', accept: ['139,2', '139.2'] },
     ],
   },
   {
@@ -402,11 +511,38 @@ const SECTIONS = [
     icon: '📐',
     shortTitle: '8. Rectes, Angles i Cercle',
     title: 'Apartat 8: Geometria — Rectes, Càlcul d’Angles Desconeguts i Circumferència/Cercle',
-    description: 'Classifica les rectes, troba els angles desconeguts i identifica els 6 elements de la circumferència i el cercle.',
+    description: 'Observa els dos esquemes d’angles i respon les preguntes de geometria.',
+    contextHtml: `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;text-align:center;">
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:0.65rem;">
+          <div style="font-weight:800;font-size:0.84rem;margin-bottom:0.3rem;color:#0f172a;">Esquema A: Dos angles sobre una recta</div>
+          <svg viewBox="0 0 260 130" width="220" height="110" style="max-width:100%;font-family:'Outfit',sans-serif;">
+            <path d="M 130 105 L 90 105 A 40 40 0 0 1 104 74 Z" fill="#86efac" stroke="#16a34a" stroke-width="1.5" />
+            <path d="M 130 105 L 104 74 A 40 40 0 0 1 170 105 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" />
+            <line x1="30" y1="105" x2="230" y2="105" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <line x1="130" y1="105" x2="72" y2="30" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <text x="60" y="92" font-size="13" font-weight="800" fill="#15803d">B̂ = ?</text>
+            <text x="178" y="92" font-size="13" font-weight="800" fill="#1d4ed8">Â = 130°</text>
+          </svg>
+        </div>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:0.65rem;">
+          <div style="font-weight:800;font-size:0.84rem;margin-bottom:0.3rem;color:#0f172a;">Esquema B: Dues rectes secants</div>
+          <svg viewBox="0 0 260 130" width="220" height="110" style="max-width:100%;font-family:'Outfit',sans-serif;">
+            <circle cx="130" cy="65" r="32" fill="#93c5fd" opacity="0.55" />
+            <line x1="35" y1="65" x2="225" y2="65" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <line x1="100" y1="120" x2="160" y2="10" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <text x="48" y="48" font-size="13" font-weight="800" fill="#1d4ed8">Â = 120°</text>
+            <text x="175" y="48" font-size="13" font-weight="800" fill="#b45309">B̂ = ?</text>
+            <text x="58" y="98" font-size="13" font-weight="800" fill="#b45309">D̂ = ?</text>
+            <text x="175" y="98" font-size="13" font-weight="800" fill="#1d4ed8">Ĉ = ?</text>
+          </svg>
+        </div>
+      </div>
+    `,
     items: [
-      { id: 's8_1', kind: 'input', prompt: 'Sobre una recta (180° en total), un angle mesura Â = 130°. Quant mesura l’angle adjacent B̂?', unit: '°', accept: ['50', '50°'] },
-      { id: 's8_2', kind: 'input', prompt: 'Dues rectes secants es tallen i l’angle Â mesura 120°. Quant mesura l’angle Ĉ oposat pel vèrtex a Â?', unit: '°', accept: ['120', '120°'] },
-      { id: 's8_3', kind: 'input', prompt: 'En el mateix encreuament de rectes secants amb Â = 120°, quant mesura cadascun dels dos angles adjacents B̂ i D̂?', unit: '°', accept: ['60', '60°'] },
+      { id: 's8_1', kind: 'input', prompt: 'Esquema A: Si l’angle Â mesura 130°, quant mesura l’angle adjacent B̂?', unit: '°', accept: ['50', '50°'] },
+      { id: 's8_2', kind: 'input', prompt: 'Esquema B: En tallar-se les dues rectes secants amb Â = 120°, quant mesura l’angle Ĉ oposat pel vèrtex a Â?', unit: '°', accept: ['120', '120°'] },
+      { id: 's8_3', kind: 'input', prompt: 'Esquema B: En el mateix encreuament amb Â = 120°, quant mesura cadascun dels dos angles adjacents B̂ i D̂?', unit: '°', accept: ['60', '60°'] },
       { id: 's8_4', kind: 'choice', prompt: 'Com s’anomenen dues rectes que es tallen formant quatre angles rectes de 90°?', options: ['Perpendiculars', 'Paral·leles', 'Obliqües'], correct: 'Perpendiculars' },
       { id: 's8_5', kind: 'choice', prompt: 'Com s’anomenen dues rectes secants que es tallen sense formar angles de 90° (formen 2 angles aguts i 2 obtusos)?', options: ['Obliqües', 'Paral·leles', 'Perpendiculars'], correct: 'Obliqües' },
       { id: 's8_6', kind: 'choice', prompt: 'Com s’anomena el segment que uneix dos punts de la circumferència passant pel centre?', options: ['Diàmetre', 'Arc', 'Sector circular', 'Segment circular'], correct: 'Diàmetre' },
@@ -421,6 +557,73 @@ const SECTIONS = [
 const answers = reactive({})
 const statusMap = reactive({})
 const filterMode = ref('all')
+
+const storageKey = computed(
+  () => `study-hub:ex:${props.exercise?.id || 'mat-ex-simulacre-complet'}:sim`,
+)
+
+function loadFromStorage() {
+  const fromPropsAnswers = props.modelValue?.answers
+  const fromPropsStatus = props.modelValue?.statusMap
+  if (
+    fromPropsAnswers &&
+    typeof fromPropsAnswers === 'object' &&
+    Object.keys(fromPropsAnswers).length > 0
+  ) {
+    Object.assign(answers, fromPropsAnswers)
+    if (fromPropsStatus && typeof fromPropsStatus === 'object') {
+      Object.assign(statusMap, fromPropsStatus)
+    }
+    return
+  }
+  if (typeof window === 'undefined' || !window.localStorage) return
+  try {
+    const raw = window.localStorage.getItem(storageKey.value)
+    if (!raw) return
+    const parsed = JSON.parse(raw)
+    if (parsed?.answers && typeof parsed.answers === 'object') {
+      Object.assign(answers, parsed.answers)
+    }
+    if (parsed?.statusMap && typeof parsed.statusMap === 'object') {
+      Object.assign(statusMap, parsed.statusMap)
+    }
+  } catch {
+    // ignore corrupt state
+  }
+}
+
+function syncToStorage() {
+  const payload = {
+    answers: { ...answers },
+    statusMap: { ...statusMap },
+  }
+  emit('update:modelValue', payload)
+  if (typeof window === 'undefined' || !window.localStorage) return
+  try {
+    const hasAny =
+      Object.keys(payload.answers).some((k) => String(payload.answers[k] ?? '').trim() !== '') ||
+      Object.keys(payload.statusMap).length > 0
+    if (!hasAny) {
+      window.localStorage.removeItem(storageKey.value)
+    } else {
+      window.localStorage.setItem(storageKey.value, JSON.stringify(payload))
+    }
+  } catch {
+    // ignore quota error
+  }
+}
+
+onMounted(() => {
+  loadFromStorage()
+})
+
+watch(
+  () => answers,
+  () => {
+    syncToStorage()
+  },
+  { deep: true },
+)
 
 function normalizeText(v) {
   return String(v ?? '')
@@ -443,6 +646,7 @@ function checkSingleItem(item) {
   const raw = answers[item.id]
   if (raw === undefined || raw === null || String(raw).trim() === '') return
   statusMap[item.id] = isItemCorrect(item) ? 'correct' : 'wrong'
+  syncToStorage()
   maybeEmitComplete()
 }
 
@@ -450,12 +654,14 @@ function selectChoice(item, opt) {
   if (statusMap[item.id] === 'correct') return
   answers[item.id] = opt
   statusMap[item.id] = isItemCorrect(item) ? 'correct' : 'wrong'
+  syncToStorage()
   maybeEmitComplete()
 }
 
 function retrySingleItem(item) {
   delete statusMap[item.id]
   answers[item.id] = ''
+  syncToStorage()
 }
 
 function checkSection(secId) {
@@ -470,7 +676,18 @@ function checkSection(secId) {
       statusMap[item.id] = 'wrong'
     }
   }
+  syncToStorage()
   maybeEmitComplete()
+}
+
+function clearSection(secId) {
+  const sec = SECTIONS.find((s) => s.id === secId)
+  if (!sec) return
+  for (const item of sec.items) {
+    delete answers[item.id]
+    delete statusMap[item.id]
+  }
+  syncToStorage()
 }
 
 function checkAllExam() {
@@ -483,6 +700,7 @@ function resetAllExam() {
   for (const k of Object.keys(answers)) delete answers[k]
   for (const k of Object.keys(statusMap)) delete statusMap[k]
   filterMode.value = 'all'
+  syncToStorage()
 }
 
 const sectionStats = computed(() =>

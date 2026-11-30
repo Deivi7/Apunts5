@@ -88,14 +88,25 @@ const selectedId = ref('')
 const overZone = ref('')
 
 function resetPlacement() {
+  poolOrder.value = props.exercise?.content?.shuffleOnLoad
+    ? shuffle(items.value.map((it) => it.id))
+    : items.value.map((it) => it.id)
+
+  const saved = props.modelValue?.placement
+  if (saved && typeof saved === 'object' && Object.keys(saved).length > 0) {
+    const next = {}
+    items.value.forEach((it) => {
+      next[it.id] = saved[it.id] || 'pool'
+    })
+    placement.value = next
+    return
+  }
+
   const next = {}
   items.value.forEach((it) => {
     next[it.id] = 'pool'
   })
   placement.value = next
-  poolOrder.value = props.exercise?.content?.shuffleOnLoad
-    ? shuffle(items.value.map((it) => it.id))
-    : items.value.map((it) => it.id)
   emit('update:modelValue', { placement: { ...next } })
 }
 

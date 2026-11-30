@@ -1,12 +1,12 @@
 <template>
-  <DragClassify :exercise="labExercise" @update:model-value="$emit('update:modelValue', $event)" @complete="$emit('complete', $event)" />
+  <DragClassify :exercise="labExercise" :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)" @complete="$emit('complete', $event)" />
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import DragClassify from './DragClassify.vue'
 
-const props = defineProps({ exercise: Object })
+const props = defineProps({ exercise: Object, modelValue: Object })
 defineEmits(['update:modelValue', 'complete'])
 
 const labExercise = computed(() => ({
