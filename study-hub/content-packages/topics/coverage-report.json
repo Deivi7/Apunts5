@@ -747,13 +747,13 @@
     ],
     "missingPanels": [],
     "panelSizes": {
-      "panel-divisions_problemes": 1705,
-      "panel-enters_quadrants": 8281,
-      "panel-funcions_inverses": 7662,
-      "panel-geometria_angles_cercle": 6925,
-      "panel-proporcio_grafics_mitjana": 10167
+      "panel-divisions_problemes": 1706,
+      "panel-enters_quadrants": 8322,
+      "panel-funcions_inverses": 8409,
+      "panel-geometria_angles_cercle": 6926,
+      "panel-proporcio_grafics_mitjana": 10168
     },
-    "theoryLen": 12119,
+    "theoryLen": 12395,
     "resources": 0,
     "documents": 0,
     "exerciseKeys": [
