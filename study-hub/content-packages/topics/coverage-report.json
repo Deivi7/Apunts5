@@ -728,6 +728,51 @@
     "firstSectionRole": "theory"
   },
   {
+    "key": "mates/repas_s25_s37",
+    "sectionIds": [
+      "apunts",
+      "enters_quadrants",
+      "funcions_inverses",
+      "proporcio_grafics_mitjana",
+      "divisions_problemes",
+      "geometria_angles_cercle",
+      "simulacre_examen"
+    ],
+    "panelIds": [],
+    "missingPanels": [],
+    "panelSizes": {},
+    "theoryLen": 17058,
+    "resources": 0,
+    "documents": 0,
+    "exerciseKeys": [
+      "options",
+      "resources",
+      "documents",
+      "enters_quadrants",
+      "funcions_inverses",
+      "proporcio_grafics_mitjana",
+      "divisions_problemes",
+      "geometria_angles_cercle",
+      "simulacre_examen"
+    ],
+    "customComponents": [
+      "MasterQuiz",
+      "MasterQuiz"
+    ],
+    "missingCustoms": [],
+    "sectionsWithoutExercises": [],
+    "interactions": {
+      "onclick": 0,
+      "checkFns": 0,
+      "canvas": 0,
+      "inputs": 0,
+      "selects": 0,
+      "total": 0
+    },
+    "orphanRisk": false,
+    "firstSectionRole": "theory"
+  },
+  {
     "key": "projecte/coordenadas",
     "sectionIds": [
       "teoria",

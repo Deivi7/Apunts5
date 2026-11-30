@@ -154,6 +154,16 @@
           "language": "ca",
           "vueModule": "mates/perimetres_arees",
           "migrated": true
+        },
+        {
+          "id": "repas_s25_s37",
+          "title": "Repàs Examen EMAT (S25–S37): Enters, Funcions, Gràfics, Divisions, Angles i Cercle",
+          "shortTitle": "Repàs Examen (S25–S37)",
+          "desc": "Preparació completa de l'examen (pàg. 61–86): nombres negatius, 4 quadrants, funcions encadenades i inverses, proporcionalitat, diagrames, mitjana, divisions amb decimals, rectes/angles i cercle.",
+          "badge": "Examen · S25-S37",
+          "language": "ca",
+          "vueModule": "mates/repas_s25_s37",
+          "migrated": true
         }
       ]
     },

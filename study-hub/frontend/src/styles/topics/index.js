@@ -16,6 +16,7 @@ export const topicStyleLoaders = {
   'mates/decimals_unitats': () => import('./mates/decimals_unitats.css'),
   'mates/funcions_enters': () => import('./mates/funcions_enters.css'),
   'mates/perimetres_arees': () => import('./mates/perimetres_arees.css'),
+  'mates/repas_s25_s37': () => import('./castellano/tema2.css'),
   'projecte/coordenadas': () => import('./projecte/coordenadas.css'),
   'projecte/pasdeltemps': () => import('./projecte/pasdeltemps.css'),
   'projecte/romanos': () => import('./projecte/romanos.css'),

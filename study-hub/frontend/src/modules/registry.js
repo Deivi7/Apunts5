@@ -17,6 +17,7 @@ const loaders = {
   'mates/decimals_unitats': () => import('./mates/decimals_unitats.js'),
   'mates/funcions_enters': () => import('./mates/funcions_enters.js'),
   'mates/perimetres_arees': () => import('./mates/perimetres_arees.js'),
+  'mates/repas_s25_s37': () => import('./mates/repas_s25_s37.js'),
   'projecte/coordenadas': () => import('./projecte/coordenadas.js'),
   'projecte/pasdeltemps': () => import('./projecte/pasdeltemps.js'),
   'projecte/romanos': () => import('./projecte/romanos.js'),
