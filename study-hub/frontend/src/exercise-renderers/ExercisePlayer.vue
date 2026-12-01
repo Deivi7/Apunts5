@@ -170,7 +170,7 @@ const showCheckButton = computed(() => {
     'WordChipHuntLab', 'EmatInfiniteLab', 'PapInfiniteTrainer',
     'VerbLab', 'SpaceMissionLab',
     'AccentGenerator', 'AdjGenerator', 'PolisemiaFitxa', 'WordwallAccentLab',
-    'MatesExamSimulacreLab',
+    'MatesExamSimulacreLab', 'MontsenyPlanesLab',
   ].includes(custom)) {
     return false
   }

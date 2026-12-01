@@ -72,6 +72,14 @@
 
     <p v-if="scoreLabel" class="accent-gen-meta">{{ scoreLabel }}</p>
     <p v-if="feedback" class="feedback-msg" :class="feedbackOk ? 'feedback-ok' : 'feedback-bad'">{{ feedback }}</p>
+    <div v-if="wrongHints.length" class="ww-hints-box">
+      <strong>💡 Pista de síl·labes en català (revisa aquestes paraules):</strong>
+      <ul>
+        <li v-for="w in wrongHints" :key="w.id">
+          <strong>{{ w.label }}</strong> → <code>{{ w.syl }}</code>
+        </li>
+      </ul>
+    </div>
 
     <button type="button" class="ex-btn ex-btn-primary" style="width: fit-content;" @click="check">
       Comprova la classificació
@@ -81,7 +89,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { ACCENT_WORDWALL_ZONES, WORDWALL_LEVELS } from '@/modules/catala/tema2Data.js'
+import { ACCENT_WORDWALL_ZONES, WORDWALL_LEVELS, shuffle } from '@/modules/catala/tema2Data.js'
 
 const props = defineProps({ exercise: Object, modelValue: Object })
 const emit = defineEmits(['update:modelValue', 'complete'])
@@ -102,6 +110,7 @@ const items = computed(() => {
 
 const placement = ref({})
 const checkedMap = ref({})
+const poolOrder = ref([])
 const draggingId = ref('')
 const selectedId = ref('')
 const overZone = ref('')
@@ -110,6 +119,7 @@ const feedbackOk = ref(false)
 const scoreLabel = ref('')
 
 function initPlacement(forceReset = false) {
+  poolOrder.value = shuffle(items.value.map((it) => it.id))
   const saved = !forceReset && props.modelValue?.level === activeLevel.value
     ? props.modelValue?.placement
     : null
@@ -135,7 +145,15 @@ watch(
   { immediate: true },
 )
 
-const poolItems = computed(() => items.value.filter((it) => placement.value[it.id] === 'pool'))
+const poolItems = computed(() => {
+  const inPool = items.value.filter((it) => placement.value[it.id] === 'pool')
+  const rank = new Map(poolOrder.value.map((id, i) => [id, i]))
+  return [...inPool].sort((a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0))
+})
+
+const wrongHints = computed(() =>
+  items.value.filter((it) => checkedMap.value[it.id] === 'bad' && it.syl),
+)
 
 function itemsIn(zoneId) {
   return items.value.filter((it) => placement.value[it.id] === zoneId)
@@ -238,4 +256,17 @@ function check() {
 }
 .mode-pill.on { background: var(--primary); color: #fff; border-color: var(--primary); }
 .accent-gen-meta { font-size: 0.9rem; font-weight: 800; color: var(--primary); margin: 0; }
+.ww-hints-box {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.95rem;
+  font-size: 0.84rem;
+}
+.ww-hints-box ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.2rem;
+}
 </style>

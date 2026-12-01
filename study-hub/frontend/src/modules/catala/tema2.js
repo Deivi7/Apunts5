@@ -1,4 +1,4 @@
-﻿import { createModule } from '../createModule.js'
+import { createModule } from '../createModule.js'
 import { ACCENT_WORDWALL_ZONES, TEMA2_MASTER_QUIZ } from './tema2Data.js'
 
 export default createModule({
@@ -219,53 +219,12 @@ export default createModule({
       },
       {
         id: 'cat-t2-fitxa-orto-montseny',
-        type: 'fill_blank',
+        type: 'custom',
         title: 'Fitxa Ortografia Catalana (Ex. 8): Paraules planes del text del Montseny',
-        instructions: 'Escriu només la paraula marcada amb l’accent català correcte (obert ` o tancat ´). També pots fer servir el teclat d’accents.',
+        instructions: 'Subratlla totes les paraules planes que trobis al text complet i accentua les que calgui.',
         maxScore: 5,
-        config: { xp: 15, exactAccents: true },
-        content: {
-          columns: 2,
-          compact: true,
-          hideHint: true,
-          blanks: [
-            {
-              id: 'm1',
-              prompt: '«un indret magic» → escriu «magic» amb accent:',
-              placeholder: 'Escriu la paraula amb accent…',
-              answer: 'màgic',
-              accept: ['màgic', 'un indret màgic'],
-            },
-            {
-              id: 'm2',
-              prompt: '«un antic tunel de pedra» → escriu «tunel» amb accent:',
-              placeholder: 'Escriu la paraula amb accent…',
-              answer: 'túnel',
-              accept: ['túnel', 'un antic túnel de pedra', 'un antic túnel'],
-            },
-            {
-              id: 'm3',
-              prompt: '«van trobar un fossil» → escriu «fossil» amb accent:',
-              placeholder: 'Escriu la paraula amb accent…',
-              answer: 'fòssil',
-              accept: ['fòssil', 'van trobar un fòssil', 'un fòssil'],
-            },
-            {
-              id: 'm4',
-              prompt: '«Aquest paratge fertil…» → escriu «fertil» amb accent:',
-              placeholder: 'Escriu la paraula amb accent…',
-              answer: 'fèrtil',
-              accept: ['fèrtil', 'aquest paratge fèrtil', 'paratge fèrtil'],
-            },
-            {
-              id: 'm5',
-              prompt: '«…i placid és un refugi ideal» → escriu «placid» amb accent:',
-              placeholder: 'Escriu la paraula amb accent…',
-              answer: 'plàcid',
-              accept: ['plàcid', 'i plàcid és un refugi ideal', 'plàcid és un refugi ideal'],
-            },
-          ],
-        },
+        config: { xp: 15, component: 'MontsenyPlanesLab', hideCheck: true },
+        content: { component: 'MontsenyPlanesLab' },
       },
     ],
     diacritic_diftongs: [
