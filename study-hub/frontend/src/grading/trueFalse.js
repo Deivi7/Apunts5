@@ -2,7 +2,7 @@ import { result } from './utils.js'
 
 export const trueFalseGrader = {
   grade(exercise, answers) {
-    const items = exercise.content?.items || []
+    const items = exercise.content?.items || exercise.content?.statements || []
     const maxScore = exercise.maxScore || items.length || 1
     let score = 0
     const details = []
@@ -10,15 +10,18 @@ export const trueFalseGrader = {
       const id = item.id ?? idx
       const given = answers?.[item.id] ?? answers?.[idx]
       const answered = given === true || given === false
-      const ok = answered && Boolean(given) === Boolean(item.correct)
-      if (ok) score += maxScore / items.length
-      details.push({ id, ok, correct: Boolean(item.correct), given })
+      const expected = Boolean(item.correct !== undefined ? item.correct : item.answer)
+      const ok = answered && Boolean(given) === expected
+      if (ok) score += maxScore / (items.length || 1)
+      details.push({ id, ok, correct: expected, given })
     })
     const hits = details.filter((d) => d.ok).length
+    const allOk = items.length > 0 && hits === items.length
+    const finalScore = allOk ? maxScore : score
     return result({
-      score,
+      score: finalScore,
       maxScore,
-      feedback: score >= maxScore
+      feedback: allOk
         ? `¡Perfecto! ${hits}/${items.length}`
         : `${hits}/${items.length} correctas. Las respuestas cambian de color.`,
       details,

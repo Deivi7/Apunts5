@@ -43,6 +43,7 @@ export const fillBlankGrader = {
     const maxScore = exercise.maxScore || blanks.length || 1
     const exactAccents = Boolean(exercise.config?.exactAccents || exercise.content?.exactAccents)
     let score = 0
+    let hits = 0
     let empty = 0
     let wrong = 0
     const blankDetails = {}
@@ -51,13 +52,15 @@ export const fillBlankGrader = {
       const id = blank.id ?? idx
       const raw = answers?.[blank.id] ?? answers?.[idx]
       const given = normalizeText(raw)
-      const accepted = blank.accept || [blank.answer]
+      const accepted = blank.accept || blank.answers || (blank.answer !== undefined ? [blank.answer] : [])
       const isEmpty = !given
       const strictAccents = Boolean(blank.exactAccents ?? exactAccents)
       const ok = !isEmpty && blankMatches(raw, accepted, strictAccents)
       const accentOnlyMismatch = !isEmpty && !ok && strictAccents && blankMatches(raw, accepted, false)
-      if (ok) score += maxScore / blanks.length
-      else if (isEmpty) empty += 1
+      if (ok) {
+        hits += 1
+        score += maxScore / (blanks.length || 1)
+      } else if (isEmpty) empty += 1
       else wrong += 1
 
       blankDetails[id] = {
@@ -73,16 +76,18 @@ export const fillBlankGrader = {
       }
     })
 
+    const allOk = blanks.length > 0 && hits === blanks.length
+    const finalScore = allOk ? maxScore : score
     const parts = []
-    if (score >= maxScore) parts.push('¡Todos los huecos correctos!')
+    if (allOk) parts.push('¡Todos los huecos correctos!')
     else {
-      parts.push(`${Math.round(score)}/${maxScore}`)
+      parts.push(`${Math.round(finalScore)}/${maxScore}`)
       if (empty) parts.push(`${empty} vacío${empty === 1 ? '' : 's'}`)
       if (wrong) parts.push(`${wrong} incorrecto${wrong === 1 ? '' : 's'}`)
     }
 
     return result({
-      score,
+      score: finalScore,
       maxScore,
       feedback: parts.join(' · '),
       details: { blanks: blankDetails, empty, wrong },

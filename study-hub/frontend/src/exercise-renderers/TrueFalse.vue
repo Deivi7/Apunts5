@@ -10,7 +10,7 @@
         <span v-if="gradeResult" class="ex-result-mark" aria-hidden="true">
           {{ detailFor(item, idx)?.ok ? '✅' : '❌' }}
         </span>
-        {{ idx + 1 }}. {{ item.prompt }}
+        {{ idx + 1 }}. {{ item.prompt || item.statement || item.text }}
       </p>
       <div class="tf-row">
         <button
@@ -32,6 +32,13 @@
           Falso
         </button>
       </div>
+      <p
+        v-if="gradeResult && item.explanation"
+        class="match-hint"
+        style="margin-top: 0.45rem;"
+      >
+        💡 {{ item.explanation }}
+      </p>
     </div>
   </div>
 </template>
@@ -45,7 +52,7 @@ const props = defineProps({
   gradeResult: { type: Object, default: null },
 })
 const emit = defineEmits(['update:modelValue'])
-const items = computed(() => props.exercise.content?.items || [])
+const items = computed(() => props.exercise.content?.items || props.exercise.content?.statements || [])
 const model = computed(() => props.modelValue || {})
 
 const detailMap = computed(() => {

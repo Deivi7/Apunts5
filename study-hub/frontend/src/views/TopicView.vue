@@ -40,6 +40,20 @@
       <!-- Siempre mostrar el contenido/apuntes del panel (cuento, teoría, fichas…) -->
       <PanelHtml v-if="activePanelHtml" :html="activePanelHtml" :content-base="moduleDef.contentBase" />
 
+      <div v-if="moduleDef.calendarEmbed" class="vue-panel" style="margin-top: 1rem;">
+        <iframe
+          :src="moduleDef.calendarEmbed"
+          title="Calendario escolar"
+          style="width: 100%; height: 640px; border: 0; border-radius: var(--radius-md);"
+          loading="lazy"
+        />
+        <ResourceHub
+          v-if="moduleDef.resources?.length"
+          :items="moduleDef.resources"
+          style="margin-top: 1rem;"
+        />
+      </div>
+
       <ExercisePlayer
         v-for="exercise in sectionExercises"
         :key="exercise.id"
@@ -48,7 +62,7 @@
       />
 
       <p
-        v-if="!sectionExercises.length && !activePanelHtml"
+        v-if="!sectionExercises.length && !activePanelHtml && !moduleDef.calendarEmbed"
         style="color: var(--text-muted); font-size: 0.9rem;"
       >
         Esta sección se está preparando. Vuelve pronto para practicar aquí.

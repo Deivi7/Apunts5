@@ -28,7 +28,7 @@
           <template v-if="blank.badge">
             <span class="fill-blank-badge">{{ blank.badge }}</span>
           </template>
-          <span class="fill-blank-q">{{ blank.prompt }}</span>
+          <span class="fill-blank-q">{{ blankPrompt(blank) }}</span>
           <template v-if="blank.sub">
             <span class="fill-blank-sub">{{ blank.sub }}</span>
           </template>
@@ -140,6 +140,16 @@ const hintText = computed(() => {
 const gridStyle = computed(() => ({
   gridTemplateColumns: `repeat(${columns.value}, minmax(0, 1fr))`,
 }))
+
+function blankPrompt(blank) {
+  if (blank.prompt) return blank.prompt
+  const before = (blank.before || '').trim()
+  const after = (blank.after || '').trim()
+  if (before && after) return `${before} _____ ${after}`
+  if (before) return before
+  if (after) return `_____ ${after}`
+  return ''
+}
 
 function set(id, value) {
   emit('update:modelValue', { ...model.value, [id]: value })

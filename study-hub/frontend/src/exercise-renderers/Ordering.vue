@@ -6,7 +6,10 @@
         v-for="(item, idx) in order"
         :key="item + '-' + idx"
         class="dnd-row"
-        :class="{ dragging: dragIndex === idx, 'drag-over': overIndex === idx && dragIndex !== idx }"
+        :class="[
+          { dragging: dragIndex === idx, 'drag-over': overIndex === idx && dragIndex !== idx },
+          rowStatusClass(idx),
+        ]"
         draggable="true"
         @dragstart="onDragStart(idx, $event)"
         @dragover.prevent="onDragOver(idx)"
@@ -16,6 +19,9 @@
       >
         <span class="dnd-handle" aria-hidden="true">⠿</span>
         <span class="dnd-index">{{ idx + 1 }}</span>
+        <span v-if="detailFor(idx)" class="ex-result-mark" aria-hidden="true">
+          {{ detailFor(idx).ok ? '✅' : '❌' }}
+        </span>
         <span class="dnd-label">{{ item }}</span>
         <button type="button" class="ex-btn" style="padding: 0.25rem 0.45rem;" :disabled="idx === 0" @click.stop="move(idx, -1)">↑</button>
         <button type="button" class="ex-btn" style="padding: 0.25rem 0.45rem;" :disabled="idx === order.length - 1" @click.stop="move(idx, 1)">↓</button>
@@ -37,6 +43,17 @@ const emit = defineEmits(['update:modelValue'])
 const order = ref([])
 const dragIndex = ref(-1)
 const overIndex = ref(-1)
+
+function detailFor(idx) {
+  const list = Array.isArray(props.gradeResult?.details) ? props.gradeResult.details : []
+  return list[idx] || null
+}
+
+function rowStatusClass(idx) {
+  const d = detailFor(idx)
+  if (!d) return ''
+  return d.ok ? 'is-dnd-ok' : 'is-dnd-bad'
+}
 
 function initOrder() {
   const base = props.exercise.content?.items || props.exercise.content?.order || []

@@ -9,7 +9,7 @@
       </div>
 
       <div class="quiz-question-text" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">
-        {{ current.question }}
+        {{ current.question || current.q || current.prompt }}
       </div>
 
       <div class="quiz-options-list" style="display: grid; gap: 0.55rem;">
@@ -35,7 +35,7 @@
         :style="{ background: lastOk ? 'rgba(16,185,129,0.12)' : 'var(--accent-rose-bg)', color: lastOk ? '#065f46' : '#9f1239', marginTop: '1rem', padding: '0.85rem', borderRadius: 'var(--radius-md)' }"
       >
         <strong>{{ lastOk ? '¡Respuesta Correcta! 🌟' : '¡Vaya! No es correcto.' }}</strong><br>
-        {{ current.hint }}
+        {{ current.hint || current.explanation || '' }}
       </div>
 
       <div v-if="answered" class="flash-actions" style="margin-top: 1rem;">
@@ -77,8 +77,12 @@ const current = computed(() => questions.value[idx.value] || bank.value[0])
 
 function dealOptions() {
   const q = current.value
+  const correctKey = q.correct !== undefined ? q.correct : q.answer
   options.value = shuffle(
-    q.options.map((text, origIdx) => ({ text, isCorrect: origIdx === q.correct })),
+    q.options.map((text, origIdx) => ({
+      text,
+      isCorrect: typeof correctKey === 'number' ? origIdx === correctKey : text === correctKey,
+    })),
   )
 }
 

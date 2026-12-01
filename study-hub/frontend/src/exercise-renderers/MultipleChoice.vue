@@ -10,7 +10,7 @@
         <span v-if="gradeResult" class="ex-result-mark" aria-hidden="true">
           {{ detailFor(q, qi)?.ok ? '✅' : '❌' }}
         </span>
-        {{ qi + 1 }}. {{ q.prompt }}
+        {{ qi + 1 }}. {{ q.prompt || q.question || q.q }}
       </p>
       <div class="choice-row">
         <label
@@ -30,6 +30,13 @@
           <span>{{ optLabel(opt) }}</span>
         </label>
       </div>
+      <p
+        v-if="gradeResult && (q.explanation || q.hint)"
+        class="match-hint"
+        style="margin-top: 0.45rem;"
+      >
+        💡 {{ q.explanation || q.hint }}
+      </p>
     </div>
   </div>
 </template>

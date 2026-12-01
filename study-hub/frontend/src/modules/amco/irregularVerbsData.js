@@ -346,7 +346,6 @@ export const PAST_TO_PRESENT_BLANKS = [
     badge: 'Past → Present',
     sub: 'Escribe el verbo en presente (infinitivo) a partir de su pasado',
     before: 'Past: saw (vio) → Present:',
-    before: 'Past: saw (vio) → Present:',
     after: '',
     answers: ['see'],
     placeholder: 'Present',
