@@ -31,9 +31,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
-const props = defineProps({ exercise: Object })
+const props = defineProps({ exercise: Object, modelValue: Object })
 const emit = defineEmits(['complete', 'update:modelValue'])
 
 const to = ref('')
@@ -41,6 +41,12 @@ const subject = ref('')
 const body = ref('')
 const feedback = ref('')
 const ok = ref(false)
+
+onMounted(() => {
+  if (props.modelValue?.to) to.value = props.modelValue.to
+  if (props.modelValue?.subject) subject.value = props.modelValue.subject
+  if (props.modelValue?.body) body.value = props.modelValue.body
+})
 
 function sync() {
   emit('update:modelValue', { to: to.value, subject: subject.value, body: body.value })

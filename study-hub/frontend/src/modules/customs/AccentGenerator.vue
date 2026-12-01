@@ -118,6 +118,9 @@ function check() {
 }
 
 onMounted(() => {
+  if (Number.isFinite(Number(props.modelValue?.correctCount))) {
+    correctCount.value = Number(props.modelValue.correctCount)
+  }
   refillQueue()
   pickRandom()
 })

@@ -53,11 +53,17 @@
             :key="item.id"
             type="button"
             class="classify-token"
+            :class="{
+              'is-selected': selectedId === item.id,
+              'is-token-ok': checkedMap[item.id] === 'ok',
+              'is-token-bad': checkedMap[item.id] === 'bad',
+            }"
             draggable="true"
             @dragstart="startDrag(item.id, $event)"
             @dragend="draggingId = ''"
-            @click.stop="selectedId = item.id"
+            @click.stop="selectedId = selectedId === item.id ? '' : item.id"
           >
+            <span v-if="checkedMap[item.id]" style="margin-right: 0.2rem;">{{ checkedMap[item.id] === 'ok' ? '✅' : '❌' }}</span>
             {{ item.label }}
           </button>
         </div>
@@ -87,7 +93,7 @@ const levelCounts = computed(() => ({
   2: (WORDWALL_LEVELS[2] || []).length,
 }))
 
-const activeLevel = ref(levels.value[0] || 1)
+const activeLevel = ref(props.modelValue?.level || levels.value[0] || 1)
 const items = computed(() => {
   const fromContent = props.exercise?.content?.items
   if (fromContent?.length) return fromContent
@@ -95,6 +101,7 @@ const items = computed(() => {
 })
 
 const placement = ref({})
+const checkedMap = ref({})
 const draggingId = ref('')
 const selectedId = ref('')
 const overZone = ref('')
@@ -102,20 +109,29 @@ const feedback = ref('')
 const feedbackOk = ref(false)
 const scoreLabel = ref('')
 
-function initPlacement() {
+function initPlacement(forceReset = false) {
+  const saved = !forceReset && props.modelValue?.level === activeLevel.value
+    ? props.modelValue?.placement
+    : null
   const next = {}
   items.value.forEach((it) => {
-    next[it.id] = 'pool'
+    next[it.id] = saved && saved[it.id] ? saved[it.id] : 'pool'
   })
   placement.value = next
-  feedback.value = ''
-  scoreLabel.value = ''
-  emit('update:modelValue', { level: activeLevel.value, placement: { ...next } })
+  checkedMap.value = !forceReset && props.modelValue?.level === activeLevel.value && props.modelValue?.checkedMap
+    ? { ...props.modelValue.checkedMap }
+    : {}
+  feedback.value = !forceReset && props.modelValue?.level === activeLevel.value ? (props.modelValue?.feedback || '') : ''
+  feedbackOk.value = !forceReset && props.modelValue?.level === activeLevel.value ? Boolean(props.modelValue?.feedbackOk) : false
+  scoreLabel.value = !forceReset && props.modelValue?.level === activeLevel.value ? (props.modelValue?.scoreLabel || '') : ''
+  if (forceReset || !saved) {
+    emit('update:modelValue', { level: activeLevel.value, placement: { ...next } })
+  }
 }
 
 watch(
   () => [props.exercise?.id, activeLevel.value],
-  () => initPlacement(),
+  () => initPlacement(false),
   { immediate: true },
 )
 
@@ -139,7 +155,7 @@ function setLevel(lvl) {
 }
 
 function reset() {
-  initPlacement()
+  initPlacement(true)
 }
 
 function startDrag(id, event) {
@@ -153,7 +169,14 @@ function dropTo(zoneId) {
   const id = draggingId.value || selectedId.value
   if (!id) return
   placement.value = { ...placement.value, [id]: zoneId }
-  emit('update:modelValue', { level: activeLevel.value, placement: { ...placement.value } })
+  const nextChecked = { ...checkedMap.value }
+  delete nextChecked[id]
+  checkedMap.value = nextChecked
+  emit('update:modelValue', {
+    level: activeLevel.value,
+    placement: { ...placement.value },
+    checkedMap: nextChecked,
+  })
   draggingId.value = ''
   selectedId.value = ''
   overZone.value = ''
@@ -167,20 +190,31 @@ function placeSelected(zoneId) {
 function check() {
   let correct = 0
   const list = items.value
+  const nextChecked = {}
   list.forEach((it) => {
-    if (placement.value[it.id] === it.zone) correct += 1
+    if (placement.value[it.id] === it.zone) {
+      correct += 1
+      nextChecked[it.id] = 'ok'
+    } else if (placement.value[it.id] && placement.value[it.id] !== 'pool') {
+      nextChecked[it.id] = 'bad'
+    }
   })
+  checkedMap.value = nextChecked
   scoreLabel.value = `${correct} / ${list.length} correctes`
   feedbackOk.value = correct === list.length
   feedback.value = feedbackOk.value
     ? `🏆 Excel·lent! Has completat les ${list.length} paraules del nivell ${activeLevel.value}.`
-    : `Tens ${correct} encertades de ${list.length}. Revisa les fitxes mal col·locades.`
+    : `Tens ${correct} encertades de ${list.length}. Revisa les fitxes marcades en vermell (❌) o que encara queden al banc.`
 
   const maxScore = props.exercise?.maxScore || list.length
   const score = Math.round((correct / list.length) * maxScore)
   emit('complete', {
     level: activeLevel.value,
     placement: { ...placement.value },
+    checkedMap: nextChecked,
+    feedback: feedback.value,
+    feedbackOk: feedbackOk.value,
+    scoreLabel: scoreLabel.value,
     _grade: {
       score,
       maxScore,

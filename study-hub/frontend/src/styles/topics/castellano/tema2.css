@@ -647,7 +647,6 @@ body.dark-mode .vs-card.wrong .vs-header {
     font-weight: 600;
     padding: 0.4rem 0.6rem;
     border-radius: var(--radius-sm);
-    display: none;
     margin-top: 0.35rem;
 }
 

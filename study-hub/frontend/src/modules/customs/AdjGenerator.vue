@@ -173,6 +173,12 @@ watch(
 )
 
 onMounted(() => {
+  if (props.modelValue?.mode === 'fem' || props.modelValue?.mode === 'plural') {
+    mode.value = props.modelValue.mode
+  }
+  if (Number.isFinite(Number(props.modelValue?.correctCount))) {
+    correctCount.value = Number(props.modelValue.correctCount)
+  }
   refillQueue()
   pickRandom()
 })

@@ -41,11 +41,17 @@
             :key="item.id"
             type="button"
             class="classify-token"
+            :class="{
+              'is-selected': selectedId === item.id,
+              'is-token-ok': checkedMap[item.id] === 'ok',
+              'is-token-bad': checkedMap[item.id] === 'bad',
+            }"
             draggable="true"
             @dragstart="startDrag(item.id, $event)"
             @dragend="draggingId = ''"
-            @click.stop="selectedId = item.id"
+            @click.stop="selectedId = selectedId === item.id ? '' : item.id"
           >
+            <span v-if="checkedMap[item.id]" style="margin-right: 0.2rem;">{{ checkedMap[item.id] === 'ok' ? '✅' : '❌' }}</span>
             {{ item.label }}
           </button>
         </div>
@@ -83,6 +89,7 @@ const poolOrder = ref([])
 
 /** placement: { [itemId]: zoneId | 'pool' } */
 const placement = ref({})
+const checkedMap = ref({})
 const draggingId = ref('')
 const selectedId = ref('')
 const overZone = ref('')
@@ -99,6 +106,7 @@ function resetPlacement() {
       next[it.id] = saved[it.id] || 'pool'
     })
     placement.value = next
+    checkedMap.value = props.modelValue?.checkedMap ? { ...props.modelValue.checkedMap } : {}
     return
   }
 
@@ -107,6 +115,7 @@ function resetPlacement() {
     next[it.id] = 'pool'
   })
   placement.value = next
+  checkedMap.value = {}
   emit('update:modelValue', { placement: { ...next } })
 }
 
@@ -143,7 +152,10 @@ function dropTo(zoneId) {
   const id = draggingId.value || selectedId.value
   if (!id) return
   placement.value = { ...placement.value, [id]: zoneId }
-  emit('update:modelValue', { placement: { ...placement.value } })
+  const nextChecked = { ...checkedMap.value }
+  delete nextChecked[id]
+  checkedMap.value = nextChecked
+  emit('update:modelValue', { placement: { ...placement.value }, checkedMap: nextChecked })
   draggingId.value = ''
   selectedId.value = ''
   overZone.value = ''
@@ -157,18 +169,26 @@ function placeSelected(zoneId) {
 function check() {
   let score = 0
   const maxScore = props.exercise?.maxScore || items.value.length || 1
+  const nextChecked = {}
   items.value.forEach((it) => {
-    if (placement.value[it.id] === it.zone) score += maxScore / items.value.length
+    if (placement.value[it.id] === it.zone) {
+      score += maxScore / items.value.length
+      nextChecked[it.id] = 'ok'
+    } else if (placement.value[it.id] && placement.value[it.id] !== 'pool') {
+      nextChecked[it.id] = 'bad'
+    }
   })
+  checkedMap.value = nextChecked
   const ok = score >= maxScore - 0.01
   emit('complete', {
     placement: { ...placement.value },
+    checkedMap: nextChecked,
     _grade: {
       score,
       maxScore,
       feedback: ok
         ? (props.exercise?.content?.successFeedback || '¡Clasificación perfecta!')
-        : (props.exercise?.content?.failFeedback || 'Revisa algunas fichas; aún hay errores.'),
+        : (props.exercise?.content?.failFeedback || 'Revisa las fichas marcadas en rojo (❌); aún hay errores.'),
     },
   })
 }

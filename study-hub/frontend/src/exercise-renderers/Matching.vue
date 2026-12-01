@@ -1,29 +1,47 @@
 <template>
   <div class="ex-shell">
-    <p class="match-hint">Arrastra cada etiqueta de la derecha (o del banco) hasta su pareja.</p>
+    <p class="match-hint">
+      Arrastra cada etiqueta hasta su pareja (o haz clic en una etiqueta del banco y luego en su hueco).
+    </p>
 
     <div class="match-grid">
       <div v-for="pair in pairs" :key="pair.left" class="match-row">
-        <div class="match-left">{{ pair.left }}</div>
+        <div class="match-left" :class="rowStatusClass(pair.left)">
+          <span v-if="detailFor(pair.left)" class="ex-result-mark" aria-hidden="true">
+            {{ detailFor(pair.left).ok ? '✅' : '❌' }}
+          </span>
+          <span>{{ pair.left }}</span>
+        </div>
         <div
           class="match-drop"
-          :class="{ 'drag-over': overLeft === pair.left, filled: !!model[pair.left] }"
+          :class="[
+            {
+              'drag-over': overLeft === pair.left,
+              filled: !!model[pair.left],
+              'can-place': !!selectedRight && !model[pair.left],
+            },
+            rowStatusClass(pair.left),
+          ]"
           @dragover.prevent="overLeft = pair.left"
           @dragleave="overLeft = overLeft === pair.left ? '' : overLeft"
           @drop.prevent="dropOn(pair.left)"
+          @click="placeSelectedOn(pair.left)"
         >
           <button
             v-if="model[pair.left]"
             type="button"
             class="match-chip in-slot"
+            :class="rowStatusClass(pair.left)"
             draggable="true"
             @dragstart="startDrag(model[pair.left], pair.left, $event)"
-            @click="clear(pair.left)"
+            @click.stop="clear(pair.left)"
           >
             <span>{{ model[pair.left] }}</span>
             <span aria-hidden="true">✕</span>
           </button>
-          <span v-else class="match-hint" style="padding-left: 0.5rem;">Suelta aquí</span>
+          <span v-else class="match-hint" style="padding-left: 0.5rem;">
+            {{ selectedRight ? 'Haz clic aquí para colocar' : 'Suelta aquí' }}
+          </span>
         </div>
       </div>
     </div>
@@ -39,10 +57,11 @@
         :key="right"
         type="button"
         class="match-chip"
-        :class="{ dragging: dragging === right }"
+        :class="{ dragging: dragging === right, 'is-selected': selectedRight === right }"
         draggable="true"
         @dragstart="startDrag(right, null, $event)"
         @dragend="dragging = ''"
+        @click="toggleSelect(right)"
       >
         {{ right }}
       </button>
@@ -57,6 +76,7 @@ import { computed, ref } from 'vue'
 const props = defineProps({
   exercise: { type: Object, required: true },
   modelValue: { type: Object, default: () => ({}) },
+  gradeResult: { type: Object, default: null },
 })
 const emit = defineEmits(['update:modelValue'])
 
@@ -68,22 +88,47 @@ const rights = computed(() => {
   return [...list].sort((a, b) => String(a).localeCompare(String(b)))
 })
 
+const detailMap = computed(() => {
+  const map = new Map()
+  const list = Array.isArray(props.gradeResult?.details) ? props.gradeResult.details : []
+  for (const d of list) {
+    map.set(d.left, d)
+  }
+  return map
+})
+
+function detailFor(leftKey) {
+  return detailMap.value.get(leftKey) || null
+}
+
+function rowStatusClass(leftKey) {
+  const d = detailFor(leftKey)
+  if (!d) return ''
+  return d.ok ? 'is-match-ok' : 'is-match-bad'
+}
+
 const used = computed(() => new Set(Object.values(model.value).filter(Boolean)))
 const availableRights = computed(() => rights.value.filter((r) => !used.value.has(r)))
 
 const dragging = ref('')
+const selectedRight = ref('')
 const fromLeft = ref('')
 const overLeft = ref('')
 
+function toggleSelect(right) {
+  selectedRight.value = selectedRight.value === right ? '' : right
+}
+
 function startDrag(right, leftKey, event) {
   dragging.value = right
+  selectedRight.value = ''
   fromLeft.value = leftKey || ''
   event.dataTransfer.effectAllowed = 'move'
   event.dataTransfer.setData('text/plain', right)
 }
 
 function dropOn(leftKey) {
-  const value = dragging.value
+  const value = dragging.value || selectedRight.value
   if (!value) return
   const next = { ...model.value }
   // Liberar si venía de otro hueco
@@ -94,8 +139,14 @@ function dropOn(leftKey) {
   next[leftKey] = value
   emit('update:modelValue', next)
   dragging.value = ''
+  selectedRight.value = ''
   fromLeft.value = ''
   overLeft.value = ''
+}
+
+function placeSelectedOn(leftKey) {
+  if (!selectedRight.value) return
+  dropOn(leftKey)
 }
 
 function dropOnPool() {

@@ -3,6 +3,19 @@
     <p v-if="showHint" class="match-hint fill-blank-hint">
       {{ hintText }}
     </p>
+    <div v-if="accentKeys.length" class="fill-accent-bar" aria-label="Teclat d'accents">
+      <span class="fill-accent-label">Teclat d'accents:</span>
+      <button
+        v-for="ch in accentKeys"
+        :key="ch"
+        type="button"
+        class="fill-accent-key"
+        @mousedown.prevent
+        @click="insertAccent(ch)"
+      >
+        {{ ch === '·' ? '· (l·l)' : ch }}
+      </button>
+    </div>
     <div class="fill-blank-grid" :style="gridStyle">
       <label
         v-for="(blank, idx) in blanks"
@@ -28,6 +41,7 @@
           </span>
         </span>
         <input
+          :ref="(el) => setInputRef(blank.id || idx, el)"
           class="input-hub fill-blank-input"
           :class="{
             'is-ok': statusOf(blank.id || idx)?.ok === true,
@@ -36,6 +50,7 @@
           :value="model[blank.id || idx] || ''"
           :placeholder="blank.placeholder || '…'"
           autocomplete="off"
+          @focus="activeBlankId = blank.id || idx"
           @input="set(blank.id || idx, $event.target.value)"
         >
       </label>
@@ -44,7 +59,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+
+const DEFAULT_ACCENT_KEYS = ['à', 'è', 'é', 'í', 'ò', 'ó', 'ú', 'ï', 'ü', 'ç', '·']
 
 const props = defineProps({
   exercise: { type: Object, required: true },
@@ -56,6 +73,41 @@ const emit = defineEmits(['update:modelValue'])
 const blanks = computed(() => props.exercise.content?.blanks || [])
 const model = computed(() => props.modelValue || {})
 const details = computed(() => props.gradeResult?.details?.blanks || {})
+
+const accentKeys = computed(() => {
+  const custom = props.exercise.config?.accentKeyboard || props.exercise.content?.accentKeyboard
+  if (Array.isArray(custom)) return custom
+  if (custom === true || props.exercise.config?.exactAccents || props.exercise.content?.exactAccents) {
+    return DEFAULT_ACCENT_KEYS
+  }
+  return []
+})
+
+const inputRefs = new Map()
+const activeBlankId = ref(null)
+
+function setInputRef(id, el) {
+  if (el) inputRefs.set(id, el)
+  else inputRefs.delete(id)
+}
+
+function insertAccent(ch) {
+  const fallbackId = blanks.value[0]?.id ?? 0
+  const id = activeBlankId.value ?? fallbackId
+  const el = inputRefs.get(id)
+  const current = String(model.value[id] || '')
+  if (!el) {
+    set(id, current + ch)
+    return
+  }
+  const start = el.selectionStart ?? current.length
+  const end = el.selectionEnd ?? current.length
+  const next = current.slice(0, start) + ch + current.slice(end)
+  set(id, next)
+  el.focus()
+  const pos = start + ch.length
+  requestAnimationFrame(() => el.setSelectionRange(pos, pos))
+}
 
 /** 1–4 columnas (content.columns | config.columns). */
 const columns = computed(() => {
@@ -108,6 +160,39 @@ function rowClass(id) {
 .fill-blank-hint {
   margin-top: 0;
   margin-bottom: 0.75rem;
+}
+
+.fill-accent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.fill-accent-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.fill-accent-key {
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 0.28rem 0.55rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.fill-accent-key:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .fill-blank-grid {

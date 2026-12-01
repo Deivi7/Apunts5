@@ -9,7 +9,22 @@ function parseSchoolNumber(raw) {
   return Number(s)
 }
 
-function blankMatches(givenRaw, acceptedList) {
+function normalizeExactAccents(value) {
+  return String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFC')
+    .replace(/[«»"'.,…!?]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function blankMatches(givenRaw, acceptedList, exactAccents = false) {
+  if (exactAccents) {
+    const givenExact = normalizeExactAccents(givenRaw)
+    if (!givenExact) return false
+    return acceptedList.map(normalizeExactAccents).includes(givenExact)
+  }
   const given = normalizeText(givenRaw)
   if (!given) return false
   const acceptedNorm = acceptedList.map(normalizeText)
@@ -26,6 +41,7 @@ export const fillBlankGrader = {
   grade(exercise, answers) {
     const blanks = exercise.content?.blanks || []
     const maxScore = exercise.maxScore || blanks.length || 1
+    const exactAccents = Boolean(exercise.config?.exactAccents || exercise.content?.exactAccents)
     let score = 0
     let empty = 0
     let wrong = 0
@@ -37,7 +53,9 @@ export const fillBlankGrader = {
       const given = normalizeText(raw)
       const accepted = blank.accept || [blank.answer]
       const isEmpty = !given
-      const ok = !isEmpty && blankMatches(raw, accepted)
+      const strictAccents = Boolean(blank.exactAccents ?? exactAccents)
+      const ok = !isEmpty && blankMatches(raw, accepted, strictAccents)
+      const accentOnlyMismatch = !isEmpty && !ok && strictAccents && blankMatches(raw, accepted, false)
       if (ok) score += maxScore / blanks.length
       else if (isEmpty) empty += 1
       else wrong += 1
@@ -45,7 +63,13 @@ export const fillBlankGrader = {
       blankDetails[id] = {
         ok,
         empty: isEmpty,
-        label: ok ? '✓ Correcto' : isEmpty ? '✗ Vacío' : '✗ Incorrecto',
+        label: ok
+          ? '✓ Correcto'
+          : isEmpty
+            ? '✗ Vacío'
+            : accentOnlyMismatch
+              ? "✗ Revisa l'accent"
+              : '✗ Incorrecto',
       }
     })
 

@@ -192,6 +192,10 @@ watch(
 
 function onAnswers(value) {
   answers.value = value
+  if (lastResult.value && !lastResult.value.isCorrect) {
+    lastResult.value = null
+    feedback.value = ''
+  }
   saveToStorage()
 }
 

@@ -322,6 +322,61 @@ body.dark-mode .tf-btn.is-wrong {
   border-color: var(--primary);
 }
 
+.match-drop.can-place {
+  border-color: var(--primary);
+  cursor: pointer;
+}
+
+.match-left.is-match-ok {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.match-left.is-match-bad {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.match-drop.is-match-ok {
+  border-style: solid;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.match-drop.is-match-bad {
+  border-style: solid;
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.match-chip.is-selected {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.match-chip.is-match-ok {
+  border-color: #059669;
+  background: rgba(16, 185, 129, 0.18);
+  color: #065f46;
+}
+
+.match-chip.is-match-bad {
+  border-color: #dc2626;
+  background: rgba(239, 68, 68, 0.16);
+  color: #991b1b;
+}
+
+html.dark .match-chip.is-match-ok,
+body.dark-mode .match-chip.is-match-ok {
+  color: #a7f3d0;
+}
+
+html.dark .match-chip.is-match-bad,
+body.dark-mode .match-chip.is-match-bad {
+  color: #fecaca;
+}
+
 .match-pool {
   display: flex;
   flex-wrap: wrap;
@@ -550,6 +605,34 @@ body.dark-mode .tf-btn.is-wrong {
 
 .classify-token.dragging {
   opacity: 0.4;
+}
+
+.classify-token.is-selected {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.classify-token.is-token-ok {
+  border-color: #059669;
+  background: rgba(16, 185, 129, 0.18);
+  color: #065f46;
+}
+
+.classify-token.is-token-bad {
+  border-color: #dc2626;
+  background: rgba(239, 68, 68, 0.16);
+  color: #991b1b;
+}
+
+html.dark .classify-token.is-token-ok,
+body.dark-mode .classify-token.is-token-ok {
+  color: #a7f3d0;
+}
+
+html.dark .classify-token.is-token-bad,
+body.dark-mode .classify-token.is-token-bad {
+  color: #fecaca;
 }
 
 .ex-meta {

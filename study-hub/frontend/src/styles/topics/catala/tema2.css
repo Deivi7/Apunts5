@@ -1115,7 +1115,6 @@ body.dark-mode .pill-bad {
     border-radius: var(--radius-sm);
     font-size: 0.85rem;
     font-weight: 700;
-    display: none;
 }
 
 .feedback-msg.show {
