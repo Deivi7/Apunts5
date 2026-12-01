@@ -1,4 +1,4 @@
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, h } from 'vue'
 
 const customs = {
   RomanConverter: () => import('./customs/RomanConverter.vue'),
@@ -81,8 +81,34 @@ const customs = {
   MontsenyPlanesLab: () => import('./customs/MontsenyPlanesLab.vue'),
 }
 
+const resolvedCache = new Map()
+
+const LoadErrorFallback = {
+  render() {
+    return h('div', { class: 'ex-block' }, [
+      h('p', { class: 'ex-prompt', style: 'margin: 0 0 0.5rem;' }, 'S’ha publicat una actualització de la web. Recarrega la pàgina per carregar aquest exercici.'),
+      h('button', {
+        type: 'button',
+        class: 'btn-check-answer',
+        onClick: () => window.location.reload(),
+      }, '🔄 Recarregar pàgina'),
+    ])
+  },
+}
+
 export function resolveCustomComponent(name) {
   const loader = customs[name]
   if (!loader) return null
-  return defineAsyncComponent(loader)
+  if (!resolvedCache.has(name)) {
+    resolvedCache.set(
+      name,
+      defineAsyncComponent({
+        loader,
+        errorComponent: LoadErrorFallback,
+        delay: 150,
+        timeout: 15000,
+      }),
+    )
+  }
+  return resolvedCache.get(name)
 }

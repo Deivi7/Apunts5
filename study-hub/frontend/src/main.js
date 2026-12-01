@@ -13,6 +13,22 @@ import { installLocalPersistenceGuard } from './offline/persistenceGuard'
 import { registerPwa } from './offline/registerPwa'
 import './styles/main.css'
 
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', (event) => {
+    event.preventDefault()
+    const key = 'study-hub:chunk-reload'
+    const last = Number(window.sessionStorage?.getItem(key) || 0)
+    if (Date.now() - last > 10000) {
+      try {
+        window.sessionStorage?.setItem(key, String(Date.now()))
+      } catch {
+        // ignore
+      }
+      window.location.reload()
+    }
+  })
+}
+
 const app = createApp(App)
 const pinia = createPinia()
 
@@ -33,7 +49,7 @@ uiPrefs.hydrate()
 const auth = useAuthStore(pinia)
 auth.hydrate()
 if (auth.token) {
-  auth.fetchMe().catch(() => {})
+  auth.fetchMe().catch(() => { })
 }
 
 const sessionMode = useSessionModeStore(pinia)

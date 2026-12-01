@@ -1,18 +1,23 @@
-import { defineAsyncComponent } from 'vue'
+import MultipleChoice from './MultipleChoice.vue'
+import TrueFalse from './TrueFalse.vue'
+import FillBlank from './FillBlank.vue'
+import Matching from './Matching.vue'
+import MemoryGame from './MemoryGame.vue'
+import Ordering from './Ordering.vue'
+import CustomActivity from './CustomActivity.vue'
 
-const loaders = {
-  multiple_choice: () => import('./MultipleChoice.vue'),
-  true_false: () => import('./TrueFalse.vue'),
-  fill_blank: () => import('./FillBlank.vue'),
-  matching: () => import('./Matching.vue'),
-  match_pairs: () => import('./Matching.vue'),
-  memory: () => import('./MemoryGame.vue'),
-  ordering: () => import('./Ordering.vue'),
-  order_sequence: () => import('./Ordering.vue'),
-  custom: () => import('./CustomActivity.vue'),
-}
+  const renderers = {
+    multiple_choice: MultipleChoice,
+    true_false: TrueFalse,
+    fill_blank: FillBlank,
+    matching: Matching,
+    match_pairs: Matching,
+    memory: MemoryGame,
+    ordering: Ordering,
+    order_sequence: Ordering,
+    custom: CustomActivity,
+  }
 
 export function resolveRenderer(type) {
-  const loader = loaders[type] || loaders.custom
-  return defineAsyncComponent(loader)
+return renderers[type] || CustomActivity
 }
